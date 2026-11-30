@@ -9,6 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / '.mt-agent-devkit/contracts/read-routing.json'
 FAMILY = r'^## ([0-9]+[a-z]?\.|Version)'
+CREATE_REASON = 'own state file absent: create it with its header (working-record, agent-memory), then rebuild the manifest'
 
 
 class Blocked(ValueError):
@@ -36,6 +37,19 @@ def safe(root, source):
         if part.exists() and (part.is_symlink() or bool(getattr(part.stat(), 'st_file_attributes', 0) & 0x400)):
             raise Blocked('redirected source: ' + source)
     return path
+
+
+def absent(root, source):
+    """Nothing at the path and no link on the way to it; a dangling link is not absent."""
+    path = safe(root, source)
+    lineage = [path, *path.parents][:len(source.split('/'))]
+    return not path.exists() and not any(part.is_symlink() for part in lineage)
+
+
+def own_state(bound, role):
+    """The only two sources a worker may create: its own record and live memory."""
+    runtime = bound['RUNTIME_ROOT']
+    return (runtime + '/working-record/' + role + '_Working_Record.md', runtime + '/memory/' + role + '_Memory.md')
 
 
 def covered(root, source, coverage):
@@ -244,14 +258,18 @@ def routes(root, request, registry):
     ids = {x['id'] for x in entries}
     if len(ids) != len(entries): raise Blocked('duplicate route entry')
     if 'memory' not in ids: raise Blocked('route missing live memory')
+    creatable = own_state(bound, role)
     pending, ordered = list(entries), []
     while pending:
         ready = [x for x in pending if set(x['after']) <= {x['id'] for x in ordered}]
         if not ready: raise Blocked('missing or cyclic ordering prerequisite')
         for item in ready:
             pending.remove(item)
-            covered(root, item['source'], item['coverage'])
-            item['content_sha256'] = digest(safe(root, item['source']).read_bytes())
+            if item['source'] in creatable and absent(root, item['source']):
+                item.update(absent=True, reason=CREATE_REASON)
+            else:
+                covered(root, item['source'], item['coverage'])
+                item['content_sha256'] = digest(safe(root, item['source']).read_bytes())
             # Unrelated registry edits do not invalidate this read; relevant task/entry edits do.
             item['routing_revision'] = digest({'revision': registry['revision'], 'task': task, 'role': role, 'entry': item, 'layout': request['layout']})
             ordered.append(item)
@@ -263,9 +281,11 @@ def capability_routes(root, request, entries, policy, bound):
     role = request['role']
     live = bound['RUNTIME_ROOT'] + '/memory/' + role + '_Memory.md'
     if role in policy['two_tier_roles']:
+        if absent(root, live):
+            return entries  # No format to inspect yet: full-read authority until it is created.
         # Inspect format only; this never certifies returned body coverage.
         headings = re.findall(r'^## (Standing Checks|Keyword Index|Troubleshooting Facts)\s*$',
-                              safe(root, live).read_text(encoding='utf-8-sig'), re.M)
+                              covered(root, live, {'kind':'full'}).decode('utf-8-sig'), re.M)
         if not headings:
             return entries  # Existing full Bootstrap/record/live-memory authority.
         if any(headings.count(name) != 1 for name in ('Standing Checks', 'Keyword Index', 'Troubleshooting Facts')):
@@ -313,7 +333,7 @@ def build(root, request, receipts=None, registry=None):
     reads, omitted = [], []
     for entry in entries:
         # New story/evidence/delta inputs are always delivered and read.
-        can_omit = same and not entry['id'].startswith('context_') and any(receipt_matches(r, entry, request) for r in receipts)
+        can_omit = same and not entry.get('absent') and not entry['id'].startswith('context_') and any(receipt_matches(r, entry, request) for r in receipts)
         (omitted if can_omit else reads).append(entry)
     return {'schema_version': 1, 'request': request, 'reads': reads, 'omitted': omitted, 'receipts': receipts,
             'effective_session_state': 'same' if same else ('expired' if request['session_state'] == 'same' else request['session_state'])}
@@ -334,6 +354,7 @@ def attest(root, manifest, entry_id, *, returned_complete=False, truncation_reco
     if not request.get('session'): raise Blocked('coverage receipt requires provider/session identity')
     entry = next((x for x in manifest['reads'] if x['id'] == entry_id), None)
     if entry is None: raise Blocked('receipt entry is not a required read')
+    if entry.get('absent'): raise Blocked('absent entry cannot be attested: create the file, then rebuild the manifest')
     return {**{k: entry[k] for k in ('source', 'coverage', 'content_sha256', 'routing_revision')}, 'provider': request['provider'], 'session': request['session'], 'returned_coverage': 'complete', 'truncation_recovered': True}
 
 

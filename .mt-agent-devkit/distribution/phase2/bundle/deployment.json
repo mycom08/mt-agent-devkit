@@ -17,8 +17,8 @@
     {
       "id": "rules/Agent_Common_Bootstrap.md",
       "path": "assets/rules_Agent_Common_Bootstrap.md",
-      "sha256": "f95e00f6e67bf778b8442eea84fee8ec6ba7133001cef1da80c19d728cb053de",
-      "bytes": 18950,
+      "sha256": "385b94cfb59289df06076054b5e122126f8718b8701ca57aedb64788a5b3fa5f",
+      "bytes": 19355,
       "kind": "template"
     },
     {
@@ -38,15 +38,15 @@
     {
       "id": "rules/Agent_Common_Memory.md",
       "path": "assets/rules_Agent_Common_Memory.md",
-      "sha256": "9becdd0165765639d6558828942087e09ec85cf2f907d9339a9b38cddc7da0b3",
-      "bytes": 5004,
+      "sha256": "adc669f6645a7061513d33c03f6aeeb8c3db8dc993d2da5b3e2fc4aca869021d",
+      "bytes": 5037,
       "kind": "template"
     },
     {
       "id": "rules/Agent_Common_Read_On_Demand.md",
       "path": "assets/rules_Agent_Common_Read_On_Demand.md",
-      "sha256": "033f4fe880e6d81059373f385a251099292d5b150c738241aa2236b112c7b0a2",
-      "bytes": 11847,
+      "sha256": "9d63cf2f3f66b9311e7d91e4e363aeb850bc5ee8e9bcc5096e3639b431ddbba3",
+      "bytes": 11880,
       "kind": "template"
     },
     {
@@ -80,8 +80,8 @@
     {
       "id": "rules/Agent_Common_Working_Record.md",
       "path": "assets/rules_Agent_Common_Working_Record.md",
-      "sha256": "4a0436266f578f1189c827825be97b3d3cc1ef0d588f5d2c4061b8542ab65cbf",
-      "bytes": 2587,
+      "sha256": "093e41dc062ddc8fe27bbec3f5d30b28dbde2dadb8e1c24f0025303d0e9527e8",
+      "bytes": 2919,
       "kind": "template"
     },
     {
@@ -542,8 +542,8 @@
     {
       "id": "skills/pre-work",
       "path": "assets/skills_pre-work",
-      "sha256": "123f465f52d10776ef549983b012c67be980f2cf716bea96eb009892482a5071",
-      "bytes": 3780,
+      "sha256": "a9de7a18bf3029f6c89c61ff1893154fca7d5342823edec87368bdaa5236ad8e",
+      "bytes": 3853,
       "kind": "template"
     },
     {
@@ -626,8 +626,8 @@
     {
       "id": "skills/working-record",
       "path": "assets/skills_working-record",
-      "sha256": "81189fd52c94d70786fb1aa27d4d691888c95d27a11f20ea106531e18065a43e",
-      "bytes": 3131,
+      "sha256": "047d3e76aa8037eb0741891ae118b146094b135d65b0b59bd37f8a086296dfda",
+      "bytes": 3463,
       "kind": "template"
     },
     {
@@ -654,8 +654,8 @@
     {
       "id": "skills/agent-memory",
       "path": "assets/skills_agent-memory",
-      "sha256": "a79816c53f743deeb67b11843e75d3fca190d2442b79962fce9519abc2dd4bcb",
-      "bytes": 3958,
+      "sha256": "5e4821e2fc10ea16c72c96fa8006ba0b8f94f716a333f7ea14ff5f3db3dc7d24",
+      "bytes": 3991,
       "kind": "template"
     },
     {
@@ -2481,8 +2481,8 @@
     {
       "id": "read_manifest.py",
       "path": "assets/read_manifest.py",
-      "sha256": "fa2c0112ea9079614b787f6808cb79973ddd1e539082f1268ebe157d444d5946",
-      "bytes": 23090,
+      "sha256": "0c719dec8fb982d9dc7c63e2c2f6d07f52a34b348ed623f72d0e14302cb8cac6",
+      "bytes": 24261,
       "kind": "script"
     },
     {
@@ -2537,8 +2537,8 @@
     {
       "id": "Read_Manifest.md",
       "path": "assets/Read_Manifest.md",
-      "sha256": "aa9b862e460fd7a717d8c3f112b1ac96a94cf90a741d82955aedb9b7d3beba21",
-      "bytes": 13631,
+      "sha256": "7e9a39774132dbad0577f893763a9985b6f3a56b723f7b4d443acd6fd9594d3f",
+      "bytes": 14343,
       "kind": "contract"
     },
     {

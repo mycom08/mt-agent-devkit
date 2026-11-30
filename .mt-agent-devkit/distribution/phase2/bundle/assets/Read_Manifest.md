@@ -38,6 +38,16 @@ Missing mandatory entries/sources, unsupported role/task, empty required context
 invalid/ambiguous sections and foreign/unresolved bindings block with a named
 diagnostic. Do not spawn or perform the governed action after BLOCKED.
 
+One exception: the spawned role's own Working Record or live memory file at the
+bound path may be absent (nothing there, not even a dangling link). The router,
+never the request, keeps its entry in `reads` with `absent: true`, no digest and
+a create-with-header reason; the spawn proceeds. The worker creates the file with
+its header (`working-record`, `agent-memory`), rebuilds the manifest from the
+same request, validates it and reads the file. An absent entry is never omitted
+or attested, and `validate` blocks a manifest made stale by the new file. Verified
+capability routing with absent two-tier memory keeps the full-read route. Every
+other missing source, archives and context included, still blocks.
+
 Workers read the adapter first, then canonical role instruction, then full Common
 Bootstrap; subsequent reads follow `after`. Use the native reader directly on
 original sources when available; otherwise use only the selected adapter's

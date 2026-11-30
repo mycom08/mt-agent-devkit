@@ -31,7 +31,7 @@ Your instruction file lists the exact paths for your Project Priming, Working Re
 
 <!-- part: resume -->
 3. Your Rules — read exactly the one rules file named in your instruction file's Pre-Work Checklist, and nothing else from your role's rules set. Where that file is a `*_Rules_Bootstrap.md`, it is the *whole* bootstrap-tier read: everything else is behind its own routing table, fetched only when a trigger fires. Where your role has no `_Bootstrap` file yet, the named `*_Rules.md` is still read in full.
-4. Your Memory — durable conventions and decisions
+4. Your Memory — durable conventions and decisions. Create your absent record or memory (`working-record`, `agent-memory`).
 
 **Resumed session (continuing via the selected adapter):**
 1. Skip Project Priming — already in context

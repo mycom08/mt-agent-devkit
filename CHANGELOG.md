@@ -38,6 +38,8 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 
 ### Bug Fixes
 
+- [ST-000281] Agents now create their own missing Working Record and memory files, and a fresh checkout no longer blocks a story spawn on them.
+
 ---
 
 ## [0.1.59] - 2026-11-26
