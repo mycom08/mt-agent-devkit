@@ -252,7 +252,7 @@ These observable triggers route to the shared waiting contracts; Canonical read 
 8. **Deletion pre-check** — if the story involves deleting files (housekeeping, cleanup, or any story whose scope lists files to remove): before executing any `git rm` or file deletion, record the planned deletions, then proceed immediately. This gives the reviewer and user a visible record of what was removed and why.
    - **GitHub mode:** post a comment on the GitHub Issue listing every file planned for deletion
    - **Strict mode:** append a comment entry to the story MD `## Comments` section listing every file planned for deletion
-9. Agent implements and updates working record; commits use the format `<external-id> [ST-XXXXXX]: <message>` or `ST-XXXXXX: <message>` (see `Strict_Mode_Story_Guide.md` §Commit Message Format)
+9. Agent implements and updates working record; commits follow the `git-workflow` skill's format for the project mode (strict mode: see `Strict_Mode_Story_Guide.md` §Commit Message Format)
 10. **After implementation is ready for review** → update story status to `review`:
     - **GitHub mode:** open PR; update story label to `status:review`
     - **Strict mode:** create `{RUNTIME_ROOT}/docs/reviews/ST-XXXXXX_review.md` (see `Strict_Mode_Story_Guide.md` §Local Review Record); edit `**Status:** review` in the story MD; append comment entry to `## Comments` noting branch is ready for review

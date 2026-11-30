@@ -2,7 +2,9 @@
 """Standard-library, offline deployment transactions. Python 3.10+.
 
 Release acquisition and native discovery evidence are separate contracts.
-This module never runs commands supplied by manifests or changes Git history.
+This module never runs commands supplied by manifests, changes Git history or
+writes Git configuration. Its only write inside `.git/` is the commit-msg hook,
+which is outside the managed-file receipt.
 """
 from __future__ import annotations
 
@@ -12,6 +14,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 import uuid
 
@@ -28,6 +31,30 @@ GH_POSTS_COMMANDS = (
     'python3 "$CLAUDE_PROJECT_DIR/.mt-agent-devkit/scripts/check_gh_posts.py" claude || python "$CLAUDE_PROJECT_DIR/.mt-agent-devkit/scripts/check_gh_posts.py" claude || exit 0',
     'python3 "../.mt-agent-devkit/scripts/check_gh_posts.py" antigravity || python "../.mt-agent-devkit/scripts/check_gh_posts.py" antigravity || exit 0',
 )
+
+
+# The line that makes a commit-msg hook the devkit's to update.
+COMMIT_HOOK_MARKER = "# mt-agent-devkit:commit-msg"
+COMMIT_SCRIPT = ".mt-agent-devkit/scripts/check_gh_posts.py"
+# Only the script's rule failure (exit 65) blocks. A missing script, no working
+# Python 3 or a script error lets the commit through. A linked worktree without
+# the script (strict mode ignores it) uses the main worktree's copy.
+COMMIT_HOOK = """#!/bin/sh
+""" + COMMIT_HOOK_MARKER + """
+# Written by the devkit, which overwrites this file while the line above is here.
+for root in "$(git rev-parse --show-toplevel 2>/dev/null)" "$(git rev-parse --git-common-dir 2>/dev/null)/.."; do
+    script="$root/""" + COMMIT_SCRIPT + """"
+    [ -f "$script" ] && break
+done
+[ -f "$script" ] || exit 0
+for python in python3 python "py -3"; do
+    $python -c "import sys; sys.exit(sys.version_info[0] != 3)" </dev/null >/dev/null 2>&1 || continue
+    $python "$script" commit-msg "$1" </dev/null
+    [ $? -eq 65 ] && exit 1
+    exit 0
+done
+exit 0
+"""
 
 
 class Conflict(ValueError):
@@ -181,6 +208,65 @@ def provider_settings(existing, required):
 
 # Renderers that fold devkit entries into a file the project also writes.
 MERGE_RENDERERS = {"provider_settings": provider_settings, "agent_hooks": agent_hooks}
+
+
+def target_git(target, *arguments):
+    """Read-only git in the target, ignoring a repository inherited from the caller."""
+    inherited = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE")
+    environment = {key: value for key, value in os.environ.items() if key not in inherited}
+    return subprocess.run(["git", "-C", str(target), *arguments], capture_output=True,
+                          encoding="utf-8", timeout=10, env=environment)
+
+
+def commit_hook_result(status, detail=None):
+    return {"status": status, **({"detail": detail} if detail else {})}
+
+
+def write_commit_hook(target):
+    top = target_git(target, "rev-parse", "--show-toplevel")
+    # Never reach into a repository that merely contains the target.
+    if top.returncode or not os.path.samefile(top.stdout.rstrip("\n"), target):
+        return commit_hook_result("not_a_repository")
+    configured = target_git(target, "config", "--get", "core.hooksPath")
+    if configured.returncode == 0:
+        return commit_hook_result("skipped", "core.hooksPath is set to `" + configured.stdout.rstrip("\n") + "`")
+    if configured.returncode != 1:
+        return commit_hook_result("skipped", "the git configuration cannot be read")
+    hooks = target_git(target, "rev-parse", "--git-path", "hooks")
+    if hooks.returncode:
+        return commit_hook_result("skipped", "the hooks folder cannot be found")
+    path = target / hooks.stdout.rstrip("\n") / "commit-msg"
+    wanted = COMMIT_HOOK.encode()
+    status = "installed"
+    if os.path.lexists(path):
+        if path.is_symlink() or not path.is_file() or path.read_bytes().splitlines()[1:2] != [COMMIT_HOOK_MARKER.encode()]:
+            return commit_hook_result("skipped", "the project already has a commit-msg hook at " + str(path))
+        if path.read_bytes() == wanted and os.access(path, os.X_OK):
+            return commit_hook_result("current")
+        status = "updated"
+    write(path, wanted)
+    os.chmod(path, 0o755)
+    return commit_hook_result(status, str(path))
+
+
+def install_commit_hook(target):
+    """Best effort: a hook that cannot be installed never fails a deployment."""
+    target = Path(target).absolute()
+    if not (target / COMMIT_SCRIPT).is_file():
+        return commit_hook_result("unavailable")
+    try:
+        return write_commit_hook(target)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return commit_hook_result("skipped", "installation failed: " + str(exc))
+
+
+def commit_hook_message(result):
+    """What to tell the user, or None when nothing changed and nothing was skipped."""
+    if result["status"] in ("installed", "updated"):
+        return "Devkit commit-msg hook " + result["status"] + ": " + result["detail"]
+    if result["status"] == "skipped":
+        return "Devkit commit-msg hook not installed, nothing changed: " + result["detail"] + "."
+    return None
 
 
 def inspect(target):
@@ -469,7 +555,6 @@ def process_identity(pid):
 
 def posix_process_identity(pid):
     if not Path("/proc").is_dir():
-        import subprocess
         try:
             result = subprocess.run(["ps", "-p", str(pid), "-o", "lstart="], capture_output=True, text=True, timeout=10, env={**os.environ, "LC_ALL": "C"})
         except (OSError, subprocess.TimeoutExpired):
@@ -503,7 +588,7 @@ def apply(target, value, fail_at=None):
     if all(op["action"] == "preserve" for op in value["operations"]) and existing_receipt and existing_receipt["source"] == value["source"] and existing_receipt["providers"] == value["providers"] and all(recorded.get(op["path"]) == op["after_sha256"] for op in value["operations"] if op["ownership"] != "runtime_seed"):
         unchanged(target, value["preservation_hashes"])
         verify(target)
-        return {"status": "verified", "written": [], "no_op": True}
+        return {"status": "verified", "written": [], "no_op": True, "commit_hook": install_commit_hook(target)}
     target = Path(target).absolute()
     lock = safe(target, LOCK)
     provider = sorted(value["providers"])[0]
@@ -590,7 +675,7 @@ def finish(target, journal_path, journal, fail_at=None):
     journal["state"] = "completed"
     jsonwrite(journal_path, journal)
     safe(target, LOCK).unlink()
-    return {"transaction_id": journal["transaction_id"], "status": "verified", "written": [op["path"] for op in value["operations"] if op["action"] != "preserve"]}
+    return {"transaction_id": journal["transaction_id"], "status": "verified", "written": [op["path"] for op in value["operations"] if op["action"] != "preserve"], "commit_hook": install_commit_hook(target)}
 
 
 def verify(target):
@@ -677,7 +762,7 @@ def recover(target, transaction, rollback=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("inspect", "plan", "apply", "verify", "resume", "rollback"))
+    parser.add_argument("command", choices=("inspect", "plan", "apply", "verify", "resume", "rollback", "commit-hook"))
     parser.add_argument("--target", required=True)
     for option in ("manifest", "source", "bindings", "adaptations", "resolutions", "output", "plan", "transaction"):
         parser.add_argument("--" + option)
@@ -689,9 +774,13 @@ def main():
         elif args.command == "plan": result = plan(args.target, args.manifest, load(args.source), args.mode, args.profile, load(args.bindings), load(args.adaptations) if args.adaptations else None, load(args.resolutions) if args.resolutions else None)
         elif args.command == "apply": result = apply(args.target, load(args.plan))
         elif args.command == "verify": result = verify(args.target)
+        elif args.command == "commit-hook": result = install_commit_hook(args.target)
         else: result = recover(args.target, args.transaction, args.command == "rollback")
         if args.output: jsonwrite(Path(args.output), result)
         print(json.dumps(result))
+        hook = result.get("commit_hook", result if args.command == "commit-hook" else None)
+        if hook and commit_hook_message(hook):
+            print(commit_hook_message(hook), file=sys.stderr)
         return 0
     except Conflict as exc:
         print(str(exc), file=sys.stderr)

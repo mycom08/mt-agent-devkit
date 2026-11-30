@@ -20,6 +20,7 @@ description: Git workflow for every implementer - branch preflight inspect and c
 2. Footer: always `Story: ST-XXXXXX`.
 3. Subject-line length is a non-blocking style nit: a reviewer notes it in a PR comment but never requests changes or starts a fix loop over length alone. The rest of the convention is blocking.
 4. Never commit runtime state (memory, working records, retros, telemetry, pipeline state): `handoff`.
+5. **Hook:** the git `commit-msg` hook blocks a header outside the types feat, fix, docs, style, refactor, perf, test, build, ci, chore and revert, and a missing footer on a story-ID branch. Merge, revert, fixup, squash, `Agent:` and `prototype adaptation:` commits are exempt.
 
 ## 3. `[skip ci]` — decided by the CI path filter, not the file extension
 
