@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,33 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 PHASE2 = ROOT / ".mt-agent-devkit/distribution/phase2"
 SCRIPT = ".mt-agent-devkit/scripts/check_gh_posts.py"
+INTERNAL, TARGET = ".mt-agent-devkit", ".mt-agent-devkit/distribution/phase2/templates"
+
+# Every commit header an instruction or script prescribes:
+# (file, pattern capturing the header, mode, branch, adds the `Story:` footer).
+MERGE = r'git merge [^\n]*-m "([^"]+)"'
+SCAFFOLD = r'git commit -m "([^"]+)"'
+PRESCRIBED = (
+    (INTERNAL + "/workflows/commands/Audit_Agent_Files_Workflow.md", r"on the dedicated branch, message: `([^`]+)`",
+     "github", "audit/apply-20260101000000", False),
+    (INTERNAL + "/skills/qa-validate/SKILL.md", r"with `(test\([^`]+)`", "github", "ST-000001/x", True),
+    (TARGET + "/skills/qa-validate/SKILL_template.md", r"with `(test\([^`]+)`", "github", "ST-000001/x", True),
+    (INTERNAL + "/skills/po-plan-docs/SKILL.md", r"Commit message: `([^`]+)`", "github", "ST-000001/x", False),
+    (TARGET + "/skills/po-plan-docs/SKILL_template.md", r"Commit message: `([^`]+)`", "strict", "story/ST-000001-x", False),
+    (TARGET + "/skills/po-plan-docs/SKILL_template.md", r"\(e\.g\. `(Agent: [^`]+)`", "github", "main", False),
+    (TARGET + "/shared/workflows/Refine_Prototype_Workflow_Shared_template.md", r"Commit message: `([^`]+)`",
+     "github", "ST-000001/x", False),
+    (TARGET + "/shared/workflows/Shared_Pipeline_Stages_Shared_template.md", MERGE, "strict", "story/ST-000001-x", False),
+    (TARGET + "/rules/Strict_Mode_Story_Guide_template.md", MERGE, "strict", "story/ST-000001-x", False),
+    (TARGET + "/rules/Strict_Mode_Story_Guide_template.md", r"With External ID:\*\* `([^`]+)`",
+     "strict", "story/PROJ-123-add-login-endpoint", False),
+    (TARGET + "/rules/Strict_Mode_Story_Guide_template.md", r"Without External ID:\*\* `([^`]+)`",
+     "strict", "story/ST-000001-add-login-endpoint", False),
+    (".claude/agents/workflows/Build_Software_Workflow.md", SCAFFOLD, "github", "main", False),
+    (".antigravity/agents/workflows/Build_Software_Workflow.md", SCAFFOLD, "github", "main", False),
+    (".github/workflows/release.yml", SCAFFOLD, "github", "main", False),
+)
+PLACEHOLDERS = {"<scope>": "hooks", "ST-XXXXXX": "ST-000001", "<N>": "2", "${VERSION}": "1.2.3"}
 
 
 def load(name, path):
@@ -330,6 +358,24 @@ class Launcher(RepositoryCase):
                 shim.chmod(0o755)
                 self.assertIn("Commit blocked", commit().stderr)
                 shim.unlink()
+
+
+class PrescribedMessages(RepositoryCase):
+    """An instruction must never prescribe a commit the hook blocks."""
+
+    def test_every_prescribed_header_commits(self):
+        self.install()
+        self.assertCommits("chore: start")
+        for path, pattern, mode, branch, footer in PRESCRIBED:
+            headers = re.findall(pattern, (ROOT / path).read_text(encoding="utf-8"))
+            self.assertTrue(headers, (path, pattern))
+            self.add_script(mode)
+            self.branch(branch)
+            for header in headers:
+                for placeholder, value in PLACEHOLDERS.items():
+                    header = header.replace(placeholder, value)
+                with self.subTest(path=path, header=header):
+                    self.assertCommits(header, *(("Story: ST-000001",) if footer else ()))
 
 
 class Deployed(RepositoryCase):
