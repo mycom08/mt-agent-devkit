@@ -357,6 +357,84 @@ class RoutingTests(unittest.TestCase):
         with self.assertRaisesRegex(m.Blocked,'matched 2'): m.covered(self.root,'docs/ambiguous.md',{'kind':'section','section':'1'})
         with self.assertRaisesRegex(m.Blocked,'missing source'): m.covered(self.root,'absent.md',{'kind':'full'})
 
+    OWN_RECORD = '.codex/agents/working/working-record/Developer_Working_Record.md'
+    OWN_MEMORY = '.codex/agents/working/memory/Developer_Memory.md'
+
+    def remove(self, *paths):
+        for path in paths: (self.root/path).unlink()
+
+    def symlink(self, link, target):
+        try: (self.root/link).symlink_to(self.root/target, target_is_directory=not target.endswith('.md'))
+        except OSError: self.skipTest('symlinks unavailable')
+
+    def test_absent_own_state_is_marked_for_creation_in_reads(self):
+        self.remove(self.OWN_RECORD, self.OWN_MEMORY)
+        shutil.rmtree(self.root/self.OWN_RECORD.rsplit('/',1)[0])
+        manifest=self.build()
+        marked={x['source']:x for x in manifest['reads'] if x.get('absent')}
+        self.assertEqual(set(marked),{self.OWN_RECORD,self.OWN_MEMORY})
+        for entry in marked.values():
+            self.assertNotIn('content_sha256',entry)
+            self.assertIn('create it with its header',entry['reason'])
+        self.assertFalse(manifest['omitted'])
+        m.validate(self.root,manifest,REGISTRY)
+
+    def test_created_state_requires_a_rebuilt_manifest(self):
+        self.remove(self.OWN_RECORD)
+        stale=self.build()
+        self.write(self.OWN_RECORD,'# Developer Working Record\n')
+        with self.assertRaisesRegex(m.Blocked,'canonical requirement'): m.validate(self.root,stale,REGISTRY)
+        record=next(x for x in m.build(self.root,stale['request'],registry=REGISTRY)['reads'] if x['id']=='record')
+        self.assertIn('content_sha256',record)
+        self.assertNotIn('absent',record)
+
+    def test_absent_entry_is_never_attested_or_omitted(self):
+        fresh=self.build(task='fix'); receipts=self.receipts(fresh)
+        self.remove(self.OWN_RECORD)
+        request=copy.deepcopy(fresh['request']); request.update(session_state='same',delta=self.delta())
+        result=m.build(self.root,request,receipts,REGISTRY)
+        self.assertIn('record',{x['id'] for x in result['reads']})
+        self.assertNotIn('record',{x['id'] for x in result['omitted']})
+        registry_path='.mt-agent-devkit/contracts/read-routing.json'
+        self.write(registry_path,json.dumps(REGISTRY))
+        original,m.REGISTRY=m.REGISTRY,self.root/registry_path
+        self.addCleanup(setattr,m,'REGISTRY',original)
+        with self.assertRaisesRegex(m.Blocked,'cannot be attested'):
+            m.attest(self.root,self.build(),'record',returned_complete=True,truncation_recovered=True)
+
+    def test_other_missing_sources_still_block(self):
+        context=copy.deepcopy(self.request['context'])
+        context['story']=dict(source=self.OWN_RECORD,coverage={'kind':'full'},reason='own record as context')
+        self.remove(self.OWN_RECORD)
+        with self.assertRaisesRegex(m.Blocked,'missing source'): self.build(context=context)
+        context=copy.deepcopy(self.request['context'])
+        context['memory_match']=dict(source=self.OWN_MEMORY.replace('.md','_Archive.md'),coverage={'kind':'fact','fact':'1'},reason='match')
+        with self.assertRaisesRegex(m.Blocked,'missing source'): self.build(triggers=['memory_recall'],context=context)
+        self.remove('.mt-agent-devkit/context/Project_Priming_Bootstrap.md')
+        with self.assertRaisesRegex(m.Blocked,'missing source: .mt-agent-devkit/context'): self.build()
+
+    def test_dangling_link_is_not_absent(self):
+        self.remove(self.OWN_RECORD)
+        self.symlink(self.OWN_RECORD,'docs/gone.md')
+        with self.assertRaisesRegex(m.Blocked,'missing source'): self.build()
+        self.remove(self.OWN_RECORD)
+        folder=self.root/self.OWN_RECORD.rsplit('/',1)[0]
+        shutil.rmtree(folder)
+        self.symlink(self.OWN_RECORD.rsplit('/',1)[0],'docs/gone')
+        with self.assertRaisesRegex(m.Blocked,'missing source'): self.build()
+
+    def test_verified_routing_with_absent_memory_keeps_full_reads(self):
+        registry=copy.deepcopy(REGISTRY)
+        registry['common_capabilities']['verified_providers']=['codex']
+        registry['common']={}
+        registry['role_sources']={}
+        self.remove(self.OWN_MEMORY)
+        reads={x['id']:x for x in m.build(self.root,self.request,registry=registry)['reads']}
+        self.assertEqual(reads['memory']['coverage'],{'kind':'full'})
+        self.assertTrue(reads['memory']['absent'])
+        self.assertNotIn('standing_checks',reads)
+        self.assertNotEqual(reads['common']['source'],registry['common_capabilities']['core'])
+
 
 SKILL = '.mt-agent-devkit/skills/{}/SKILL.md'.format
 ON_DEMAND = '.mt-agent-devkit/rules/Agent_Common_Read_On_Demand.md'

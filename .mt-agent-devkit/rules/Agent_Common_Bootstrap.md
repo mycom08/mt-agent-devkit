@@ -29,6 +29,8 @@ Your instruction file lists the exact paths for your Project Priming, Working Re
 <!-- BEGIN GENERATED working-record part format: edit .mt-agent-devkit/skills/working-record/SKILL.md, then regenerate -->
    **Updating it (every session, start and end):** rewrite-in-place snapshot semantics — the record holds only the current-state snapshot, not an append-only log; nothing outside the owning agent ever reads it, so nothing is lost by replacing rather than appending. At session end, overwrite Completed / In Progress / Impediments with this session's current state (never appended alongside a prior session's). Access control: read and update only your own record, never another agent's. Exception: the orchestrator acting as PO under `po_execution: orchestrator` owns the PO record and memory for that activity.
 
+   **Missing file:** when a required read or write finds your own record absent (a manifest entry marked `absent: true` included), create it and its folder with `# <Role> Working Record` and the snapshot format below, never skip it; then rebuild any manifest from the same request. The clean single-session exemption is unchanged.
+
    **Retention:** keep only the 3 most recent story entries (unit is story entries, not calendar days) — delete older entries before writing the new one. Enforced cap: **≤ 10,000 characters** (`wc -c`, not a line count; `≤ 60 lines` is non-enforced structural guidance only). Gitignored — never commit.
 
    **Snapshot entry format**, one per story: **Story:** ST-XXXXXX · **Completed:** what was done, with file paths/PR numbers · **In Progress:** current work and next priorities · **Impediments:** blockers/questions/dependencies (none if clear). Bullets, not paragraphs — 3–6 one-line bullets under Completed (story ID + outcome + PR/commit ref), one bullet per open hand-off under In Progress. Evidence by pointer — link to the retro/PR/issue/memory fact, never re-narrate the session; key decisions only, no session trivia.
@@ -39,7 +41,7 @@ Your instruction file lists the exact paths for your Project Priming, Working Re
 <!-- END GENERATED working-record part format -->
 <!-- BEGIN GENERATED pre-work part resume: edit .mt-agent-devkit/skills/pre-work/SKILL.md, then regenerate -->
 3. Your Rules — read exactly the one rules file named in your instruction file's Pre-Work Checklist, and nothing else from your role's rules set. Where that file is a `*_Rules_Bootstrap.md`, it is the *whole* bootstrap-tier read: everything else is behind its own routing table, fetched only when a trigger fires. Where your role has no `_Bootstrap` file yet, the named `*_Rules.md` is still read in full.
-4. Your Memory — durable conventions and decisions
+4. Your Memory — durable conventions and decisions. Create your absent record or memory (`working-record`, `agent-memory`).
 
 **Resumed session (continuing via the selected adapter):**
 1. Skip Project Priming — already in context
