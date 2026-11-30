@@ -2509,8 +2509,8 @@
     {
       "id": "check_gh_posts.py",
       "path": "assets/check_gh_posts.py",
-      "sha256": "779d80dccf7b1a276ef7aa2c8f43ac017ecc7158e4c7fe59a9d53b0c02aa7559",
-      "bytes": 35813,
+      "sha256": "d82838aa739366e94cdddb991fac101d90febbc7390169beacc1a610f9952638",
+      "bytes": 38107,
       "kind": "script"
     },
     {

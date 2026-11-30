@@ -43,16 +43,27 @@ class Unparseable(ValueError):
 # --- Shell reading -----------------------------------------------------------
 
 class Word:
-    def __init__(self, text, raw, dynamic):
+    def __init__(self, text, raw, dynamic, substituted=False):
         self.text = text          # value as far as it can be known
         self.raw = raw            # source spelling
         self.dynamic = dynamic    # part of the value is only known at run time
+        # `text` keeps source that the shell replaces at run time (backticks, an expanding here-document).
+        self.substituted = substituted
+
+    @property
+    def complete(self):
+        return not (self.dynamic or self.substituted)
+
+    def part(self, text, raw):
+        """A value cut out of this word, as in `--body=value`."""
+        return Word(text, raw, self.dynamic, self.substituted)
 
 
 class Command:
     def __init__(self, piped_from):
         self.words = []
         self.heredoc = None
+        self.heredoc_expands = False
         self.herestring = None
         self.redirects = []       # (operator, Word)
         self.piped_from = piped_from
@@ -196,29 +207,41 @@ class ShellReader:
                 lines.append(line)
             body = "\n".join(lines)
             command.heredoc = body if quoted else re.sub(r"\\([$`\\])", r"\1", body)
+            command.heredoc_expands = not quoted and self._expands(body)
         pending.clear()
 
+    def _expands(self, text):
+        """Whether the shell would replace part of this unquoted or double-quoted text."""
+        unescaped = re.sub(re.escape(self.escape) + ".", "", text, flags=re.S)
+        pattern = r"\$[A-Za-z0-9_({?$^]" if self.powershell else r"`|\$[A-Za-z0-9_({@*#?$!-]"
+        return bool(re.search(pattern, unescaped))
+
     def _read_word(self):
-        start, parts, dynamic = self.position, [], False
+        start, parts, dynamic, substituted = self.position, [], False, False
         while self.position < len(self.source):
             char = self.source[self.position]
             following = self.source[self.position + 1:self.position + 2]
             if char in " \t\r\n;&|()<>":
                 break
             if self.powershell and re.compile(r"@['\"][ \t]*\n").match(self.source, self.position):
-                parts.append(self._read_here_string())
+                expandable = self.source[self.position + 1] == '"'
+                text = self._read_here_string()
+                parts.append(text)
+                substituted = substituted or expandable and self._expands(text)
             elif char == "'":
                 parts.append(self._read_single_quoted())
             elif char == '"':
-                text, quoted_dynamic = self._read_double_quoted()
+                text, quoted_dynamic, quoted_substituted = self._read_double_quoted()
                 parts.append(text)
                 dynamic = dynamic or quoted_dynamic
+                substituted = substituted or quoted_substituted
             elif char == "$" and following == "'" and not self.powershell:
                 parts.append(self._read_ansi_quoted())
             elif char == "$":
-                text, expanded_dynamic = self._read_expansion()
+                text, expanded_dynamic, expanded_substituted = self._read_expansion()
                 parts.append(text)
                 dynamic = dynamic or expanded_dynamic
+                substituted = substituted or expanded_substituted
             elif char == self.escape:
                 if following == "\n":
                     break
@@ -229,11 +252,13 @@ class ShellReader:
                     parts.append(char + following)
                 self.position += 2
             else:
+                # Only bash gets here with a backtick: in PowerShell it is the escape.
+                substituted = substituted or char == "`"
                 parts.append(char)
                 self.position += 1
         if self.position == start:
             raise Unparseable("unreadable shell text")
-        return Word("".join(parts), self.source[start:self.position], dynamic)
+        return Word("".join(parts), self.source[start:self.position], dynamic, substituted)
 
     def _read_here_string(self):
         quote = self.source[self.position + 1]
@@ -267,7 +292,7 @@ class ShellReader:
         return re.sub(r"\\(.)", lambda found: escapes.get(found.group(1), found.group(1)), match.group(1))
 
     def _read_double_quoted(self):
-        parts, dynamic = [], False
+        parts, dynamic, substituted = [], False, False
         self.position += 1
         while self.position < len(self.source):
             char = self.source[self.position]
@@ -278,7 +303,7 @@ class ShellReader:
                     parts.append('"')
                     self.position += 1
                     continue
-                return "".join(parts), dynamic
+                return "".join(parts), dynamic, substituted
             if char == self.escape and following:
                 if self.powershell:
                     parts.append({"n": "\n", "t": "\t", "r": ""}.get(following, following))
@@ -288,10 +313,12 @@ class ShellReader:
                     parts.append(char + following)
                 self.position += 2
             elif char == "$":
-                text, expanded_dynamic = self._read_expansion()
+                text, expanded_dynamic, expanded_substituted = self._read_expansion()
                 parts.append(text)
                 dynamic = dynamic or expanded_dynamic
+                substituted = substituted or expanded_substituted
             else:
+                substituted = substituted or char == "`" and not self.powershell
                 parts.append(char)
                 self.position += 1
         raise Unparseable("unterminated quote")
@@ -304,17 +331,22 @@ class ShellReader:
             self._leave_subshell()
             # `$(cat <<'EOF' ... EOF)` is the usual way to pass a multi-line body.
             if len(inner) == 1 and [word.text for word in inner[0].words] == ["cat"] and inner[0].heredoc is not None:
-                return inner[0].heredoc.rstrip("\n"), False
-            return "", True
+                return inner[0].heredoc.rstrip("\n"), False, inner[0].heredoc_expands
+            return "", True, False
         match = re.compile(r"\$(?:\{([^}\n]*)\}|([A-Za-z_][A-Za-z0-9_]*(?::[A-Za-z_][A-Za-z0-9_]*)?))").match(self.source, self.position)
         if not match:
+            # Positional and special parameters, such as `$1`, `$@` or `$?`.
+            special = re.compile(r"\$(?:[0-9]|[?$^])" if self.powershell else r"\$[0-9@*#?$!-]").match(self.source, self.position)
+            if special:
+                self.position = special.end()
+                return "", True, False
             self.position += 1
-            return "$", False
+            return "$", False, False
         self.position = match.end()
         name = match.group(1) or match.group(2)
         if name in self.variables:
-            return self.variables[name], False
-        return "", True
+            return self.variables[name].text, False, self.variables[name].substituted
+        return "", True, False
 
     def _remember_assignment(self, command):
         words = command.words
@@ -322,13 +354,13 @@ class ShellReader:
             name, value = words[0].raw[1:], words[2]
         elif len(words) == 1 and re.match(r"[A-Za-z_][A-Za-z0-9_]*=", words[0].raw):
             name, text = words[0].text.split("=", 1)
-            value = Word(text, "", words[0].dynamic)
+            value = words[0].part(text, "")
         else:
             return
         if value.dynamic:
             self.variables.pop(name, None)
         else:
-            self.variables[name] = value.text
+            self.variables[name] = value
 
 
 # --- Finding the posts -------------------------------------------------------
@@ -364,7 +396,7 @@ class Workspace:
         self.pushed = []          # (scope, directory before) for `popd`
         self.scope = ()
         self.unplaced = False     # a relative path could not be read for lack of a directory
-        self.written = {}         # path -> text written earlier in this command, or None if unknown
+        self.written = {}         # path -> what `read` returns for a file written earlier in this command
         self.switched_to = None   # branch switched to earlier in this command, "" if unknown
 
     def _moved_scope(self):
@@ -395,7 +427,7 @@ class Workspace:
         return result.stdout.strip() or None
 
     def resolve(self, word):
-        if word.dynamic or not word.text:
+        if not word.complete or not word.text:
             return None
         path = os.path.expanduser(word.text)
         if not os.path.isabs(path):
@@ -405,17 +437,18 @@ class Workspace:
         return os.path.normpath(path)
 
     def read(self, word):
+        """Returns (text or None, whether the text is what the command will see)."""
         path = self.resolve(word)
         if path is None:
-            self.unplaced = self.unplaced or bool(word.text) and not word.dynamic
-            return None
+            self.unplaced = self.unplaced or bool(word.text) and word.complete
+            return None, False
         if path in self.written:
             return self.written[path]
         try:
             with open(path, "rb") as stream:
-                return stream.read().decode("utf-8-sig", "replace")
+                return stream.read().decode("utf-8-sig", "replace"), True
         except OSError:
-            return None
+            return None, False
 
     def track(self, command):
         words = program_words(command)
@@ -433,11 +466,11 @@ class Workspace:
         for operator, target in command.redirects:
             if operator.startswith("<") or operator == ">&":
                 continue
-            known = command.heredoc if name == "cat" and len(words) == 1 and operator in (">", ">|") else None
-            self._mark_written(target, known)
+            known = name == "cat" and len(words) == 1 and operator in (">", ">|") and command.heredoc is not None
+            self._mark_written(target, (command.heredoc, not command.heredoc_expands) if known else (None, False))
         if name in ("tee", "set-content", "out-file", "add-content", "cp", "mv", "copy-item", "move-item"):
             for argument in arguments:
-                self._mark_written(argument, None)
+                self._mark_written(argument, (None, False))
 
     def _return_to_pushed(self):
         if not self.pushed or self.pushed[-1][0] != self.scope:
@@ -461,33 +494,33 @@ class Workspace:
                 return
         self.switched_to = next((value for value in rest if STORY_ID.search(value)), "")
 
-    def _mark_written(self, target, text):
+    def _mark_written(self, target, content):
         path = self.resolve(target)
         if path is not None:
-            self.written[path] = text
+            self.written[path] = content
 
 
 def piped_text(command, workspace):
-    """The text arriving on a command's stdin, when it can be known."""
+    """The text arriving on a command's stdin, in the form `Workspace.read` returns."""
     if command.heredoc is not None:
-        return command.heredoc
+        return command.heredoc, not command.heredoc_expands
     if command.herestring is not None:
-        return command.herestring.text
+        return command.herestring.text, command.herestring.complete
     for operator, target in command.redirects:
         if operator == "<":
             return workspace.read(target)
     source = command.piped_from
     if source is None:
-        return None
+        return None, False
     words = program_words(source)
     name = program_name(words)
     if name == "cat" and len(words) == 2:
         return workspace.read(words[1])
-    if name == "cat" and len(words) == 1:
-        return source.heredoc
+    if name == "cat" and len(words) == 1 and source.heredoc is not None:
+        return source.heredoc, not source.heredoc_expands
     if len(words) == 1 and words[0].raw[:1] in ("$", "@", "'", '"'):
-        return words[0].text
-    return None
+        return words[0].text, words[0].complete
+    return None, False
 
 
 def gh_subcommand(words):
@@ -514,7 +547,7 @@ def create_flags(words):
                 if value != "false":
                     flags[name] = None
             elif has_value:
-                flags[name] = Word(value, word.raw.partition("=")[2], word.dynamic)
+                flags[name] = word.part(value, word.raw.partition("=")[2])
             else:
                 index += 1
                 flags[name] = words[index] if index < len(words) else None
@@ -527,7 +560,7 @@ def create_flags(words):
                 value = text[offset + 1:]
                 value = value[1:] if value.startswith("=") else value
                 if value:
-                    flags[name] = Word(value, value, word.dynamic)
+                    flags[name] = word.part(value, value)
                 else:
                     index += 1
                     flags[name] = words[index] if index < len(words) else None
@@ -561,14 +594,13 @@ def body_problems(flags, unknown, command, workspace):
     if value is None:
         text, complete = None, False
     elif name == "--body":
-        text, complete = value.text, not value.dynamic
+        text, complete = value.text, value.complete
     else:
         workspace.unplaced = False
-        text = piped_text(command, workspace) if value.text == "-" else workspace.read(value)
+        text, complete = piped_text(command, workspace) if value.text == "-" else workspace.read(value)
         # The file may well be readable where the command runs, which is not known here.
         if text is None and workspace.unplaced:
             return []
-        complete = text is not None
     if text is not None:
         prose, _ = split_fences(text)
         if ISSUE_LINK.search(without_code_and_links(prose)):
@@ -611,7 +643,7 @@ def parse_gh(command, workspace):
                         index += 1
                         flags.append((name, words[index] if index < len(words) else None))
                     else:
-                        flags.append((name, Word(value, value, words[index].dynamic)))
+                        flags.append((name, words[index].part(value, value)))
                 elif name == "--approve" and value != "false":
                     flags.append((name, None))
             else:
@@ -634,7 +666,7 @@ def parse_short_flags(words, index, flags):
             name = {"b": "--body", "F": "--body-file", "R": "--repo"}[letter]
             value = text[offset + 1:].lstrip("=")
             if value:
-                flags.append((name, Word(value, value, words[index].dynamic)))
+                flags.append((name, words[index].part(value, value)))
             else:
                 index += 1
                 flags.append((name, words[index] if index < len(words) else None))
@@ -650,7 +682,7 @@ def bodies_of(flags, command, workspace):
         if name == "--body":
             bodies.append(value.text)
         elif name == "--body-file":
-            text = piped_text(command, workspace) if value.text == "-" else workspace.read(value)
+            text, _ = piped_text(command, workspace) if value.text == "-" else workspace.read(value)
             if text is not None:
                 bodies.append(text)
     return bodies

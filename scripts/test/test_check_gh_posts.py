@@ -336,6 +336,43 @@ class PrCreateRules(PrCreateCase):
                 self.assertIn("--body-file", reason)
                 self.assertNotIn("needs a `Closes", reason)
 
+    def test_run_time_values_in_a_body_say_cannot_read_body(self):
+        (self.cwd / "body.md").write_text("Closes #12\n", encoding="utf-8")
+        bash = ['--body "`cat body.md`"', "--body `cat body.md`", '--body="`cat body.md`"', '-b"`cat body.md`"',
+                '--body "Notes: `cat body.md`"', "--body-file `echo body.md`", '--body-file "$1"', "--body-file - <<< $1",
+                '--body-file - <<< "`cat body.md`"', "--body-file - <<EOF\n`cat body.md`\nEOF",
+                "--body-file - <<EOF\n$(cat body.md)\nEOF", '--body "$(cat <<EOF\n$BODY\nEOF\n)"']
+        bash += ['--body "%s"' % name for name in ("$1", "$@", "$*", "$#", "$?", "$$", "$!", "$-", "$0", "${1}", "${@}")]
+        bash += ["--body $1", "--body $@"]
+        commands = [("gh pr create " + TITLE + " " + body, "Bash") for body in bash]
+        commands += [(prefix + "gh pr create " + TITLE + " " + body, "Bash") for prefix, body in (
+            ('B="`cat body.md`"; ', '--body "$B"'), ("B=$1; ", '--body "$B"'),
+            ("cat > new.md <<EOF\n$(cat body.md)\nEOF\n", "-F new.md"), ('echo "$1" | ', "--body-file -"),
+            ('"$1" | ', "--body-file -"))]
+        commands += [("gh pr create " + TITLE + " " + body, "PowerShell") for body in (
+            '--body "$1"', '--body "$?"', '--body @"\n$body\n"@')]
+        for command, tool in commands:
+            with self.subTest(command=command, tool=tool):
+                reason = self.claude(command, tool)["hookSpecificOutput"]["permissionDecisionReason"]
+                self.assertIn("cannot read body", reason)
+                self.assertNotIn("needs a `Closes", reason)
+                antigravity = {"toolCall": {"args": {"CommandLine": command, "Cwd": str(self.cwd)}}}
+                if tool == "Bash" and os.name != "nt" and '@"' not in command:
+                    answer = hook.respond("antigravity", json.dumps(antigravity))
+                    self.assertEqual("deny", answer["decision"])
+                    self.assertIn("cannot read body", answer["reason"])
+
+    def test_literal_backticks_and_dollars_are_still_readable(self):
+        for body in ("--body '`cat body.md`'", '--body "\\`x\\`"', "--body '$1'", '--body "costs \\$1"',
+                     "--body 'ends $'", '--body "ends $"', "--body-file - <<'EOF'\n`x` $1\nEOF",
+                     "--body-file - <<EOF\n\\`x\\` \\$1\nEOF"):
+            with self.subTest(body=body):
+                self.assertDenied(self.create(TITLE + " " + body), "needs a `Closes")
+        for body in ('--body "Closes #12 `date` $1"', "--body-file - <<EOF\nRefs #12 $(date)\nEOF"):
+            with self.subTest(body=body):
+                self.assertIsNone(self.create(TITLE + " " + body))
+        self.assertDenied(self.create('--title "wrong `x`" -F body.md'), "wrong PR title")
+
     def test_a_readable_body_without_closes_or_refs_is_denied(self):
         for text in ("Adds a thing.", "Fixes the thing in 12", "`Closes #12`", FENCE + "\nCloses #12\n" + FENCE,
                      "<!-- Refs #12 -->", "Encloses #12"):
