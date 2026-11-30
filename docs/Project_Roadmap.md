@@ -8,7 +8,6 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Now
 
-- Sprint-state and process fixes (sprint 16): shared sprint-state checks, a planned-story status, project-set sprint capacity, GitHub post and commit enforcement hooks and missing agent records, with a live testbed smoke test still to do; the hooks are not verified in native Antigravity or on Windows — [sprint-16 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-16), [#385](https://github.com/mycom08/mt-agent-devkit/issues/385)
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
 
 ## Next
@@ -24,6 +23,7 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Done
 
+- Sprint-state and process fixes (sprint 16): shared sprint-state checks, a planned-story status, project-set sprint capacity, GitHub post and commit enforcement hooks and missing agent records; smoke tested on the testbed with Claude in GitHub mode, with the hooks not verified in native Antigravity or on Windows — [sprint-16 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-16), [#385](https://github.com/mycom08/mt-agent-devkit/issues/385)
 - Analyze Requirements workflow for target projects: intake to approved specs, ADRs, roadmap, design and backlog stories; accepted on a partial real run, with PDF or Word input, strict mode, resume, open topics, correction rounds and blocked documents not verified — [#244](https://github.com/mycom08/mt-agent-devkit/issues/244)
 - Workflow test-run fixes (sprint 15): branch preflight judges the base by paths, the retro completion helper follows the installed runtime binding, and installed commands need no repository placeholder — [#372](https://github.com/mycom08/mt-agent-devkit/issues/372), [#371](https://github.com/mycom08/mt-agent-devkit/issues/371), [#370](https://github.com/mycom08/mt-agent-devkit/issues/370)
 - Project-owned model and effort override (sprint 13): `agent_models` in `project_settings.json` overrides model and effort per role or policy, pinned per run and preserved by sync — [#322](https://github.com/mycom08/mt-agent-devkit/issues/322)
