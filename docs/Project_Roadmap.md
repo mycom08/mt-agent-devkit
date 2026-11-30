@@ -8,7 +8,7 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Now
 
-- Sprint-state and process fixes (sprint 16): shared sprint-state checks, a planned-story status, project-set sprint capacity, GitHub post and commit enforcement hooks and missing agent records, with a live testbed run of the hooks still to do; the hooks are not verified in native Antigravity or on Windows — [sprint-16 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-16), [#385](https://github.com/mycom08/mt-agent-devkit/issues/385)
+- Sprint-state and process fixes (sprint 16): shared sprint-state checks, a planned-story status, project-set sprint capacity, GitHub post and commit enforcement hooks and missing agent records, with a live testbed smoke test still to do; the hooks are not verified in native Antigravity or on Windows — [sprint-16 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-16), [#385](https://github.com/mycom08/mt-agent-devkit/issues/385)
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
 
 ## Next
