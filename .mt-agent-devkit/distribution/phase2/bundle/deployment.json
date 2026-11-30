@@ -878,8 +878,8 @@
     {
       "id": "skills/git-workflow",
       "path": "assets/skills_git-workflow",
-      "sha256": "4335bc3bd44981376ae4a0117988f9981ada5672bce4b8ad27d1bee11fb8ae71",
-      "bytes": 3996,
+      "sha256": "d1ec8b406492f0637f930ba8722fc79001395bda83c86dd5dc11477105ee9cef",
+      "bytes": 3977,
       "kind": "template"
     },
     {
@@ -1382,8 +1382,8 @@
     {
       "id": "skills/qa-validate",
       "path": "assets/skills_qa-validate",
-      "sha256": "624cc55756173daadc9cb5682c8608043666efac56c5ce8c5abb7acd3c064171",
-      "bytes": 2977,
+      "sha256": "e8527f7a031a79335f9393271e196877607029628817823b8a19242b17f84927",
+      "bytes": 3057,
       "kind": "template"
     },
     {
@@ -1676,8 +1676,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "c42af888a0ceab54295f0702f0afaed17b0cc032d987404d882f0427a73ada72",
-      "bytes": 55255,
+      "sha256": "281e491f1f4de54b55d97711c0ac75943544ee7126c356932f7d142e549bf5e1",
+      "bytes": 55250,
       "kind": "template"
     },
     {
@@ -1851,8 +1851,8 @@
     {
       "id": "Sync_Devkit_Project_Workflow",
       "path": "assets/Sync_Devkit_Project_Workflow",
-      "sha256": "cb097c0a85e5cb9ff3850f824f34e4856a4d7bdbab4e409b3db8ef7a3a385f02",
-      "bytes": 4828,
+      "sha256": "1a953cef12f47a17f1ab7c738b71fa7342e0f30f78556135885724e9464418b6",
+      "bytes": 5298,
       "kind": "template"
     },
     {
@@ -2376,8 +2376,8 @@
     {
       "id": "deployment.py",
       "path": "assets/deployment.py",
-      "sha256": "aded2e83ce2dd4b2bdd799acb78be015df0971246a654a363e776aef23f7939a",
-      "bytes": 40196,
+      "sha256": "052822ddf66395497e527935a840de262ae13751c37cd196716597251a42422e",
+      "bytes": 44598,
       "kind": "script"
     },
     {
@@ -2390,8 +2390,8 @@
     {
       "id": "version_notice.py",
       "path": "assets/version_notice.py",
-      "sha256": "00ba22ffaff0641643d58027534df0e70d0e8cee404617a0720c8d89f7b42e95",
-      "bytes": 1364,
+      "sha256": "794a5bc681c72285a0d733a0fd9ca1591ea1cbab344a529550a4050db1657f0b",
+      "bytes": 2102,
       "kind": "script"
     },
     {
@@ -2439,8 +2439,8 @@
     {
       "id": "Sync_Devkit_Workflow",
       "path": "assets/Sync_Devkit_Workflow",
-      "sha256": "cb097c0a85e5cb9ff3850f824f34e4856a4d7bdbab4e409b3db8ef7a3a385f02",
-      "bytes": 4828,
+      "sha256": "1a953cef12f47a17f1ab7c738b71fa7342e0f30f78556135885724e9464418b6",
+      "bytes": 5298,
       "kind": "template"
     },
     {
@@ -2509,8 +2509,8 @@
     {
       "id": "check_gh_posts.py",
       "path": "assets/check_gh_posts.py",
-      "sha256": "d82838aa739366e94cdddb991fac101d90febbc7390169beacc1a610f9952638",
-      "bytes": 38107,
+      "sha256": "6458c571e9794674cfa92b689fe346c71557b6c83bc13192d7fd902c7ca37db2",
+      "bytes": 43337,
       "kind": "script"
     },
     {

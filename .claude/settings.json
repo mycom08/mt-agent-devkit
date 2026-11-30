@@ -1,5 +1,17 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.mt-agent-devkit/distribution/phase2/version_notice.py\" || python \"$CLAUDE_PROJECT_DIR/.mt-agent-devkit/distribution/phase2/version_notice.py\" || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash|PowerShell",

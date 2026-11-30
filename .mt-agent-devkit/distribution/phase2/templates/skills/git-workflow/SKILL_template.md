@@ -20,12 +20,13 @@ description: Git workflow for every implementer - branch preflight inspect and c
 2. **Strict mode:** `<primary-id> [<secondary-id>]: <message>` per `Strict_Mode_Story_Guide.md` (Commit Message Format); no `Story:` footer, no type prefix.
 3. Subject-line length is a non-blocking style nit: a reviewer notes it in a PR comment but never requests changes or starts a fix loop over length alone. The rest of the convention is blocking.
 4. Never commit runtime state (memory, working records, retros, telemetry, pipeline state): `handoff`.
+5. **Hook:** `commit-msg` blocks a non-Conventional header or missing story footer; strict mode: a wrong header or ID on `story/` branches.
 
 ## 3. `[skip ci]` — decided by the CI path filter, not the file extension
 
 1. Before adding `[skip ci]`, read the `paths:` list of every workflow in `.github/workflows/`. If **any** file in the push matches **any** of those paths, the push must **not** carry `[skip ci]`, whatever the file type.
 2. Safe to skip only for non-code changes outside every active filter (for example `docs/**` when no workflow filters it): put `[skip ci]` on its own line in the head commit's message body. Never on a push containing code, config or build-file changes.
-3. Why: `[skip ci]` leaves an **empty** check rollup, not a failing one, and the merge gate reads "no checks failed"; a suppressed required check looks like a repo with no CI. An empty commit cannot undo it: path-filtered triggers evaluate changed files, so recovery needs a real change under a filtered path.
+3. Why: `[skip ci]` leaves an **empty** check rollup, which the merge gate reads as "no checks failed". An empty commit cannot undo it: path-filtered triggers evaluate changed files, so recovery needs a real change under a filtered path.
 
 ## 4. Pull Request
 
@@ -38,7 +39,7 @@ The only way any role, or the orchestrator, creates a PR:
    gh pr create --base <feature-branch> --title "[ST-XXXXXX][FEATURE] Story title" --body-file {RUNTIME_ROOT}/tmp/<story>/pr_body.md
    ```
 
-3. Wait for TL approval before merging; no merge without TL code review.
+3. No merge without TL code review.
 
 **Hook:** on a story-ID branch, `gh pr create` is denied for a wrong or missing story title, a body without `Closes #N`/`Refs #N`, or an unreadable body ("cannot read body"). PR bodies are exempt from the bare-number ban.
 
@@ -48,4 +49,4 @@ The only way any role, or the orchestrator, creates a PR:
 
 1. Merge: `gh pr merge <number> --merge`.
 2. Sync: `git checkout <feature-branch> && git pull origin <feature-branch>`.
-3. Confirm the merge commit is present locally before reporting completion. **Gate:** never signal merge completion until the local branch is switched and synced.
+3. Confirm the merge commit is present locally before reporting completion. Never signal completion before that.

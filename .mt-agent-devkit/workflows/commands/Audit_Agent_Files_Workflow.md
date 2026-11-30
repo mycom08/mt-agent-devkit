@@ -153,7 +153,7 @@ Runs only when at least one `D-n`/`RP-n`/`X-n` finding was approved.
 7. **Capture post-edit state:** `git status --short` and `git diff --stat HEAD` (the file list that scopes a possible revert), and a second validator run with the **same explicit paths** as step 3.
 8. **Compare validator runs** by file and message, ignoring line numbers (edits shift them) and lines under `distribution/phase2/bundle/` (compiled output, covered by `--check`). Any `[ERROR]` that appears more often after the batch than in the baseline is a **new finding** — regardless of which file it's in or whether it looks related to this batch's edits. A failing `build_bundle.py --check` or `generate_common_blocks.py --check` counts the same way.
    - **New finding → revert the whole batch**, including the bundle, `changes.json` and `CHANGELOG.md` edits: `git restore --staged --worktree <every tracked file from step 7>`, and delete only the untracked files this batch created. Do not attempt a partial keep — a new finding cannot be reliably attributed to one of the applied edits.
-   - **No new finding → keep the batch.** Stage the changed files and commit them on the dedicated branch, message: `audit: apply <N> finding(s) from audit_report_YYYYMMDD_HHMMSS.md` listing the applied finding IDs in the body.
+   - **No new finding → keep the batch.** Stage the changed files and commit them on the dedicated branch, message: `chore(audit): apply <N> audit finding(s)` with the report name `audit_report_YYYYMMDD_HHMMSS.md` and the applied finding IDs in the body.
 
 Git is the revert mechanism; the comparison in step 8 only triggers it. Scope the revert to exactly the files this batch touched, never a wider `git reset`/`git clean`.
 

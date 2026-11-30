@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Pre-tool hook enforcing the `comment`, `pr-review` and `git-workflow` skill rules on GitHub posts.
+"""Shared hook for the `comment`, `pr-review` and `git-workflow` skill rules.
 
-Usage (hook JSON on stdin): check_gh_posts.py [claude|antigravity]
+Two entry points:
+- pre-tool hook on GitHub posts (hook JSON on stdin): check_gh_posts.py [claude|antigravity]
+- git `commit-msg` hook: check_gh_posts.py commit-msg <message-file>
+  Exits 65 to block the commit and 0 otherwise, including on any failure of its own.
 
-Always exits 0: only a JSON `deny` blocks a command. Anything that cannot be
+The pre-tool hook always exits 0: only a JSON `deny` blocks a command. Anything that cannot be
 parsed or read passes, because the hook enforces rules and is not a sandbox. The
 one exception: on a story branch, a `gh pr create` body that cannot be read is denied.
 Without an absolute working directory in the payload, a relative body file cannot
@@ -30,6 +33,18 @@ CREATE_SHORT_FLAGS = {"t": "--title", "b": "--body", "F": "--body-file", "H": "-
 CREATE_VALUE_FLAGS = set(CREATE_SHORT_FLAGS.values()) | {"--recover", "--hostname"}
 STORY_ID = re.compile(r"ST-\d{6}(?!\d)")
 ISSUE_LINK = re.compile(r"(?<![\w-])(?:closes|refs):?[ \t]+(?:[\w.-]+/[\w.-]+)?#\d+\b", re.I)
+# Only this exit code blocks a commit: the launcher passes every other result, so a
+# crash or an interpreter that cannot start never stops one.
+COMMIT_BLOCKED = 65
+COMMIT_TYPES = ("feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "ci", "chore", "revert")
+# Headers git writes itself, and the devkit's own bookkeeping commits.
+EXEMPT_HEADERS = ("Merge ", 'Revert "', 'Reapply "', "fixup!", "squash!", "amend!", "Agent:",
+                  "prototype adaptation:")
+CONVENTIONAL_HEADER = re.compile(r"(?:%s)(?:\([^()]+\))?!?: \S" % "|".join(COMMIT_TYPES))
+STRICT_HEADER = re.compile(r"(?:(?P<story>ST-\d{6})|(?P<external>[^\s\[\]:]+) \[ST-\d{6}\]): (?P<message>\S.*)")
+HEADER_CAP = 50
+STRICT_MESSAGE_CAP = 60
+SCISSORS = " ------------------------ >8 ------------------------"
 # `<root>/.mt-agent-devkit/scripts/<this file>`, in this repository and in every install.
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BODY_FIX = ("Write the body to a file with the file tool and pass `--body-file` with that literal path: "
@@ -38,6 +53,20 @@ BODY_FIX = ("Write the body to a file with the file tool and pass `--body-file` 
 
 class Unparseable(ValueError):
     pass
+
+
+def git_output(*arguments):
+    """The stripped output of a read-only git command, or None when there is none."""
+    try:
+        result = subprocess.run(["git", *arguments], capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return result.stdout.strip() or None
+
+
+def current_branch(directory="."):
+    """None on a detached HEAD and wherever the branch cannot be read."""
+    return git_output("-C", directory, "symbolic-ref", "--quiet", "--short", "HEAD")
 
 
 # --- Shell reading -----------------------------------------------------------
@@ -417,14 +446,7 @@ class Workspace:
         # An unmoved command with no directory in the payload still belongs to this project.
         if directory is None and self._moved_scope() is None:
             directory = PROJECT_ROOT
-        if directory is None:
-            return None
-        try:
-            result = subprocess.run(["git", "-C", directory, "symbolic-ref", "--quiet", "--short", "HEAD"],
-                                    capture_output=True, text=True, timeout=5)
-        except (OSError, subprocess.SubprocessError):
-            return None
-        return result.stdout.strip() or None
+        return None if directory is None else current_branch(directory)
 
     def resolve(self, word):
         if not word.complete or not word.text:
@@ -827,6 +849,92 @@ def evaluate(posts):
     return list(dict.fromkeys(denials)), list(dict.fromkeys(warnings))
 
 
+# --- Commit messages ---------------------------------------------------------
+
+def commit_lines(text):
+    """The message as git will record it, without what an editor session adds."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    # git sets `GIT_EDITOR=:` when no editor opens; `#` lines are then part of the message.
+    if os.environ.get("GIT_EDITOR") != ":":
+        comment = git_output("config", "--get", "core.commentChar")
+        comment = "#" if comment in (None, "auto") else comment
+        if comment + SCISSORS in lines:
+            lines = lines[:lines.index(comment + SCISSORS)]
+        lines = [line for line in lines if not line.startswith(comment)]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    return [line.rstrip() for line in lines]
+
+
+def project_mode():
+    """`strict` or `github`, from the install receipt; the devkit repository has none."""
+    receipt = os.path.join(PROJECT_ROOT, ".mt-agent-devkit", "install-receipt.json")
+    if not os.path.exists(receipt):
+        return "github"
+    with open(receipt, encoding="utf-8-sig") as stream:
+        return json.load(stream)["mode"]
+
+
+def github_commit_findings(lines, branch):
+    header, denials, warnings = lines[0], [], []
+    if not CONVENTIONAL_HEADER.match(header):
+        denials.append("header must be `<type>(<scope>): <subject>` (scope optional) with a type from: %s."
+                       % ", ".join(COMMIT_TYPES))
+    stories = STORY_ID.findall(branch or "")
+    if stories and not any(re.match(r"Story:[ \t]*%s(?!\d)" % story, line)
+                           for story in stories for line in lines[1:]):
+        denials.append("missing the `Story: %s` footer for this branch." % stories[0])
+    if len(header) > HEADER_CAP:
+        warnings.append("header is %d characters (limit %d)." % (len(header), HEADER_CAP))
+    return denials, warnings
+
+
+def branch_names_id(name, identifier):
+    """Whether `<name>` of a `story/<id>-<slug>` branch starts with exactly this ID."""
+    if name != identifier and not name.startswith(identifier + "-"):
+        return False
+    # `PROJ` is not the ID of `story/PROJ-123-slug`.
+    return identifier[-1].isdigit() or not re.match(r"-\d+(?:-|$)", name[len(identifier):])
+
+
+def strict_commit_findings(lines, branch):
+    if not (branch or "").startswith("story/"):
+        return [], []
+    match = STRICT_HEADER.fullmatch(lines[0])
+    if not match:
+        return ["header must be `ST-XXXXXX: <message>` or `<external-id> [ST-XXXXXX]: <message>`."], []
+    denials, warnings = [], []
+    identifier = match["story"] or match["external"]
+    if not branch_names_id(branch[len("story/"):], identifier):
+        denials.append("header ID `%s` does not match branch `%s`." % (identifier, branch))
+    if len(match["message"]) > STRICT_MESSAGE_CAP:
+        warnings.append("message is %d characters (limit %d)." % (len(match["message"]), STRICT_MESSAGE_CAP))
+    return denials, warnings
+
+
+def commit_findings(text, mode, branch):
+    lines = commit_lines(text)
+    # git itself aborts an empty message.
+    if not lines or lines[0].startswith(EXEMPT_HEADERS):
+        return [], []
+    check = strict_commit_findings if mode == "strict" else github_commit_findings
+    return check(lines, branch)
+
+
+def check_commit_message(path):
+    try:
+        with open(path, "rb") as stream:
+            text = stream.read().decode("utf-8-sig", "replace")
+        denials, warnings = commit_findings(text, project_mode(), current_branch())
+        for title, items in (("Commit blocked by check_gh_posts (rules: `git-workflow` skill):", denials),
+                             ("check_gh_posts warning:", warnings)):
+            if items:
+                print("\n".join([title] + ["- " + item for item in items]), file=sys.stderr)
+    except Exception:  # fail open: a hook defect must never stop commits
+        return 0
+    return COMMIT_BLOCKED if denials else 0
+
+
 # --- Provider adapter --------------------------------------------------------
 
 def read_request(provider, payload):
@@ -881,6 +989,8 @@ def respond(provider, raw):
 
 
 def main(argv):
+    if argv[:1] == ["commit-msg"]:
+        return check_commit_message(argv[1]) if len(argv) > 1 else 0
     provider = argv[0] if argv and argv[0] in ("claude", "antigravity") else None
     answer = respond(provider, sys.stdin.buffer.read().decode("utf-8", "replace"))
     if answer is not None:

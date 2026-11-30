@@ -1,8 +1,12 @@
-"""Best-effort release notice from verified shared receipt, never a migration."""
+"""Session start: best-effort release notice and a missing commit-msg hook.
+
+The notice reads the verified shared receipt and never migrates.
+"""
 import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 
 def notice(root):
@@ -26,5 +30,22 @@ def notice(root):
         return {}
 
 
+def commit_hook_notice(root):
+    """Install a missing commit-msg hook; returns what to report, or None."""
+    try:
+        # The engine sits beside this script; leave no bytecode in the project.
+        sys.dont_write_bytecode = True
+        import deployment
+        return deployment.commit_hook_message(deployment.install_commit_hook(root))
+    except Exception:  # best effort: session start must never fail
+        return None
+
+
+def session_start(root):
+    messages = [commit_hook_notice(root), notice(root).get("systemMessage")]
+    text = "\n".join(message for message in messages if message)
+    return {"systemMessage": text} if text else {}
+
+
 if __name__ == "__main__":
-    print(json.dumps(notice(Path.cwd())))
+    print(json.dumps(session_start(Path.cwd())))

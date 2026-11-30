@@ -264,7 +264,7 @@ These observable triggers route to the shared waiting contracts; Canonical read 
 5. **After successful branch creation on a new entry** → write `impl_session: <session_handle>` to state, then update story status to `in-progress`.
 6. **CI/CD check:** if the story's Technical Scope includes any file under `.github/workflows/`, the implementer **must** follow `.mt-agent-devkit/rules/CICD_Validation_Guide.md` before opening a PR
 7. **Deletion pre-check** — if the story involves deleting files: before executing any `git rm` or file deletion, post a comment on the GitHub Issue listing every file planned for deletion
-8. Agent implements and updates working record; commits use the format `[ST-XXXXXX][DEVKIT]: <message>`
+8. Agent implements and updates working record; commits follow the `git-workflow` skill (Conventional Commits header and `Story: ST-XXXXXX` footer)
 9. **After implementation is ready for review** → open PR; update story label to `status:review`
 10. Agent evaluates/completes its bound retrospective metadata under `Agent_Common_Bootstrap.md §7`; only required triggers load/write retrospective guidance and contributions before reporting back.
 11. **If blocked on external input** → agent follows the **Blocked Story Procedure** below; orchestrator stops the pipeline and notifies the user
