@@ -87,8 +87,8 @@
     {
       "id": "rules/Audit_Rules.md",
       "path": "assets/rules_Audit_Rules.md",
-      "sha256": "b83bc6246046e2a5968a00558fa77544890a46e6fb8aa397385aed39bd85be34",
-      "bytes": 5747,
+      "sha256": "0e9ce877ddfbd4d93698d980733b5a463145dca43ff074817f3e07c44d21874c",
+      "bytes": 5407,
       "kind": "template"
     },
     {
@@ -1851,8 +1851,8 @@
     {
       "id": "Sync_Devkit_Project_Workflow",
       "path": "assets/Sync_Devkit_Project_Workflow",
-      "sha256": "eb27a55809534d3d93ea1f8ebd65c5eb3bbd41bf6f77400e47f382dd6ae8bd9b",
-      "bytes": 5814,
+      "sha256": "313493aae161f6cdccc0a33f05a7f7334b908d4cb04f9eca7868b24194d446ee",
+      "bytes": 12821,
       "kind": "template"
     },
     {
@@ -2063,6 +2063,13 @@
       "path": "assets/claude_wrapper_ui_ux_designer",
       "sha256": "30864b66cc015ff02d28bfd9aea5faa921c7a6ea683b12a62671a00b8a4e6810",
       "bytes": 285,
+      "kind": "adapter"
+    },
+    {
+      "id": "claude/agent/sync-auditor",
+      "path": "assets/claude_agent_sync-auditor",
+      "sha256": "fc5cf42253056af8d16985f3aed0838b1d4e8b9176e227e92cd1317c6a4219b1",
+      "bytes": 200,
       "kind": "adapter"
     },
     {
@@ -2432,22 +2439,22 @@
     {
       "id": "build_bundle.py",
       "path": "assets/build_bundle.py",
-      "sha256": "dcb20ae1fd8e6e9098fead4f398f8bbab1983617eb8d60c5af7c47ca0eceea9a",
-      "bytes": 37192,
+      "sha256": "70105840caa5f00d79ce2e6e473800abebaf3b45114758653132952f28a1aad4",
+      "bytes": 37927,
       "kind": "script"
     },
     {
       "id": "Sync_Devkit_Workflow",
       "path": "assets/Sync_Devkit_Workflow",
-      "sha256": "eb27a55809534d3d93ea1f8ebd65c5eb3bbd41bf6f77400e47f382dd6ae8bd9b",
-      "bytes": 5814,
+      "sha256": "6c4e692497fdcb1e390360fa30602d6d930b17f5d8afaf4c9b4d67bb9121c310",
+      "bytes": 12814,
       "kind": "template"
     },
     {
       "id": "Workflow_Guide",
       "path": "assets/Workflow_Guide",
-      "sha256": "4078dbc2c8f31937d4c5e5eba3e5462927e0a99c38e3990fca39556e5ed35932",
-      "bytes": 8035,
+      "sha256": "49f29d2d2e9e243b39d65f21b9adf94816a135bf8992476dc29136c073348dbb",
+      "bytes": 8218,
       "kind": "template"
     },
     {
@@ -9339,6 +9346,30 @@
       "ownership": "managed",
       "profiles": [
         "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
+      "id": "claude/agent/sync-auditor",
+      "sources": [
+        "claude/agent/sync-auditor"
+      ],
+      "destination": ".claude/agents/sync-auditor.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo",
+        "project_root"
       ],
       "modes": [
         "github",

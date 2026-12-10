@@ -30,6 +30,7 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 
 - [ST-000398] Session start, install and sync no longer report the `commit-msg` hook when the project manages its own hooks; real failures are still reported.
 - [ST-000393] Claude role agents no longer load the Artifact tool, nor the `claude-artifacts` MCP tools (read, list and comment included) where artifacts ship that way (PO and BA also drop NotebookEdit); change a role's limit with `agent_tools` in `project_settings.json`, then run `sync devkit` and start a new session.
+- [ST-000394] `sync devkit` now ends by offering an independent read-only audit that reports findings by severity and origin, fixes nothing, and files upstream problems only if you agree.
 
 ### Bug Fixes
 

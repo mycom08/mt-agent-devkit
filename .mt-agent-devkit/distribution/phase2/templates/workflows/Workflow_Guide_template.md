@@ -134,6 +134,8 @@ Every agent request carries the definitions of the tools the agent can use, so a
 | Developer, Technical Lead, QA, UI/UX Designer | `Artifact` |
 | Product Owner, Business Analyst | `Artifact`, `NotebookEdit` |
 
+The optional audit after `sync devkit` uses the `sync-auditor` agent definition, which allows only Read, Grep, Glob and Bash. It is not a role, and `agent_tools` does not change it.
+
 To change a role's limit, set `agent_tools` in `.mt-agent-devkit/project_settings.json`, which `sync devkit` preserves:
 
 ```json

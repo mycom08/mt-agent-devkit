@@ -604,6 +604,14 @@ class AgentToolsTests(unittest.TestCase):
         self.assertNotIn("Skill", " ".join(self.builder.ROLE_DISALLOWED_TOOLS.values()))
         self.assertNotIn("mcp__", " ".join(self.builder.ROLE_DISALLOWED_TOOLS.values()))
 
+    def test_sync_auditor_is_a_limited_definition_and_not_a_role(self):
+        self.settings({"agent_tools": {"QA": {"disallowedTools": []}}})
+        self.install()
+        path = ".claude/agents/sync-auditor.md"
+        self.assertIn("\ntools: Read, Grep, Glob, Bash\nmodel: sonnet\n---\n", self.wrapper(path))
+        self.assertNotIn("instructions", self.wrapper(path))
+        self.assertNotIn(path, d.CLAUDE_WRAPPERS)
+
     def test_override_renders_survives_repeat_and_newer_release_and_can_be_removed(self):
         self.install()
         stock = self.wrapper(self.QA)

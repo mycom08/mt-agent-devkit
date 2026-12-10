@@ -33,6 +33,10 @@ SHARED_SKILLS = ("agent-security", "comment") + PO_SKILLS + COMMON_SKILLS + DEV_
 ROLE_DISALLOWED_TOOLS = {"developer": "Artifact", "technical_lead": "Artifact", "qa": "Artifact",
                          "product_owner": "Artifact, NotebookEdit", "business_analyst": "Artifact, NotebookEdit",
                          "ui_ux_designer": "Artifact"}
+# Tool limit of the post-sync auditor, an anonymous subagent and not a role: an
+# allow list, so no write or MCP tool reaches it. Its prompt is in the sync workflow.
+SYNC_AUDITOR = ("---\nname: sync-auditor\ndescription: Read-only check after sync devkit, spawned only by that workflow\n"
+                "tools: Read, Grep, Glob, Bash\nmodel: sonnet\n---\n\nFollow the prompt you were given. Change nothing.\n")
 
 
 def survivors(skills, instructions=None):
@@ -278,6 +282,9 @@ def build(root, destination):
                 content = "---\nname: " + slug + "\ndescription: Shared " + role + " role\ndisallowedTools: " + ROLE_DISALLOWED_TOOLS[slug] + "\n---\n\nRead .mt-agent-devkit/instructions/" + slug + "_instructions.md before work. Read the selected adapter supplied by the orchestrator and preserve concrete .claude/agents runtime bindings.\n"
                 aid = asset(provider + "/wrapper/" + slug, content.encode(), "adapter")
                 entry(provider + "/wrapper/" + slug, [aid], ".claude/agents/" + slug + ".md", owner="selected_provider", providers=(provider,), phase="discovery")
+        if provider == "claude":
+            aid = asset(provider + "/agent/sync-auditor", SYNC_AUDITOR.encode(), "adapter")
+            entry(provider + "/agent/sync-auditor", [aid], ".claude/agents/sync-auditor.md", profiles=("repo", "project_root"), owner="selected_provider", providers=(provider,), phase="discovery")
         aid = asset(provider + "/story_counter", b"0\n")
         entry(provider + "/story_counter", [aid], "." + provider + "/agents/docs/story_counter.txt", owner="selected_provider", ownership="runtime_seed", renderer="create_if_absent", providers=(provider,), modes=("strict",))
     for name in ("deployment.py", "provider_context.py", "version_notice.py", "migration.py", "sync.py", "lifecycle.py", "lifecycle.sh", "lifecycle.ps1", "build_bundle.py"):
