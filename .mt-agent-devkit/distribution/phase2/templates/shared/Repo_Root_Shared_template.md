@@ -41,6 +41,12 @@ The orchestrator (this top-level session) must read `{{AGENT_DIR_PREFIX}}/agents
 
 ---
 
+## Project Status Requests
+
+When the user says "report current status", "report project status", "report working status", "status report", "daily status" or "quick check status", load the `project-status` skill (`.mt-agent-devkit/skills/project-status/SKILL.md`) and follow it. It is read-only and starts no workflow.
+
+---
+
 ## Agent File Integrity
 
 **Agents and the orchestrator must never create, modify, or delete agent infrastructure files during sprint work or any other workflow.**

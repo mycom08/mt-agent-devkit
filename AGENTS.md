@@ -29,6 +29,12 @@ Only the top-level orchestrator reads
 to start or resume a workflow/story. Normal checks, questions, and ordinary edits
 do not trigger it. Spawned agents receive their own shared role paths directly.
 
+## Project Status Requests
+
+When the user says "report current status", "report project status", "report working status", "status report", "daily status" or "quick check status", read
+`.mt-agent-devkit/skills/project-status/SKILL.md` and follow it. It is read-only
+and starts no workflow.
+
 ## Project Overview
 
 mt-agent-devkit scaffolds an AI Scrum team into target projects. Internal harness

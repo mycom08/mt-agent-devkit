@@ -190,7 +190,15 @@ Devkit-internal, like the trace convention above. **Never give this file to a sp
 - **On workflow or stage completion** — after `init project`, `update project`, an `apply retros` batch, a `build software` stage, or a devkit sprint stage finishes, log what was done (deliverables, paths, PR/story refs).
 - **On explicit close** — if the user says "end session" or "wrap up", finalize the current entry before ending, even if no stage completed since the last write.
 
-**Trigger:** user says **"report working status"** (aliases: "status report", "daily status"). No agents are spawned — read the record directly and summarize the most recent entry to the user (include earlier retained entries only if asked for more history).
+A user status request is answered by Project Status below, which shows the latest entry (include earlier retained entries only if asked for more history).
+
+---
+
+## Project Status
+
+Trigger: user says **"report current status"**, **"report project status"**, **"report working status"**, **"status report"**, **"daily status"** or **"quick check status"**
+
+No agents are spawned. Read `.mt-agent-devkit/skills/project-status/SKILL.md` in full and follow it. It is read-only and starts no workflow.
 
 ---
 
@@ -209,6 +217,7 @@ These are the devkit's own workflows. The devkit also runs its own sprint workfl
 | Command | Alias | What it does |
 |---|---|---|
 | `workflow help` | — | Show this reference |
+| `report project status` | `status report` | Read-only report of sprint, work in flight, problems and roadmap |
 | `init project [path]` | `init project` | Scaffold a complete AI Scrum team setup into a target project (prompts for mode) |
 | `update project [path]` | `update project` | Apply latest local devkit templates to an already-initialized target project (same logic as `sync devkit` but uses local files) |
 | `build software <idea>` | — | End-to-end workflow: analyze idea, plan repo structure, split docs per repo, initialise repos, and wire the AI Scrum team (Stages 1–3 available; Stages 4–5 in a future release) |

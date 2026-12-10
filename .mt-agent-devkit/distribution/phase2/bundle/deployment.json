@@ -1548,6 +1548,34 @@
       "kind": "adapter"
     },
     {
+      "id": "skills/project-status",
+      "path": "assets/skills_project-status",
+      "sha256": "a143c837ef39f8065d002096acae0c5ba04f839803931ea07ba235cc8c635b55",
+      "bytes": 3216,
+      "kind": "template"
+    },
+    {
+      "id": "claude/skill/project-status",
+      "path": "assets/claude_skill_project-status",
+      "sha256": "6999d57b4dcf118902b4b42225a8de16ec529c0d16812932303e439ef9350f3a",
+      "bytes": 367,
+      "kind": "adapter"
+    },
+    {
+      "id": "antigravity/skill/project-status",
+      "path": "assets/antigravity_skill_project-status",
+      "sha256": "6999d57b4dcf118902b4b42225a8de16ec529c0d16812932303e439ef9350f3a",
+      "bytes": 367,
+      "kind": "adapter"
+    },
+    {
+      "id": "codex/skill/project-status",
+      "path": "assets/codex_skill_project-status",
+      "sha256": "6999d57b4dcf118902b4b42225a8de16ec529c0d16812932303e439ef9350f3a",
+      "bytes": 367,
+      "kind": "adapter"
+    },
+    {
       "id": "workflow_shared/Analyze_Requirements_Workflow.md",
       "path": "assets/workflow_shared_Analyze_Requirements_Workflow.md",
       "sha256": "08d060ee4019183913bf55f71cb04b0e8829a4fce493b089928458e80dfe51fe",
@@ -1858,8 +1886,8 @@
     {
       "id": "root_repo",
       "path": "assets/root_repo",
-      "sha256": "e5f77979ba918f92d4ee8ebc367cf1d2ad9733f28e5d2008e0ccb42f77c2c5ff",
-      "bytes": 2390,
+      "sha256": "4798901a9d42a2b8ba8d92a7fc0e4852b86eb23e7b5c9ae29dcd09c70dfee8e0",
+      "bytes": 2652,
       "kind": "template"
     },
     {
@@ -2439,8 +2467,8 @@
     {
       "id": "build_bundle.py",
       "path": "assets/build_bundle.py",
-      "sha256": "70105840caa5f00d79ce2e6e473800abebaf3b45114758653132952f28a1aad4",
-      "bytes": 37927,
+      "sha256": "ffe64a7d9e8bfd36ae9d5c989f1df1249b828c28170150994bcc8e1b3903405f",
+      "bytes": 38234,
       "kind": "script"
     },
     {
@@ -7741,6 +7769,100 @@
         "codex/skill/sprint-status"
       ],
       "destination": ".codex/skills/sprint-status/SKILL.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "codex"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
+      "id": "skills/project-status",
+      "sources": [
+        "skills/project-status"
+      ],
+      "destination": ".mt-agent-devkit/skills/project-status/SKILL.md",
+      "owner": "shared",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude",
+        "antigravity",
+        "codex"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "content",
+      "required": true
+    },
+    {
+      "id": "claude/skill/project-status",
+      "sources": [
+        "claude/skill/project-status"
+      ],
+      "destination": ".claude/skills/project-status/SKILL.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
+      "id": "antigravity/skill/project-status",
+      "sources": [
+        "antigravity/skill/project-status"
+      ],
+      "destination": ".antigravity/skills/project-status/SKILL.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "antigravity"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
+      "id": "codex/skill/project-status",
+      "sources": [
+        "codex/skill/project-status"
+      ],
+      "destination": ".codex/skills/project-status/SKILL.md",
       "owner": "selected_provider",
       "ownership": "managed",
       "profiles": [

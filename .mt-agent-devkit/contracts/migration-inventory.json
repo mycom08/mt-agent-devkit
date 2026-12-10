@@ -2777,6 +2777,54 @@
       ]
     },
     {
+      "source": ".claude/skills/project-status/SKILL.md",
+      "source_revision": null,
+      "baseline_sha256": null,
+      "ownership": "generated-wrapper",
+      "renderer": "skill",
+      "destination": ".mt-agent-devkit/skills/project-status/SKILL.md",
+      "consumers": [
+        "AGENTS.md",
+        ".mt-agent-devkit/instructions/orchestrator_instructions.md"
+      ],
+      "reason": "Post-baseline user status report skill (ST-000392); provider discovery wrapper generated from the canonical skill frontmatter.",
+      "consumer_contract": [
+        "native provider discovery"
+      ]
+    },
+    {
+      "source": ".antigravity/skills/project-status/SKILL.md",
+      "source_revision": null,
+      "baseline_sha256": null,
+      "ownership": "generated-wrapper",
+      "renderer": "skill",
+      "destination": ".mt-agent-devkit/skills/project-status/SKILL.md",
+      "consumers": [
+        "AGENTS.md",
+        ".mt-agent-devkit/instructions/orchestrator_instructions.md"
+      ],
+      "reason": "Post-baseline user status report skill (ST-000392); provider discovery wrapper generated from the canonical skill frontmatter.",
+      "consumer_contract": [
+        "native provider discovery"
+      ]
+    },
+    {
+      "source": ".codex/skills/project-status/SKILL.md",
+      "source_revision": null,
+      "baseline_sha256": null,
+      "ownership": "generated-wrapper",
+      "renderer": "skill",
+      "destination": ".mt-agent-devkit/skills/project-status/SKILL.md",
+      "consumers": [
+        "AGENTS.md",
+        ".mt-agent-devkit/instructions/orchestrator_instructions.md"
+      ],
+      "reason": "Post-baseline user status report skill (ST-000392); provider discovery wrapper generated from the canonical skill frontmatter.",
+      "consumer_contract": [
+        "native provider discovery"
+      ]
+    },
+    {
       "source": ".claude/skills/po-plan-sprint/SKILL.md",
       "source_revision": null,
       "baseline_sha256": null,
