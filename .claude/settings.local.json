@@ -135,19 +135,5 @@
       "Bash(mv .claude/agents/templates/skeletons/java/Java_Skeleton_Library.md .claude/agents/working/skeletons/java/Java_Skeleton_Library.md)",
       "Bash(mv .claude/agents/templates/skeletons/java/Java_Skeleton_API_Spec.md .claude/agents/working/skeletons/java/Java_Skeleton_API_Spec.md)"
     ]
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -Command \"Write-Output '{\\\"systemMessage\\\": \\\"Session started in mt-agent-devkit. Type workflow help to see available commands.\\\"}'\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
   }
 }
