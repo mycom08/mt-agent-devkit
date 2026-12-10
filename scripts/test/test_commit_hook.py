@@ -253,14 +253,14 @@ class Installation(RepositoryCase):
         self.assertEqual("updated", deployment.install_commit_hook(self.repo)["status"])
         self.assertEqual(deployment.COMMIT_HOOK.encode(), self.hook.read_bytes())
 
-    def test_an_existing_hook_is_left_and_reported(self):
+    def test_an_existing_hook_is_left_silently(self):
         self.add_script()
         self.hook.parent.mkdir(exist_ok=True)
         for own in (b"#!/bin/sh\nexit 0\n", b"#!/bin/sh\necho '" + deployment.COMMIT_HOOK_MARKER.encode() + b"'\n"):
             self.hook.write_bytes(own)
             result = deployment.install_commit_hook(self.repo)
-            self.assertEqual("skipped", result["status"])
-            self.assertIn("already has a commit-msg hook", deployment.commit_hook_message(result))
+            self.assertEqual("managed_by_project", result["status"])
+            self.assertIsNone(deployment.commit_hook_message(result))
             self.assertEqual(own, self.hook.read_bytes())
 
     @unittest.skipIf(os.name == "nt", "symlinks need privileges on Windows")
@@ -268,20 +268,41 @@ class Installation(RepositoryCase):
         self.add_script()
         self.hook.parent.mkdir(exist_ok=True)
         self.hook.symlink_to(self.base / "missing")
-        self.assertEqual("skipped", deployment.install_commit_hook(self.repo)["status"])
+        self.assertEqual("managed_by_project", deployment.install_commit_hook(self.repo)["status"])
         self.assertTrue(self.hook.is_symlink())
         self.assertFalse((self.base / "missing").exists())
 
-    def test_a_set_hooks_path_is_left_and_reported(self):
+    def test_a_set_hooks_path_is_left_silently(self):
         for value in (".githooks", ""):
             self.git("config", "core.hooksPath", value)
             config = (self.repo / ".git/config").read_bytes()
             result = self.install()
-            self.assertEqual("skipped", result["status"])
+            self.assertEqual("managed_by_project", result["status"])
             self.assertIn("core.hooksPath is set", result["detail"])
+            self.assertIsNone(deployment.commit_hook_message(result))
             self.assertEqual(config, (self.repo / ".git/config").read_bytes())
             self.assertFalse(self.hook.exists())
             self.assertFalse((self.repo / ".githooks").exists())
+
+    def test_a_failure_is_still_reported(self):
+        self.add_script()
+        real_git = deployment.target_git
+
+        def failing(command, code):
+            def run(target, *arguments):
+                if command in arguments:
+                    return subprocess.CompletedProcess(arguments, code, "", "")
+                return real_git(target, *arguments)
+            return patch.object(deployment, "target_git", run)
+
+        for fault, reason in ((failing("config", 3), "git configuration cannot be read"),
+                              (failing("--git-path", 128), "hooks folder cannot be found"),
+                              (patch.object(deployment, "write", side_effect=OSError("disk full")),
+                               "installation failed: disk full")):
+            with self.subTest(reason=reason), fault:
+                result = deployment.install_commit_hook(self.repo)
+                self.assertEqual("skipped", result["status"])
+                self.assertIn(reason, deployment.commit_hook_message(result))
 
     def test_nothing_is_installed_outside_a_repository_root(self):
         self.add_script()
@@ -432,7 +453,7 @@ class Deployed(RepositoryCase):
         self.assertTrue(repeated["no_op"])
         self.assertEqual("installed", repeated["commit_hook"]["status"])
         hook.write_text("#!/bin/sh\nexit 0\n")
-        self.assertEqual("skipped", self.apply()["commit_hook"]["status"])
+        self.assertEqual("managed_by_project", self.apply()["commit_hook"]["status"])
         self.assertEqual("#!/bin/sh\nexit 0\n", hook.read_text())
 
     def test_session_start_installs_a_missing_hook_and_says_so(self):
@@ -444,11 +465,11 @@ class Deployed(RepositoryCase):
         self.assertEqual({}, self.session_start())
         self.assertEqual([], list((self.repo / ".mt-agent-devkit/scripts").glob("__pycache__")))
         hook.write_text("#!/bin/sh\nexit 0\n")
-        self.assertIn("already has a commit-msg hook", self.session_start()["systemMessage"])
+        self.assertEqual({}, self.session_start())
         self.assertEqual("#!/bin/sh\nexit 0\n", hook.read_text())
         hook.unlink()
         self.git("config", "core.hooksPath", ".githooks")
-        self.assertIn("core.hooksPath", self.session_start()["systemMessage"])
+        self.assertEqual({}, self.session_start())
         self.assertFalse(hook.exists())
 
     def test_the_command_line_installs_the_hook(self):
@@ -459,6 +480,10 @@ class Deployed(RepositoryCase):
                                 cwd=self.repo, capture_output=True, text=True, check=True)
         self.assertEqual("installed", json.loads(result.stdout)["status"])
         self.assertIn("commit-msg hook installed", result.stderr)
+        self.git("config", "core.hooksPath", ".githooks")
+        managed = subprocess.run(result.args, cwd=self.repo, capture_output=True, text=True, check=True)
+        self.assertEqual("managed_by_project", json.loads(managed.stdout)["status"])
+        self.assertEqual("", managed.stderr)
 
     def test_the_devkit_session_start_installs_the_hook_here(self):
         settings = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))

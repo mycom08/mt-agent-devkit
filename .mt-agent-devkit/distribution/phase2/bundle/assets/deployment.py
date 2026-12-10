@@ -229,7 +229,7 @@ def write_commit_hook(target):
         return commit_hook_result("not_a_repository")
     configured = target_git(target, "config", "--get", "core.hooksPath")
     if configured.returncode == 0:
-        return commit_hook_result("skipped", "core.hooksPath is set to `" + configured.stdout.rstrip("\n") + "`")
+        return commit_hook_result("managed_by_project", "core.hooksPath is set to `" + configured.stdout.rstrip("\n") + "`")
     if configured.returncode != 1:
         return commit_hook_result("skipped", "the git configuration cannot be read")
     hooks = target_git(target, "rev-parse", "--git-path", "hooks")
@@ -240,7 +240,7 @@ def write_commit_hook(target):
     status = "installed"
     if os.path.lexists(path):
         if path.is_symlink() or not path.is_file() or path.read_bytes().splitlines()[1:2] != [COMMIT_HOOK_MARKER.encode()]:
-            return commit_hook_result("skipped", "the project already has a commit-msg hook at " + str(path))
+            return commit_hook_result("managed_by_project", "the project already has a commit-msg hook at " + str(path))
         if path.read_bytes() == wanted and os.access(path, os.X_OK):
             return commit_hook_result("current")
         status = "updated"
@@ -261,7 +261,7 @@ def install_commit_hook(target):
 
 
 def commit_hook_message(result):
-    """What to tell the user, or None when nothing changed and nothing was skipped."""
+    """What to tell the user, or None when there is nothing to report or act on."""
     if result["status"] in ("installed", "updated"):
         return "Devkit commit-msg hook " + result["status"] + ": " + result["detail"]
     if result["status"] == "skipped":
