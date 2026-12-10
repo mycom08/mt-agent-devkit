@@ -37,6 +37,7 @@ Quick lookup for all project documents and external references. This is the sing
 | ST-000254 QA Scenarios | `docs/sprints/ST_000254_Read_Manifest_Test_Scenarios.md` |
 | ST-000262 QA Scenarios | `docs/sprints/ST_000262_Test_Scenarios.md` |
 | ST-000264 Common Capability QA Scenarios | `docs/sprints/ST_000264_Common_Capability_Test_Scenarios.md` |
+| ST-000393 QA Scenarios | `docs/sprints/ST_000393_Test_Scenarios.md` |
 | ST-000398 QA Scenarios | `docs/sprints/ST_000398_Test_Scenarios.md` |
 
 ---
