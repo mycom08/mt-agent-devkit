@@ -127,7 +127,7 @@ backlog → open → ready → in-progress → review → testing → done
 
 Every agent request carries the definitions of the tools the agent can use, so an unused tool costs context on each request.
 
-**Role limits (Claude Code).** Each role wrapper `.claude/agents/<role>.md` blocks tools with `disallowedTools`; every other tool stays available, including MCP and browser tools.
+**Role limits (Claude Code).** Each role wrapper `.claude/agents/<role>.md` blocks tools with `disallowedTools`; browser tools and other MCP tools stay available. Where the artifact tools ship as `claude-artifacts` MCP tools (seen on Claude Code 2.1.341), blocking `Artifact` removes them too, including read, list and comment. A project that needs them overrides that role's list with `agent_tools`, leaving `Artifact` out.
 
 | Role | Blocked by default |
 |---|---|
