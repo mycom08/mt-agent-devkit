@@ -1,7 +1,7 @@
 # Audit Rules — Mode-Adaptation Drift Detection Spec
 
-**Applies to:** the scan subagent spawned by this project's `sync devkit` / `update project` final audit stage.
-**Scope:** only the files written **in this run** via a model-generated merge strategy — `rules/` (adapt to mode), `instructions/` (merge), and `{{ROOT_FILE}}` (merge). Never the full `{{AGENT_DIR_PREFIX}}/agents/` tree, never a file written via verbatim overwrite (workflow files, script files), never a project-owned wiki file, and never a file that was resolved but not actually written (checksum skip, failed fetch).
+**Applies to:** the mode-adaptation drift check inside the audit offered as the last step of `sync devkit`.
+**Scope:** only the model-merged files of **this sync**: every `create` or `replace` operation with `adapted: true`, across each plan this sync applied. Never a stock file, a `preserve` operation, a retired file or a planned file that was not applied.
 
 This file defines **what counts as a finding** for a target-project scan. It is the injectable, detect-only counterpart of the devkit's own (devkit-internal) `Audit_Rules.md` — that file's Tier A classes (`D-n`/`RP-n`/`C-n`/`X-n`, cross-file dedup, canonical-block merging) do not apply here and are **not** part of this spec. A target-side scan has no access to `{{AGENT_DIR_PREFIX}}/agents/templates/` — target projects never receive that directory — so it cannot compare a written file against its source template, cannot propose a canonical merge target, and cannot tell duplication from intentional shared structure. This file exists to catch the **one finding class a target-side scan actually can detect with no template access**: damage introduced by the mode-adaptation step itself, visible from the written file's own internal content.
 
@@ -9,7 +9,7 @@ This file defines **what counts as a finding** for a target-project scan. It is 
 
 ## 1. Why This Scan Is Report-Only, Always
 
-Findings from this scan are never applied as edits inside the target project — `## Agent File Integrity` in this project's `{{ROOT_FILE}}` marks `rules/`, `instructions/`, and `{{ROOT_FILE}}` itself as protected paths, writable only by `sync devkit` / `update project`'s normal merge step, not by this audit (the one exception is the sprint-end Docs Sync step, which may correct two outside-block fields in `{{ROOT_FILE}}`). Every finding this spec defines is filed upstream as a GitHub Issue against the devkit repository (see the workflow file for the filing mechanics) — the fix, if any, lands in `templates/` and reaches this project on its next sync.
+Findings from this scan are never applied as edits by the audit — `## Agent File Integrity` in this project's `{{ROOT_FILE}}` marks `rules/`, `instructions/`, and `{{ROOT_FILE}}` itself as protected paths, writable only by `sync devkit`'s normal merge step (the one exception is the sprint-end Docs Sync step, which may correct two outside-block fields in `{{ROOT_FILE}}`). Findings go to the user; the workflow file says when an upstream problem may be filed against the devkit repository.
 
 ---
 
@@ -38,13 +38,13 @@ A finding is a place in a scanned file where the content is only explicable as *
 
 ## 3. Report Format
 
-A single flat list, one line per finding, in scan order:
+One line per finding, inside the audit report and in its line format. Start the description with `MA-n` and name the shape (orphan heading / dangling GitHub reference / internal contradiction / broken cross-reference):
 
 ```
-- MA-1: <file>:<line-or-line-range> — <one-clause description of the drift and which shape (orphan heading / dangling GitHub reference / internal contradiction / broken cross-reference) it matches>
+- <severity> | sync-introduced | <file>:<line-or-line-range> | MA-1: <one-clause description of the drift and its shape>
 ```
 
-Or `_None found._` if the scan turned up nothing — this is the expected, common case; a scoped run over a handful of freshly-written files with no findings is silence, not a report (see the workflow file's "silent when clean" rule).
+No drift is the expected, common case and adds no line.
 
 **Reviewability over exhaustiveness.** When in doubt whether something is genuinely traceable to mode adaptation versus a general content judgment call, it is not a finding — a report padded with marginal items defeats the purpose of a cheap, rarely-triggered scan.
 
@@ -53,3 +53,4 @@ Or `_None found._` if the scan turned up nothing — this is the expected, commo
 ## Version
 
 **Created:** 2026-07-31 (ST-000037) — injectable counterpart of the devkit-internal `Audit_Rules.md` (ST-000035), scoped down to the single finding class a template-blind, detect-only target-side scan can actually support.
+**Updated:** 2026-12-10 (ST-000394) — drift check of the offered post-sync audit.
