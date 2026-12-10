@@ -28,6 +28,8 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 
 ### Changes
 
+- [ST-000398] Session start, install and sync no longer report the `commit-msg` hook when the project manages its own hooks; real failures are still reported.
+
 ### Bug Fixes
 
 ---

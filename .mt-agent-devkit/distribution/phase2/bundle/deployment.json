@@ -1851,8 +1851,8 @@
     {
       "id": "Sync_Devkit_Project_Workflow",
       "path": "assets/Sync_Devkit_Project_Workflow",
-      "sha256": "1a953cef12f47a17f1ab7c738b71fa7342e0f30f78556135885724e9464418b6",
-      "bytes": 5298,
+      "sha256": "70678014a2028af2c2f23ea2551f8640eb8b00e4d88448cadc49f92c9051fb22",
+      "bytes": 5387,
       "kind": "template"
     },
     {
@@ -2376,8 +2376,8 @@
     {
       "id": "deployment.py",
       "path": "assets/deployment.py",
-      "sha256": "052822ddf66395497e527935a840de262ae13751c37cd196716597251a42422e",
-      "bytes": 44598,
+      "sha256": "ed85423753e72836373b8630711182d049313007cb53aa313d514d1474356be0",
+      "bytes": 44617,
       "kind": "script"
     },
     {
@@ -2439,8 +2439,8 @@
     {
       "id": "Sync_Devkit_Workflow",
       "path": "assets/Sync_Devkit_Workflow",
-      "sha256": "1a953cef12f47a17f1ab7c738b71fa7342e0f30f78556135885724e9464418b6",
-      "bytes": 5298,
+      "sha256": "70678014a2028af2c2f23ea2551f8640eb8b00e4d88448cadc49f92c9051fb22",
+      "bytes": 5387,
       "kind": "template"
     },
     {
