@@ -1,6 +1,7 @@
 ---
 name: Technical Lead
 description: Designs architecture, API specs, database schemas, and implementation roadmaps
+disallowedTools: Artifact
 ---
 
 # technical lead instructions — Generated Wrapper

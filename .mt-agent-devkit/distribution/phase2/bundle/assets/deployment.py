@@ -210,6 +210,66 @@ def provider_settings(existing, required):
 MERGE_RENDERERS = {"provider_settings": provider_settings, "agent_hooks": agent_hooks}
 
 
+# Claude reads a role's tool limit from its wrapper frontmatter. The project's
+# `agent_tools` setting replaces the shipped `disallowedTools` line at plan time.
+# The manifest declares wrappers as `copy`, which installed engines older than
+# this rendering can still plan.
+SETTINGS = ".mt-agent-devkit/project_settings.json"
+CLAUDE_WRAPPERS = {".claude/agents/" + slug + ".md": role for slug, role in (
+    ("developer", "Developer"), ("technical_lead", "Technical Lead"), ("qa", "QA"),
+    ("product_owner", "Product Owner"), ("business_analyst", "Business Analyst"),
+    ("ui_ux_designer", "UI/UX Designer"))}
+# The line that marks an adapted wrapper as the setting's work, not a reviewed hand edit.
+TOOL_OVERRIDE_MARKER = "# agent_tools override from " + SETTINGS
+# A tool name or MCP server pattern. A specifier such as `Bash(git push *)` would
+# remove the whole tool, and any other text would corrupt the frontmatter.
+TOOL_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.-]*(?:__\*)?")
+
+
+def agent_tool_overrides(target):
+    """Return {role: disallowed tool list} from the project settings, plus report lines.
+
+    An invalid entry gives no override for that role: the shipped limit applies.
+    """
+    path = safe(target, SETTINGS)
+    if not path.is_file():
+        return {}, []
+    try:
+        settings = load(path)
+    except (OSError, ValueError) as exc:
+        return {}, [SETTINGS + " is unreadable (" + type(exc).__name__ + "); no agent_tools override"]
+    block = settings.get("agent_tools") if isinstance(settings, dict) else None
+    if block is None:
+        return {}, []
+    if not isinstance(block, dict):
+        return {}, ["agent_tools is not an object in " + SETTINGS + "; no override"]
+    roles = set(CLAUDE_WRAPPERS.values())
+    overrides, reports = {}, []
+    for role, entry in block.items():
+        if role not in roles:
+            reports.append("unknown agent_tools key " + json.dumps(role)[:60] + " in " + SETTINGS + "; ignored")
+            continue
+        tools = entry.get("disallowedTools") if isinstance(entry, dict) else None
+        if not isinstance(tools, list) or not all(isinstance(tool, str) and TOOL_NAME.fullmatch(tool) for tool in tools):
+            reports.append("agent_tools." + role + ".disallowedTools is not a list of tool names in " + SETTINGS + "; no override")
+            continue
+        reports.extend("unknown field " + json.dumps(key)[:60] + " in agent_tools." + role + "; ignored" for key in entry if key != "disallowedTools")
+        overrides[role] = list(dict.fromkeys(tools))
+    return overrides, reports
+
+
+def agent_tool_wrapper(stock, tools):
+    """Replace the shipped limit in the wrapper frontmatter; an empty list removes it."""
+    match = re.match(r"---\n(.*?)\n---\n", stock, re.S)
+    if not match:
+        raise Conflict("invalid agent wrapper frontmatter")
+    lines = [line for line in match.group(1).split("\n") if not line.startswith("disallowedTools:")]
+    lines.append(TOOL_OVERRIDE_MARKER)
+    if tools:
+        lines.append("disallowedTools: " + ", ".join(tools))
+    return "---\n" + "\n".join(lines) + "\n---\n" + stock[match.end():]
+
+
 def target_git(target, *arguments):
     """Read-only git in the target, ignoring a repository inherited from the caller."""
     inherited = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE")
@@ -349,6 +409,9 @@ def plan(target, manifest_path, source, mode, profile, provider_bindings, adapta
     ids = set()
     adaptations = adaptations or {}
     resolutions = resolutions or {}
+    tool_overrides, tool_reports = agent_tool_overrides(target) if "claude" in bound else ({}, [])
+    for line in tool_reports:
+        print("project_settings: " + line, file=sys.stderr)
     for item in manifest["files"]:
         shape(item, ("id", "sources", "destination", "owner", "ownership", "profiles", "modes", "providers", "renderer", "legacy_paths", "phase", "required"))
         if item["id"] in ids:
@@ -406,14 +469,25 @@ def plan(target, manifest_path, source, mode, profile, provider_bindings, adapta
             elif renderer not in ("copy", "create_if_absent", "shared_mode"):
                 raise Conflict("renderer not implemented: " + renderer)
             stock_hash = digest(content)
+            role = CLAUDE_WRAPPERS.get(destination) if renderer == "copy" else None
             if renderer not in ("managed_sections", *MERGE_RENDERERS) and destination in adaptations and item["ownership"] in ("managed", "project_adapted", "provider_config"):
                 content = substituted(adaptations[destination], values).encode()
+            elif role in tool_overrides:
+                content = agent_tool_wrapper(content.decode("utf-8"), tool_overrides[role]).encode()
             baseline = baselines.get(destination, {})
+            # An untouched file the setting rendered is re-rendered, not held for
+            # review. A hand edit differs from the receipt and still conflicts.
+            current = safe(target, destination)
+            own_override = bool(role and baseline.get("adapted") and filehash(current) == baseline["rendered_sha256"]
+                                and TOOL_OVERRIDE_MARKER.encode() in current.read_bytes())
+            kept_adapted = bool(baseline.get("adapted") and destination not in adaptations and not own_override)
+            if role in tool_overrides and (kept_adapted or destination in adaptations):
+                print("project_settings: agent_tools not applied to the adapted " + destination, file=sys.stderr)
             # A retirement has no new content to compare; its customised-file gate
             # is the porting conflict raised before planning plus the exact resolution below.
             # A create_if_absent file is the project's once created (e.g. project
             # settings): any existing content is preserved below, never reviewed.
-            if baseline.get("adapted") and destination not in adaptations and item["phase"] != "retirement" and renderer not in ("managed_sections", "approved_adaptation", "create_if_absent", *MERGE_RENDERERS):
+            if kept_adapted and item["phase"] != "retirement" and renderer not in ("managed_sections", "approved_adaptation", "create_if_absent", *MERGE_RENDERERS):
                 if baseline.get("stock_sha256") != stock_hash:
                     raise Conflict("review adapted content against changed source: " + destination)
                 if filehash(safe(target, destination)) != baseline["rendered_sha256"]:
@@ -457,7 +531,7 @@ def plan(target, manifest_path, source, mode, profile, provider_bindings, adapta
                 action = "replace"
             else:
                 action = "replace" if before else "create"
-            operations.append({"operation_id": item["id"] + (":" + provider if provider else ""), "path": destination, "action": action, "before_sha256": before, "after_sha256": after, "content_hex": content.hex(), "ownership": ownership, "phase": item["phase"], "dependencies": approved["after_verified_ids"] if item["phase"] == "retirement" else [], "stock_sha256": stock_hash, "adapted": after != stock_hash or bool(baseline.get("adapted") and destination not in adaptations)})
+            operations.append({"operation_id": item["id"] + (":" + provider if provider else ""), "path": destination, "action": action, "before_sha256": before, "after_sha256": after, "content_hex": content.hex(), "ownership": ownership, "phase": item["phase"], "dependencies": approved["after_verified_ids"] if item["phase"] == "retirement" else [], "stock_sha256": stock_hash, "adapted": after != stock_hash or kept_adapted})
     operation_ids = {op["operation_id"] for op in operations if op["action"] != "retire"}
     if any(not set(op["dependencies"]).issubset(operation_ids) for op in operations):
         raise Conflict("retirement dependency missing")

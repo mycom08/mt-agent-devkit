@@ -120,3 +120,34 @@ backlog → open → ready → in-progress → review → testing → done
 | Model and effort per role or model policy (`agent_models`, for example `{"agent_models": {"Developer": {"model": "opus"} } }`) | `.mt-agent-devkit/project_settings.json`; precedence and fallback in `{{AGENT_DIR_PREFIX}}/agents/orchestrator_instructions.md` §Agent model overrides |
 | Strict-mode story format and operations | `{{AGENT_DIR_PREFIX}}/agents/rules/Strict_Mode_Story_Guide.md` |
 | CI/CD story validation (github mode only) | `{{AGENT_DIR_PREFIX}}/agents/rules/CICD_Validation_Guide.md` |
+
+---
+
+## Agent Tool Limits and Starting Context
+
+Every agent request carries the definitions of the tools the agent can use, so an unused tool costs context on each request.
+
+**Role limits (Claude Code).** Each role wrapper `.claude/agents/<role>.md` blocks tools with `disallowedTools`; every other tool stays available, including MCP and browser tools.
+
+| Role | Blocked by default |
+|---|---|
+| Developer, Technical Lead, QA, UI/UX Designer | `Artifact` |
+| Product Owner, Business Analyst | `Artifact`, `NotebookEdit` |
+
+To change a role's limit, set `agent_tools` in `.mt-agent-devkit/project_settings.json`, which `sync devkit` preserves:
+
+```json
+{"agent_tools": {"QA": {"disallowedTools": ["Artifact", "NotebookEdit"]}}}
+```
+
+Keys are the role names (`Developer`, `Technical Lead`, `QA`, `Product Owner`, `Business Analyst`, `UI/UX Designer`). The list replaces the default, so `[]` lets the role inherit every tool. Run `sync devkit` to render it into the wrapper, then start a new session. An invalid entry is reported at sync and the default applies. Do not edit the wrapper by hand: sync stops on the divergence.
+
+**Project-wide options (Claude Code, `.claude/settings.json`).** These also cover the main session and agents the devkit does not ship:
+
+| Option | Effect |
+|---|---|
+| `"enableArtifact": false` | Turns the Artifact tool off |
+| `"permissions": {"deny": ["Artifact"]}` | A bare tool name removes that tool from context; a scoped rule such as `Bash(rm *)` only blocks matching calls |
+| `"permissions": {"deny": ["mcp__<server>"]}` | Removes one MCP server's tools |
+
+**Other providers.** Antigravity and Codex have no equivalent per-role control in the devkit: their agents inherit every tool.

@@ -1,6 +1,7 @@
 ---
 name: Product Owner
 description: Acts as Scrum PO — owns the backlog, validates acceptance criteria, prioritizes stories, and gates scope
+disallowedTools: Artifact, NotebookEdit
 ---
 
 # product owner instructions — Generated Wrapper

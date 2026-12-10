@@ -28,6 +28,13 @@ SHARED_SKILLS = ("agent-security", "comment") + PO_SKILLS + COMMON_SKILLS + DEV_
 # Each installed copy retires behind its own survivors, present in every plan: the
 # shared canonical skill IDs that own its rules (never a provider-suffixed
 # operation ID) plus the slim role instructions that load them.
+# The shipped tool limit of each Claude role wrapper (a block list, so a tool the
+# devkit does not name stays available). A project replaces it with `agent_tools`.
+ROLE_DISALLOWED_TOOLS = {"developer": "Artifact", "technical_lead": "Artifact", "qa": "Artifact",
+                         "product_owner": "Artifact, NotebookEdit", "business_analyst": "Artifact, NotebookEdit",
+                         "ui_ux_designer": "Artifact"}
+
+
 def survivors(skills, instructions=None):
     return tuple("skills/" + name for name in skills) + ((instructions,) if instructions else ())
 
@@ -268,7 +275,7 @@ def build(root, destination):
                 entry(provider + "/" + role + "Archive", [aid], "." + provider + "/agents/memory/" + role + "_Memory_Archive.md", owner="selected_provider", ownership="runtime_seed", renderer="create_if_absent", providers=(provider,))
             if provider == "claude":
                 slug = role.lower()
-                content = "---\nname: " + slug + "\ndescription: Shared " + role + " role\n---\n\nRead .mt-agent-devkit/instructions/" + slug + "_instructions.md before work. Read the selected adapter supplied by the orchestrator and preserve concrete .claude/agents runtime bindings.\n"
+                content = "---\nname: " + slug + "\ndescription: Shared " + role + " role\ndisallowedTools: " + ROLE_DISALLOWED_TOOLS[slug] + "\n---\n\nRead .mt-agent-devkit/instructions/" + slug + "_instructions.md before work. Read the selected adapter supplied by the orchestrator and preserve concrete .claude/agents runtime bindings.\n"
                 aid = asset(provider + "/wrapper/" + slug, content.encode(), "adapter")
                 entry(provider + "/wrapper/" + slug, [aid], ".claude/agents/" + slug + ".md", owner="selected_provider", providers=(provider,), phase="discovery")
         aid = asset(provider + "/story_counter", b"0\n")

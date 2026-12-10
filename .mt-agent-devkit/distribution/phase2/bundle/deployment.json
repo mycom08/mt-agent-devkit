@@ -1781,8 +1781,8 @@
     {
       "id": "scripts/project_settings.py",
       "path": "assets/scripts_project_settings.py",
-      "sha256": "8d49df49c2b811fc28c409e79200c7ef223d5d98441b27f12a9fd2004707cf8f",
-      "bytes": 8501,
+      "sha256": "e873309586baac43c8b58e198dcff23e7bfcbab7a3aab4c288959f0978e3b82f",
+      "bytes": 9010,
       "kind": "script"
     },
     {
@@ -1851,8 +1851,8 @@
     {
       "id": "Sync_Devkit_Project_Workflow",
       "path": "assets/Sync_Devkit_Project_Workflow",
-      "sha256": "70678014a2028af2c2f23ea2551f8640eb8b00e4d88448cadc49f92c9051fb22",
-      "bytes": 5387,
+      "sha256": "eb27a55809534d3d93ea1f8ebd65c5eb3bbd41bf6f77400e47f382dd6ae8bd9b",
+      "bytes": 5814,
       "kind": "template"
     },
     {
@@ -1942,8 +1942,8 @@
     {
       "id": "claude/wrapper/developer",
       "path": "assets/claude_wrapper_developer",
-      "sha256": "b9c20c27155ffbf8c55dbd49e29e995a0a0295c18ae7d8f97f890fa864adc4a2",
-      "bytes": 244,
+      "sha256": "2e01396dc51a358c6214b9a4834186926022e4b0bf4281381a98ade216bed89e",
+      "bytes": 270,
       "kind": "adapter"
     },
     {
@@ -1970,8 +1970,8 @@
     {
       "id": "claude/wrapper/technical_lead",
       "path": "assets/claude_wrapper_technical_lead",
-      "sha256": "01b3a931981a82c916e2139a6116b4d67ff52419c76cf90a1e4e789917220034",
-      "bytes": 259,
+      "sha256": "36a75cbdb4e9e063aa280f0033a6e7ca71a04f3ca7724c2df0125d6d3a32cf6f",
+      "bytes": 285,
       "kind": "adapter"
     },
     {
@@ -1998,8 +1998,8 @@
     {
       "id": "claude/wrapper/qa",
       "path": "assets/claude_wrapper_qa",
-      "sha256": "2a8a414068d21ab4d329b89ee65d1aa7be09869e537e8bfb0722ba2d8f5dca7e",
-      "bytes": 223,
+      "sha256": "441447828e6e12a41df1af580ef5b16f4e1a9b47b90bd809015435386396e03d",
+      "bytes": 249,
       "kind": "adapter"
     },
     {
@@ -2019,8 +2019,8 @@
     {
       "id": "claude/wrapper/product_owner",
       "path": "assets/claude_wrapper_product_owner",
-      "sha256": "12997c1559d0a0650d950c4afc81b4783c0fd232629c822425d761e4cae8eaf3",
-      "bytes": 256,
+      "sha256": "c84bd174340ab0ea2d854a1e2980ec90b3d11af824bc4946adc31fefb619be87",
+      "bytes": 296,
       "kind": "adapter"
     },
     {
@@ -2040,8 +2040,8 @@
     {
       "id": "claude/wrapper/business_analyst",
       "path": "assets/claude_wrapper_business_analyst",
-      "sha256": "2aa8e2db919340bae53fe3b9a72c3e763b36cd5a85e4c4d0b7a82f32a7d63ecc",
-      "bytes": 265,
+      "sha256": "bb407c8600b7923586beb7f63879fa2010b4f20de953ccaaec5007f4c06e03d6",
+      "bytes": 305,
       "kind": "adapter"
     },
     {
@@ -2061,8 +2061,8 @@
     {
       "id": "claude/wrapper/ui_ux_designer",
       "path": "assets/claude_wrapper_ui_ux_designer",
-      "sha256": "c57e6e5871d5de344723721ddb2b7047348539621329a84f419b10cf3321acb7",
-      "bytes": 259,
+      "sha256": "30864b66cc015ff02d28bfd9aea5faa921c7a6ea683b12a62671a00b8a4e6810",
+      "bytes": 285,
       "kind": "adapter"
     },
     {
@@ -2376,8 +2376,8 @@
     {
       "id": "deployment.py",
       "path": "assets/deployment.py",
-      "sha256": "ed85423753e72836373b8630711182d049313007cb53aa313d514d1474356be0",
-      "bytes": 44617,
+      "sha256": "47634b55aeb4c0f6ada34829f4742d614f4ddd3c3185e6573ae17a64f900b372",
+      "bytes": 48798,
       "kind": "script"
     },
     {
@@ -2432,22 +2432,22 @@
     {
       "id": "build_bundle.py",
       "path": "assets/build_bundle.py",
-      "sha256": "272950926bfc6785415f45266925056998c5916381e5ce1c9db8e4d653d145a8",
-      "bytes": 36704,
+      "sha256": "dcb20ae1fd8e6e9098fead4f398f8bbab1983617eb8d60c5af7c47ca0eceea9a",
+      "bytes": 37192,
       "kind": "script"
     },
     {
       "id": "Sync_Devkit_Workflow",
       "path": "assets/Sync_Devkit_Workflow",
-      "sha256": "70678014a2028af2c2f23ea2551f8640eb8b00e4d88448cadc49f92c9051fb22",
-      "bytes": 5387,
+      "sha256": "eb27a55809534d3d93ea1f8ebd65c5eb3bbd41bf6f77400e47f382dd6ae8bd9b",
+      "bytes": 5814,
       "kind": "template"
     },
     {
       "id": "Workflow_Guide",
       "path": "assets/Workflow_Guide",
-      "sha256": "1d3729ffc2b154a70dbddd1be302773d8ab9217e40ce299681073a48ad030572",
-      "bytes": 6070,
+      "sha256": "b3ded01ded6d2e12f01d2021776ee17c2b88a1bd2e55c2ffe65daa4d9c9925bd",
+      "bytes": 7790,
       "kind": "template"
     },
     {

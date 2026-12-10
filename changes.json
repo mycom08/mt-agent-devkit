@@ -9,8 +9,11 @@
     "descriptions": {
       ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
       ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
-      ".mt-agent-devkit/distribution/phase2/deployment.py": "[ST-000398] Silent about the commit-msg hook when the project manages hooks.",
-      ".mt-agent-devkit/distribution/phase2/Sync_Devkit_Workflow_template.md": "[ST-000398] Reports only a commit-msg hook failure the user can act on."
+      ".mt-agent-devkit/distribution/phase2/deployment.py": "[ST-000398] Silent about the commit-msg hook when the project manages hooks. [ST-000393] Renders the agent_tools setting into Claude role wrappers.",
+      ".mt-agent-devkit/distribution/phase2/Sync_Devkit_Workflow_template.md": "[ST-000398] Reports only a commit-msg hook failure the user can act on. [ST-000393] Explains agent_tools rendering at plan time.",
+      ".mt-agent-devkit/distribution/phase2/build_bundle.py": "[ST-000393] Claude role wrappers declare the tools each role blocks.",
+      ".mt-agent-devkit/distribution/phase2/templates/scripts/project_settings.py": "[ST-000393] Documents the new agent_tools setting.",
+      ".mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md": "[ST-000393] Adds role tool limits and options that trim context."
     },
     "deployment": {
       "schema_version": 1,

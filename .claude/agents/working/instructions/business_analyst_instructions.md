@@ -1,6 +1,7 @@
 ---
 name: Business Analyst
 description: Evaluates feature business requirements, use cases, scope boundaries, and cost-benefit trade-offs
+disallowedTools: Artifact, NotebookEdit
 ---
 
 # business analyst instructions — Generated Wrapper

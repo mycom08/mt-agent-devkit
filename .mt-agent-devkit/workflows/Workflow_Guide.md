@@ -114,3 +114,28 @@ backlog → open → ready → in-progress → review → testing → done
 | Who runs each PO activity (`po_execution: subagent` or `orchestrator`) | `.mt-agent-devkit/project_settings.json`; routing in `.mt-agent-devkit/instructions/orchestrator_instructions.md` §PO Touchpoints by `PO Execution` |
 | Model and effort per role or model policy (`agent_models`, for example `{"agent_models": {"Developer": {"model": "opus"} } }`) | `.mt-agent-devkit/project_settings.json`; precedence and fallback in `.mt-agent-devkit/instructions/orchestrator_instructions.md` §Agent model overrides |
 | CI/CD story validation | `.mt-agent-devkit/rules/CICD_Validation_Guide.md` |
+
+---
+
+## Agent Tool Limits and Starting Context
+
+Every agent request carries the definitions of the tools the agent can use, so an unused tool costs context on each request.
+
+**Role limits (Claude Code).** Each role wrapper `.claude/agents/<role>.md` blocks tools with `disallowedTools`; every other tool stays available, including MCP and browser tools.
+
+| Role | Blocked by default |
+|---|---|
+| Developer, Technical Lead, QA, UI/UX Designer | `Artifact` |
+| Product Owner, Business Analyst | `Artifact`, `NotebookEdit` |
+
+The devkit's own wrappers are generated from `.mt-agent-devkit/contracts/migration-inventory.json` and carry the same defaults. The `agent_tools` setting in `project_settings.json` applies to target projects, where deployment renders it.
+
+**Project-wide options (Claude Code, `.claude/settings.json`).** These also cover the main session and agents the devkit does not ship:
+
+| Option | Effect |
+|---|---|
+| `"enableArtifact": false` | Turns the Artifact tool off |
+| `"permissions": {"deny": ["Artifact"]}` | A bare tool name removes that tool from context; a scoped rule such as `Bash(rm *)` only blocks matching calls |
+| `"permissions": {"deny": ["mcp__<server>"]}` | Removes one MCP server's tools |
+
+**Other providers.** Antigravity and Codex have no equivalent per-role control in the devkit: their agents inherit every tool.
