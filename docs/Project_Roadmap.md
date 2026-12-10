@@ -2,13 +2,14 @@
 
 **Readers:** Product Owner, Business Analyst, orchestrator. Implementers do not read this file; it is not part of Project Priming.
 **Owner:** Product Owner
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-10
 
 One line per topic, linking to the topic's own roadmap or umbrella issue. Never list stories here; a topic's story list lives in its own roadmap. No dates. A topic moves bucket when its state changes, and a new topic is added when work on it starts.
 
 ## Now
 
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
+- Planning quality, agent cost and visibility (sprint 17): implementation plans with model routing, agent tool limits, post-sync audit, project status reports and a quieter hook notice — [sprint-17 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-17)
 
 ## Next
 
