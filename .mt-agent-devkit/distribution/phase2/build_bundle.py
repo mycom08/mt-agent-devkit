@@ -17,7 +17,7 @@ COMMON_SKILLS = ("pre-work", "token-efficiency", "shell-rules", "working-record"
                  "credential-gate", "retro", "retro-contribution", "handoff", "raise-question", "project-docs",
                  "git-workflow", "pre-pr-gate", "pr-review", "clean-code", "gate-verdict")
 # Checks shared by workflows and role skills (ST-000335).
-WORKFLOW_SKILLS = ("sprint-status",)
+WORKFLOW_SKILLS = ("sprint-status", "project-status")
 DEV_SKILLS = ("dev-core", "dev-implement", "dev-deliver", "dev-verify", "dev-refine", "dev-hotfix")
 # Technical Lead skills (ST-000329); the TL rules templates were retired in ST-000330.
 TL_SKILLS = ("tl-core", "tl-design", "tl-review", "tl-answer", "tl-implement", "tl-anchor")
@@ -233,6 +233,7 @@ def build(root, destination):
     for profile in ("repo", "project_root"):
         content = "## Shared Agent Harness\n\n**Mode:** {{MODE}}\n\nCanonical project context: `.mt-agent-devkit/context/Project_Priming.md`. Read it at session start.\n\n" + selection + "\n\nShared instructions, rules and workflows belong to `.mt-agent-devkit/`; provider-local memory and records remain at the selected RUNTIME_ROOT. Preserve project sections and role roster customizations outside this managed block.\n\n## Agent File Integrity\n\nShared instructions, rules, skills, workflows, context, adapters and discovery configuration are read-only during sprint work. Only explicitly requested sync/update deployment may change this infrastructure. Report needed upstream fixes rather than editing the installed harness during a story. Each role may access only its own memory and working record at the concrete selected runtime root. The one exception is the sprint-end Docs Sync step, which may edit this entrypoint outside the managed block to correct a stale overview status sentence and a stale `**Devkit version:**` field.\n\nIndependent implementation, TL review, QA and PO gates remain mandatory. In GitHub mode post verdicts with `gh pr comment`, never self-approve with `gh pr review --approve`. In strict mode use local story/review records and avoid GitHub mutations.\n"
         if profile == "repo":
+            content += '\nWhen the user says "report current status", "report project status", "report working status", "status report", "daily status" or "quick check status", read `.mt-agent-devkit/skills/project-status/SKILL.md` and follow it. It is read-only and starts no workflow.\n'
             content += "\nBefore a requested workflow, the top-level orchestrator reads `.mt-agent-devkit/instructions/orchestrator_instructions.md`. Workers read their named `.mt-agent-devkit/instructions/<role>_instructions.md` and selected adapter.\n"
             content += "\nUse the project's explicit Agent Roster; when none is provided, the default roles are Technical Lead, Developer, QA, Product Owner, Business Analyst and UI/UX Designer, with corresponding lowercase underscore role instruction filenames under `.mt-agent-devkit/instructions/`. Project roster customizations take precedence over this default.\n"
         else:

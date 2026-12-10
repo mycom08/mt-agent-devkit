@@ -1618,6 +1618,49 @@ class SprintStatusSkillTests(unittest.TestCase):
             self.assertIn(f".{provider}/skills/sprint-status/SKILL.md", live)
 
 
+class ProjectStatusSkillTests(unittest.TestCase):
+    """ST-000392: a read-only status report skill, routed from the entrypoints."""
+    PHASE2 = ".mt-agent-devkit/distribution/phase2/"
+    SKILLS = (".mt-agent-devkit/skills/project-status/SKILL.md",
+              PHASE2 + "templates/skills/project-status/SKILL_template.md")
+    PHRASES = ("report current status", "report project status", "report working status",
+               "status report", "daily status", "quick check status")
+
+    def read(self, relative):
+        return (ROOT / relative).read_text(encoding="utf-8")
+
+    def test_every_trigger_is_in_the_descriptions_and_routes(self):
+        texts = {path: wrappers.skill_frontmatter(self.read(path))["description"] for path in self.SKILLS}
+        for path in ("AGENTS.md", ".mt-agent-devkit/instructions/orchestrator_instructions.md",
+                     self.PHASE2 + "templates/shared/Repo_Root_Shared_template.md",
+                     self.PHASE2 + "bundle/assets/root_repo"):
+            texts[path] = self.read(path)
+        for path, text in texts.items():
+            for phrase in self.PHRASES:
+                self.assertIn(f'"{phrase}"', text, path)
+            self.assertNotIn('"sprint status"', text, path)
+
+    def test_report_order_and_sprint_rules_stay_with_their_owner(self):
+        for path in self.SKILLS:
+            text = self.read(path)
+            self.assertIn("`sprint-status`", validator.REQUIRES.search(text).group(1))
+            self.assertIn("`sprint-status` sections 1 to 4 and 6", text)
+            for rule in SprintStatusSkillTests.RULES:
+                self.assertNotIn(rule, text, f"{path}: {rule}")
+            report = text.split("## 2. Report")[1]
+            order = [report.index(f"**{name}:**") for name in
+                     ("Sprint", "Work in flight", "Problems", "Roadmap", "Next action", "Not checked")]
+            self.assertEqual(sorted(order), order, path)
+            self.assertIn("Change no file, label, issue or PR", text)
+
+    def test_bundle_ships_the_skill_to_repositories_only(self):
+        manifest = json.loads(self.read(self.PHASE2 + "bundle/deployment.json"))
+        files = {f["destination"]: f for f in manifest["files"] if f["phase"] != "retirement"}
+        for destination in [".mt-agent-devkit/skills/project-status/SKILL.md"] + [
+                f".{provider}/skills/project-status/SKILL.md" for provider in validator.PROVIDERS]:
+            self.assertEqual(["repo"], files[destination]["profiles"], destination)
+
+
 class AdrFormatInvariantTests(unittest.TestCase):
     """ST-000245: the shipped tl-design ADR format keeps all five NFR headings."""
     RELATIVE = f"{validator.SKILL_TEMPLATES}/tl-design/SKILL_template.md"
