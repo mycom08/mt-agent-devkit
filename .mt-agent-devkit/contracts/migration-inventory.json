@@ -1294,7 +1294,7 @@
         "AGENTS.md"
       ],
       "reason": "Claude canonical content and organization; actual provider mechanics extracted.",
-      "discovery_frontmatter": "---\nname: Business Analyst\ndescription: Evaluates feature business requirements, use cases, scope boundaries, and cost-benefit trade-offs\n---\n\n",
+      "discovery_frontmatter": "---\nname: Business Analyst\ndescription: Evaluates feature business requirements, use cases, scope boundaries, and cost-benefit trade-offs\ndisallowedTools: Artifact, NotebookEdit\n---\n\n",
       "consumer_contract": [
         "role pre-work, section routing, story pipeline and internal commands"
       ]
@@ -1310,7 +1310,7 @@
         "AGENTS.md"
       ],
       "reason": "Claude canonical content and organization; actual provider mechanics extracted.",
-      "discovery_frontmatter": "---\nname: Developer\ndescription: Implements approved stories, follows technical guidance, and updates delivery-facing documentation for the feature\nmodel: sonnet\n---\n\n",
+      "discovery_frontmatter": "---\nname: Developer\ndescription: Implements approved stories, follows technical guidance, and updates delivery-facing documentation for the feature\nmodel: sonnet\ndisallowedTools: Artifact\n---\n\n",
       "consumer_contract": [
         "role pre-work, section routing, story pipeline and internal commands"
       ]
@@ -1343,7 +1343,7 @@
         "AGENTS.md"
       ],
       "reason": "Claude canonical content and organization; actual provider mechanics extracted.",
-      "discovery_frontmatter": "---\nname: Product Owner\ndescription: Acts as Scrum PO — owns the backlog, validates acceptance criteria, prioritizes stories, and gates scope\n---\n\n",
+      "discovery_frontmatter": "---\nname: Product Owner\ndescription: Acts as Scrum PO — owns the backlog, validates acceptance criteria, prioritizes stories, and gates scope\ndisallowedTools: Artifact, NotebookEdit\n---\n\n",
       "consumer_contract": [
         "role pre-work, section routing, story pipeline and internal commands"
       ]
@@ -1359,7 +1359,7 @@
         "AGENTS.md"
       ],
       "reason": "Claude canonical content and organization; actual provider mechanics extracted.",
-      "discovery_frontmatter": "---\nname: QA\ndescription: Validates story acceptance, test coverage, and release readiness, and maintains QA-facing feature documentation\n---\n\n",
+      "discovery_frontmatter": "---\nname: QA\ndescription: Validates story acceptance, test coverage, and release readiness, and maintains QA-facing feature documentation\ndisallowedTools: Artifact\n---\n\n",
       "consumer_contract": [
         "role pre-work, section routing, story pipeline and internal commands"
       ]
@@ -1375,7 +1375,7 @@
         "AGENTS.md"
       ],
       "reason": "Claude canonical content and organization; actual provider mechanics extracted.",
-      "discovery_frontmatter": "---\nname: Technical Lead\ndescription: Designs architecture, API specs, database schemas, and implementation roadmaps\n---\n\n",
+      "discovery_frontmatter": "---\nname: Technical Lead\ndescription: Designs architecture, API specs, database schemas, and implementation roadmaps\ndisallowedTools: Artifact\n---\n\n",
       "consumer_contract": [
         "role pre-work, section routing, story pipeline and internal commands"
       ]
@@ -1393,7 +1393,7 @@
         "AGENTS.md"
       ],
       "reason": "Claude canonical content and organization; actual provider mechanics extracted.",
-      "discovery_frontmatter": "---\nname: UI/UX Designer\ndescription: Turns a wireframe or backlog story into a runnable prototype — real routes/components wired to a local mock backend, not a static mockup\n---\n\n",
+      "discovery_frontmatter": "---\nname: UI/UX Designer\ndescription: Turns a wireframe or backlog story into a runnable prototype — real routes/components wired to a local mock backend, not a static mockup\ndisallowedTools: Artifact\n---\n\n",
       "consumer_contract": [
         "role pre-work, section routing, story pipeline and internal commands"
       ]

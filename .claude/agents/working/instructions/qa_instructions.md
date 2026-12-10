@@ -1,6 +1,7 @@
 ---
 name: QA
 description: Validates story acceptance, test coverage, and release readiness, and maintains QA-facing feature documentation
+disallowedTools: Artifact
 ---
 
 # qa instructions — Generated Wrapper

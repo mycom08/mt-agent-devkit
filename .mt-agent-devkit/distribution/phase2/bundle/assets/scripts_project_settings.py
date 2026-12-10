@@ -44,6 +44,16 @@ override, policy override, adapter policy, workflow default (`precedence`); the
 user-instruction and adapter-policy tiers are supplied by the orchestrator, never
 read here. The orchestrator resolves once at workflow start and pins the result.
 
+`agent_tools` replaces the tool block list of a Claude role wrapper:
+
+    {"agent_tools": {"QA": {"disallowedTools": ["Artifact", "NotebookEdit"]}}}
+
+It is not read by this resolver or at spawn: the deployment engine
+(`deployment.py`) validates it and renders it into `.claude/agents/<role>.md` at
+install and sync, so run `sync devkit` after changing it. The list replaces the
+shipped one and an empty list removes the limit. Keys are the role names above.
+Antigravity and Codex have no equivalent control.
+
 Usage:
   python .mt-agent-devkit/scripts/project_settings.py po_execution [--root .]
   python .mt-agent-devkit/scripts/project_settings.py sprint_capacity [--root .]

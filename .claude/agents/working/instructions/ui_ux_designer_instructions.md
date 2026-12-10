@@ -1,6 +1,7 @@
 ---
 name: UI/UX Designer
 description: Turns a wireframe or backlog story into a runnable prototype — real routes/components wired to a local mock backend, not a static mockup
+disallowedTools: Artifact
 ---
 
 # ui ux designer instructions — Generated Wrapper

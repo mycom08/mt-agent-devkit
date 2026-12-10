@@ -1,6 +1,8 @@
 """Meaningful transaction/preservation tests, separate from native discovery."""
+import contextlib
 import copy
 import importlib.util
+import io
 import json
 import shutil
 from pathlib import Path
@@ -524,6 +526,149 @@ class SkillInstallTests(unittest.TestCase):
             for name in added:
                 self.assertTrue((target / ".mt-agent-devkit/skills" / name / "SKILL.md").is_file(), name)
                 self.assertTrue((target / ".claude/skills" / name / "SKILL.md").is_file(), name)
+
+
+class AgentToolsTests(unittest.TestCase):
+    """ST-000393: role tool limits in the Claude wrappers and the project's agent_tools override."""
+    PHASE2 = ROOT / ".mt-agent-devkit/distribution/phase2"
+    DEVELOPER = ".claude/agents/developer.md"
+    QA = ".claude/agents/qa.md"
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("phase2_builder_tools", cls.PHASE2 / "build_bundle.py")
+        cls.builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.builder)
+        scratch = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(scratch.cleanup)
+        cls.bundle = Path(scratch.name)
+        cls.builder.build(ROOT, cls.bundle)
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.base = Path(scratch.name)
+        self.target = self.base / "target"
+        self.target.mkdir()
+        self.manifest = self.bundle / "deployment.json"
+
+    def plan(self, provider="claude"):
+        source = {"kind": "local", "tag": None, "commit": "a" * 40, "snapshot_version": "0.1.61-SNAPSHOT", "manifest_sha256": d.digest(self.manifest.read_bytes())}
+        bound = {"PROVIDER_ROOT": "." + provider, "RUNTIME_ROOT": "." + provider + "/agents", "COMMAND_ROOT": "." + provider + "/agents"}
+        entrypoint = "CLAUDE.md" if provider == "claude" else "AGENTS.md"
+        adaptations = {entrypoint: "# Fixture\n", ".mt-agent-devkit/context/Project_Priming.md": "# Fixture\n",
+                       ".mt-agent-devkit/context/Document_Index.md": "# Docs\n", ".gitignore": "# Ignore\n"}
+        self.errors = io.StringIO()
+        with contextlib.redirect_stderr(self.errors):
+            return d.plan(self.target, self.manifest, source, "github", "repo", {provider: bound}, adaptations)
+
+    def install(self):
+        d.apply(self.target, self.plan())
+        d.verify(self.target)
+
+    def settings(self, value):
+        path = self.target / d.SETTINGS
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf-8")
+
+    def wrapper(self, path):
+        return (self.target / path).read_text(encoding="utf-8")
+
+    def receipt(self, path):
+        return next(f for f in d.load(self.target / d.RECEIPT)["managed_files"] if f["path"] == path)
+
+    def next_release(self, path):
+        """A later release whose wrapper body differs, as a bundle beside the built one."""
+        folder = self.base / "next"
+        shutil.copytree(self.bundle, folder)
+        manifest = d.load(folder / "deployment.json")
+        [item] = [f for f in manifest["files"] if f["destination"] == path]
+        [asset] = [a for a in manifest["assets"] if a["id"] == item["sources"][0]]
+        content = (folder / asset["path"]).read_bytes() + b"Changed upstream.\n"
+        (folder / asset["path"]).write_bytes(content)
+        asset.update(sha256=d.digest(content), bytes=len(content))
+        (folder / "deployment.json").write_text(json.dumps(manifest), encoding="utf-8")
+        self.manifest = folder / "deployment.json"
+
+    def test_shipped_wrappers_declare_their_limit_as_plain_copies(self):
+        # An installed older engine must still plan them: a new renderer name would stop it.
+        manifest = d.load(self.manifest)
+        wrappers = {f["destination"]: f for f in manifest["files"] if f["destination"] in d.CLAUDE_WRAPPERS}
+        self.assertEqual(set(wrappers), set(d.CLAUDE_WRAPPERS))
+        self.assertEqual({f["renderer"] for f in wrappers.values()}, {"copy"})
+        self.install()
+        for path in d.CLAUDE_WRAPPERS:
+            slug = Path(path).stem
+            self.assertIn("\ndisallowedTools: " + self.builder.ROLE_DISALLOWED_TOOLS[slug] + "\n---\n", self.wrapper(path))
+            self.assertFalse(self.receipt(path)["adapted"], path)
+        self.assertNotIn("Skill", " ".join(self.builder.ROLE_DISALLOWED_TOOLS.values()))
+        self.assertNotIn("mcp__", " ".join(self.builder.ROLE_DISALLOWED_TOOLS.values()))
+
+    def test_override_renders_survives_repeat_and_newer_release_and_can_be_removed(self):
+        self.install()
+        stock = self.wrapper(self.QA)
+        developer = self.wrapper(self.DEVELOPER)
+        self.settings({"agent_tools": {"QA": {"disallowedTools": ["Artifact", "mcp__github", "mcp__*"]}}})
+        self.install()
+        self.assertIn(d.TOOL_OVERRIDE_MARKER + "\ndisallowedTools: Artifact, mcp__github, mcp__*\n---\n", self.wrapper(self.QA))
+        self.assertEqual(self.wrapper(self.QA).count("disallowedTools:"), 1)
+        self.assertEqual(self.wrapper(self.DEVELOPER), developer)
+        self.assertTrue(self.receipt(self.QA)["adapted"])
+        self.assertTrue(d.apply(self.target, self.plan())["no_op"])
+        self.next_release(self.QA)
+        self.install()
+        self.assertTrue(self.wrapper(self.QA).endswith("Changed upstream.\n"))
+        self.assertIn("mcp__github", self.wrapper(self.QA))
+        self.settings({})
+        self.install()
+        self.assertEqual(self.wrapper(self.QA), stock + "Changed upstream.\n")
+        self.assertFalse(self.receipt(self.QA)["adapted"])
+
+    def test_empty_list_lets_the_role_inherit_everything(self):
+        self.settings({"agent_tools": {"Developer": {"disallowedTools": []}}})
+        self.install()
+        self.assertNotIn("\ndisallowedTools:", self.wrapper(self.DEVELOPER))
+        self.assertIn(d.TOOL_OVERRIDE_MARKER, self.wrapper(self.DEVELOPER))
+
+    def test_invalid_settings_keep_the_shipped_limit_and_are_reported(self):
+        self.install()
+        stock = self.wrapper(self.QA)
+        for value in ("not json", {"agent_tools": []}, {"agent_tools": {"qa": {"disallowedTools": []}}},
+                      {"agent_tools": {"QA": ["Artifact"]}}, {"agent_tools": {"QA": {}}},
+                      {"agent_tools": {"QA": {"disallowedTools": "Artifact"}}},
+                      {"agent_tools": {"QA": {"disallowedTools": ["Bash(git push *)"]}}},
+                      {"agent_tools": {"QA": {"disallowedTools": ["Artifact\nmodel: opus"]}}},
+                      {"agent_tools": {"QA": {"disallowedTools": [1]}}}):
+            with self.subTest(value=value):
+                self.settings(value)
+                self.install()
+                self.assertEqual(self.wrapper(self.QA), stock)
+                self.assertTrue(self.errors.getvalue().startswith("project_settings: "))
+
+    def test_unknown_field_is_reported_and_the_list_still_applies(self):
+        self.settings({"agent_tools": {"QA": {"disallowedTools": ["Artifact", "Artifact"], "tools": ["Read"]}}})
+        self.install()
+        self.assertIn("\ndisallowedTools: Artifact\n", self.wrapper(self.QA))
+        self.assertIn('unknown field "tools"', self.errors.getvalue())
+
+    def test_hand_edited_wrapper_is_never_overwritten(self):
+        self.install()
+        for override in (None, ["NotebookEdit"]):
+            with self.subTest(override=override):
+                if override:
+                    (self.target / self.QA).write_bytes(original)
+                    self.settings({"agent_tools": {"QA": {"disallowedTools": override}}})
+                    self.install()
+                original = (self.target / self.QA).read_bytes()
+                (self.target / self.QA).write_bytes(original + b"Project note.\n")
+                with self.assertRaisesRegex(d.Conflict, "baseline"):
+                    self.plan()
+
+    def test_other_providers_ignore_the_setting(self):
+        self.settings({"agent_tools": []})
+        d.apply(self.target, self.plan("codex"))
+        self.assertEqual(self.errors.getvalue(), "")
+        self.assertFalse((self.target / ".claude").exists())
 
 
 if __name__ == "__main__": unittest.main()
