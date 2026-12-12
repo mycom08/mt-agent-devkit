@@ -1,4 +1,28 @@
 {
+  "0.1.62-SNAPSHOT": {
+    "new": [],
+    "modified": [
+      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md",
+      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md"
+    ],
+    "removed": [],
+    "descriptions": {
+      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
+      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately."
+    },
+    "deployment": {
+      "schema_version": 1,
+      "manifest": ".mt-agent-devkit/distribution/phase2/bundle/deployment.json"
+    },
+    "files": [
+      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md",
+      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md"
+    ],
+    "checksums": {
+      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md": "09bf8a1124b9595fdf162b6b934e5886b7c52d73eddd66102d2441b3bd5f61b4",
+      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md": "e3e2f094ebff7c01dc6d865500d77e850f68f6c099ad1f39f9446c2d5069937a"
+    }
+  },
   "0.1.61": {
     "new": [],
     "modified": [
@@ -157,65 +181,6 @@
       ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Shared_Pipeline_Stages_Shared_template.md": "[ST-000370] PR and check commands act on the default repository.",
       ".mt-agent-devkit/distribution/phase2/templates/github/orchestrator_instructions_template.md": "[ST-000370] GitHub-mode workflow start sets or checks the default repository.",
       ".mt-agent-devkit/distribution/phase2/build_bundle.py": "[ST-000370] Build fails on a repository placeholder in installed files."
-    },
-    "deployment": {
-      "schema_version": 1,
-      "manifest": ".mt-agent-devkit/distribution/phase2/bundle/deployment.json"
-    },
-    "files": [
-      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md",
-      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md"
-    ],
-    "checksums": {
-      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md": "09bf8a1124b9595fdf162b6b934e5886b7c52d73eddd66102d2441b3bd5f61b4",
-      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md": "e3e2f094ebff7c01dc6d865500d77e850f68f6c099ad1f39f9446c2d5069937a"
-    }
-  },
-  "0.1.58": {
-    "new": [],
-    "modified": [
-      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md",
-      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md"
-    ],
-    "removed": [],
-    "descriptions": {
-      ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
-      ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-core/SKILL_template.md": "[ST-000329] New target TL skill: role boundaries, status ownership and the skill load map.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-design/SKILL_template.md": "[ST-000329] New target TL skill: evaluating approaches, recommendations, API design, design questions, constraints and deliverables.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-review/SKILL_template.md": "[ST-000329] New target TL skill: review gate, Reviewer Gate, TL-only checklist and the CI, refactor and documentation story variants. [ST-000330] Reviewer Gate adds the non-zero test count; the CI/workflow skip list adds domain-specific NFR design questions.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-answer/SKILL_template.md": "[ST-000329] New target TL skill: answering a mid-implementation question, AC clarification, scope flag and technical doc divergence.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-implement/SKILL_template.md": "[ST-000329] New target TL skill: TL as story implementer, branch and PR gate and the peer-review status transitions. [ST-000330] Commit step adds the TL-only BREAKING CHANGE footer.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-anchor/SKILL_template.md": "[ST-000329] New target TL skill: the context-anchoring note after a session on an unfinished story.",
-      ".mt-agent-devkit/distribution/phase2/templates/instructions/technical_lead_instructions_template.md": "[ST-000329] Technical Lead reads skills through a load map, not the TL rules files.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/pr-review/SKILL_template.md": "[ST-000329] TL approval authority names the tl-review skill.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Story_Standard_template.md": "[ST-000329] Testing-label note points to the tl-core skill. [ST-000330] Section 9 role-only additions point to pr-review, not the retired Story_Standard_TL. [ST-000332] Section 9 QA additions point to qa-validate, not Story_Standard_QA.",
-      ".mt-agent-devkit/contracts/read-routing.json": "[ST-000329] Target-layout Technical Lead routing resolves to tl-core and the tl-* skills; the TL layouts.target overrides are removed. [ST-000332] Target-layout QA routing resolves to qa-core and the qa-* skills; the QA layouts.target overrides are removed.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-core/SKILL_template.md": "[ST-000332] New target QA skill: role boundaries, status ownership, red flags and the skill load map.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-validate/SKILL_template.md": "[ST-000332] New target QA skill: locating work, API spec check, per-AC verdicts, sign-off and the post-pass scenario and script commit.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-testing/SKILL_template.md": "[ST-000332] New target QA skill: scenario document first, coverage, integration and API testing, auth, failure policy and disabled tests.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-regression/SKILL_template.md": "[ST-000332] New target QA skill: automation regression run before sign-off, no-skip rule and the CI-equivalent exception.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-hotfix/SKILL_template.md": "[ST-000332] New target QA skill: post-Done bug report, re-test of affected AC against the API spec and PO report.",
-      ".mt-agent-devkit/distribution/phase2/templates/instructions/qa_instructions_template.md": "[ST-000332] QA reads skills through a load map, not the QA rules files.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Technical_Lead_Rules_Bootstrap_template.md": "[ST-000330] Removed; installed copies retire behind the tl-* skills.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Technical_Lead_Rules_Read_On_Demand_template.md": "[ST-000330] Removed; installed copies retire behind the tl-* skills.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Story_Standard_TL_template.md": "[ST-000330] Removed; installed copies retire behind the tl-* skills.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Shared_Pipeline_Stages_Shared_template.md": "[ST-000330] Stub re-check points to the tl-review skill, not the retired TL rules. [ST-000332] Stage 3 QA steps name qa-core, qa-validate, qa-testing and qa-regression, not the QA rules. [ST-000322] New Model and Effort Overrides section states the agent_models precedence with one example.",
-      ".mt-agent-devkit/distribution/phase2/templates/workflows/Sync_Devkit_Workflow_template.md": "[ST-000330] Retired TL files leave the rules lists; porting step names the tl-* skills. [ST-000333] Retired QA files leave the rules lists; porting step names the qa-* skills.",
-      ".mt-agent-devkit/distribution/phase2/Sync_Devkit_Workflow_template.md": "[ST-000330] Porting step names the tl-* skills replacing the retired TL files. [ST-000333] Porting step names the qa-* skills replacing the retired QA files.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/QA_Rules_Bootstrap_template.md": "[ST-000333] Removed; installed copies retire behind the qa-* skills.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/QA_Rules_Read_On_Demand_template.md": "[ST-000333] Removed; installed copies retire behind the qa-* skills.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Story_Standard_QA_template.md": "[ST-000333] Removed; installed copies retire behind the qa-* skills.",
-      ".mt-agent-devkit/distribution/phase2/migration.py": "[ST-000345] Legacy stamps from 0.1.51 up migrate when the bridge matches; no changes.json version list.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Agent_Common_Bootstrap_template.md": "[ST-000347] Version footer points to CHANGELOG.md for change history.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Agent_Common_Read_On_Demand_template.md": "[ST-000347] Version footer points to CHANGELOG.md for change history.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Business_Analyst_Rules_template.md": "[ST-000347] Version footer points to CHANGELOG.md for change history.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/UI_UX_Designer_Rules_template.md": "[ST-000347] Version footer points to CHANGELOG.md for change history.",
-      ".mt-agent-devkit/distribution/phase2/templates/scripts/project_settings.py": "[ST-000322] New agent_models resolver: role and policy model and effort overrides, role over policy per field, five-tier precedence function.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/orchestrator_instructions_shared_template.md": "[ST-000322] Orchestrator resolves and pins agent_models once, falls back to the adapter policy for an unsupported model or effort.",
-      ".mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md": "[ST-000322] Key Files table lists the agent_models setting with one example.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Sprint_Workflow_Shared_template.md": "[ST-000322] State block and write rule carry Agent Models forward.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Refine_Sprint_Workflow_Shared_template.md": "[ST-000322] State block and write rule carry Agent Models forward."
     },
     "deployment": {
       "schema_version": 1,

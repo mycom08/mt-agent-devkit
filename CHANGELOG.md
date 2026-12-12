@@ -24,6 +24,14 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 
 ---
 
+## [0.1.62] - Unreleased
+
+### Changes
+
+### Bug Fixes
+
+---
+
 ## [0.1.61] - 2026-12-12
 
 ### Changes
