@@ -1576,6 +1576,34 @@
       "kind": "adapter"
     },
     {
+      "id": "skills/story-implementation-plan",
+      "path": "assets/skills_story-implementation-plan",
+      "sha256": "7afd72bd7c0091033980f8a532b98fab7ba36edd889293bc45e0472fa799375c",
+      "bytes": 2181,
+      "kind": "template"
+    },
+    {
+      "id": "claude/skill/story-implementation-plan",
+      "path": "assets/claude_skill_story-implementation-plan",
+      "sha256": "512e78c47afdd2d9d3077b43e30dc4ca15d7ce6f3d309d706344f8bf283c93d6",
+      "bytes": 375,
+      "kind": "adapter"
+    },
+    {
+      "id": "antigravity/skill/story-implementation-plan",
+      "path": "assets/antigravity_skill_story-implementation-plan",
+      "sha256": "512e78c47afdd2d9d3077b43e30dc4ca15d7ce6f3d309d706344f8bf283c93d6",
+      "bytes": 375,
+      "kind": "adapter"
+    },
+    {
+      "id": "codex/skill/story-implementation-plan",
+      "path": "assets/codex_skill_story-implementation-plan",
+      "sha256": "512e78c47afdd2d9d3077b43e30dc4ca15d7ce6f3d309d706344f8bf283c93d6",
+      "bytes": 375,
+      "kind": "adapter"
+    },
+    {
       "id": "workflow_shared/Analyze_Requirements_Workflow.md",
       "path": "assets/workflow_shared_Analyze_Requirements_Workflow.md",
       "sha256": "08d060ee4019183913bf55f71cb04b0e8829a4fce493b089928458e80dfe51fe",
@@ -1844,8 +1872,8 @@
     {
       "id": "document_index",
       "path": "assets/document_index",
-      "sha256": "508b4d0297ef89facfd7a2011827c855b32ccb66b52d3e9f44a6b7bdc5b1e518",
-      "bytes": 3024,
+      "sha256": "2f182d50255549aabe14df0adcbd123a1649db48b58691ee60e03fddc92bb9d4",
+      "bytes": 3214,
       "kind": "template"
     },
     {
@@ -1860,6 +1888,13 @@
       "path": "assets/templates_ux_Feature_Design.md",
       "sha256": "c738d16c66ae7d00f2060bc8a2b289093d78b14abdafd31a64004d020e8f8f58",
       "bytes": 2259,
+      "kind": "template"
+    },
+    {
+      "id": "templates/plan/Story_Implementation_Plan.md",
+      "path": "assets/templates_plan_Story_Implementation_Plan.md",
+      "sha256": "48747f57ae291e1aeb4ecde4ee1d73085765df8ffb789134b80b9ebd3f756a85",
+      "bytes": 2576,
       "kind": "template"
     },
     {
@@ -2467,8 +2502,8 @@
     {
       "id": "build_bundle.py",
       "path": "assets/build_bundle.py",
-      "sha256": "ffe64a7d9e8bfd36ae9d5c989f1df1249b828c28170150994bcc8e1b3903405f",
-      "bytes": 38234,
+      "sha256": "4b04cf2da870524acde64657829d93e291bbd42b9ee8b44a8ab027a0682e42cc",
+      "bytes": 38618,
       "kind": "script"
     },
     {
@@ -7881,6 +7916,100 @@
       "required": true
     },
     {
+      "id": "skills/story-implementation-plan",
+      "sources": [
+        "skills/story-implementation-plan"
+      ],
+      "destination": ".mt-agent-devkit/skills/story-implementation-plan/SKILL.md",
+      "owner": "shared",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude",
+        "antigravity",
+        "codex"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "content",
+      "required": true
+    },
+    {
+      "id": "claude/skill/story-implementation-plan",
+      "sources": [
+        "claude/skill/story-implementation-plan"
+      ],
+      "destination": ".claude/skills/story-implementation-plan/SKILL.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
+      "id": "antigravity/skill/story-implementation-plan",
+      "sources": [
+        "antigravity/skill/story-implementation-plan"
+      ],
+      "destination": ".antigravity/skills/story-implementation-plan/SKILL.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "antigravity"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
+      "id": "codex/skill/story-implementation-plan",
+      "sources": [
+        "codex/skill/story-implementation-plan"
+      ],
+      "destination": ".codex/skills/story-implementation-plan/SKILL.md",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "codex"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "discovery",
+      "required": true
+    },
+    {
       "id": "workflow_github/Analyze_Requirements_Workflow.md",
       "sources": [
         "workflow_shared/Analyze_Requirements_Workflow.md",
@@ -8642,6 +8771,31 @@
         "templates/ux/Feature_Design.md"
       ],
       "destination": ".mt-agent-devkit/templates/ux/Feature_Design.md",
+      "owner": "shared",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude",
+        "antigravity",
+        "codex"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "content",
+      "required": true
+    },
+    {
+      "id": "templates/plan/Story_Implementation_Plan.md",
+      "sources": [
+        "templates/plan/Story_Implementation_Plan.md"
+      ],
+      "destination": ".mt-agent-devkit/templates/plan/Story_Implementation_Plan.md",
       "owner": "shared",
       "ownership": "managed",
       "profiles": [

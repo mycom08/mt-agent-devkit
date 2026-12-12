@@ -2825,6 +2825,54 @@
       ]
     },
     {
+      "source": ".claude/skills/story-implementation-plan/SKILL.md",
+      "source_revision": null,
+      "baseline_sha256": null,
+      "ownership": "generated-wrapper",
+      "renderer": "skill",
+      "destination": ".mt-agent-devkit/skills/story-implementation-plan/SKILL.md",
+      "consumers": [
+        "AGENTS.md",
+        ".mt-agent-devkit/instructions/orchestrator_instructions.md"
+      ],
+      "reason": "Post-baseline story implementation plan skill (ST-000404); provider discovery wrapper generated from the canonical skill frontmatter.",
+      "consumer_contract": [
+        "native provider discovery"
+      ]
+    },
+    {
+      "source": ".antigravity/skills/story-implementation-plan/SKILL.md",
+      "source_revision": null,
+      "baseline_sha256": null,
+      "ownership": "generated-wrapper",
+      "renderer": "skill",
+      "destination": ".mt-agent-devkit/skills/story-implementation-plan/SKILL.md",
+      "consumers": [
+        "AGENTS.md",
+        ".mt-agent-devkit/instructions/orchestrator_instructions.md"
+      ],
+      "reason": "Post-baseline story implementation plan skill (ST-000404); provider discovery wrapper generated from the canonical skill frontmatter.",
+      "consumer_contract": [
+        "native provider discovery"
+      ]
+    },
+    {
+      "source": ".codex/skills/story-implementation-plan/SKILL.md",
+      "source_revision": null,
+      "baseline_sha256": null,
+      "ownership": "generated-wrapper",
+      "renderer": "skill",
+      "destination": ".mt-agent-devkit/skills/story-implementation-plan/SKILL.md",
+      "consumers": [
+        "AGENTS.md",
+        ".mt-agent-devkit/instructions/orchestrator_instructions.md"
+      ],
+      "reason": "Post-baseline story implementation plan skill (ST-000404); provider discovery wrapper generated from the canonical skill frontmatter.",
+      "consumer_contract": [
+        "native provider discovery"
+      ]
+    },
+    {
       "source": ".claude/skills/po-plan-sprint/SKILL.md",
       "source_revision": null,
       "baseline_sha256": null,

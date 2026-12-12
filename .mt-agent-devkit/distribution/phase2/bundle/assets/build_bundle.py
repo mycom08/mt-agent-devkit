@@ -17,7 +17,7 @@ COMMON_SKILLS = ("pre-work", "token-efficiency", "shell-rules", "working-record"
                  "credential-gate", "retro", "retro-contribution", "handoff", "raise-question", "project-docs",
                  "git-workflow", "pre-pr-gate", "pr-review", "clean-code", "gate-verdict")
 # Checks shared by workflows and role skills (ST-000335).
-WORKFLOW_SKILLS = ("sprint-status", "project-status")
+WORKFLOW_SKILLS = ("sprint-status", "project-status", "story-implementation-plan")
 DEV_SKILLS = ("dev-core", "dev-implement", "dev-deliver", "dev-verify", "dev-refine", "dev-hotfix")
 # Technical Lead skills (ST-000329); the TL rules templates were retired in ST-000330.
 TL_SKILLS = ("tl-core", "tl-design", "tl-review", "tl-answer", "tl-implement", "tl-anchor")
@@ -222,6 +222,10 @@ def build(root, destination):
         identifier = "templates/ux/" + name + ".md"
         aid = asset(identifier, neutral((templates / "ux" / (name + "_template.md")).read_text(encoding="utf-8-sig")).encode())
         entry(identifier, [aid], ".mt-agent-devkit/" + identifier)
+    # Story Implementation Plan template (ST-000404), installed like the UX templates.
+    identifier = "templates/plan/Story_Implementation_Plan.md"
+    aid = asset(identifier, neutral((templates / "plan" / "Story_Implementation_Plan_template.md").read_text(encoding="utf-8-sig")).encode())
+    entry(identifier, [aid], ".mt-agent-devkit/" + identifier)
     # Project roadmap (ST-000238): stock file created only when absent; an existing roadmap is never overwritten.
     # create_if_absent writes bytes verbatim, so the template carries no {{TOKENS}}.
     roadmap = asset("project_roadmap", (templates / "context/Project_Roadmap_template.md").read_bytes())

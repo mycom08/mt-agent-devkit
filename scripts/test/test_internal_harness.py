@@ -1661,6 +1661,47 @@ class ProjectStatusSkillTests(unittest.TestCase):
             self.assertEqual(["repo"], files[destination]["profiles"], destination)
 
 
+class StoryImplementationPlanTests(unittest.TestCase):
+    """ST-000404: a plan template and a skill that points to it, shipped to targets."""
+    PHASE2 = ".mt-agent-devkit/distribution/phase2/"
+    SKILLS = (".mt-agent-devkit/skills/story-implementation-plan/SKILL.md",
+              PHASE2 + "templates/skills/story-implementation-plan/SKILL_template.md")
+    TEMPLATES = (".mt-agent-devkit/templates/plan/Story_Implementation_Plan.md",
+                 PHASE2 + "templates/plan/Story_Implementation_Plan_template.md")
+    SECTIONS = ("Purpose and Scope", "Decisions", "Current State at Base", "Code Impact Map", "Steps",
+                "Tests", "Risks and Side Effects", "Verification")
+
+    def read(self, relative):
+        return (ROOT / relative).read_text(encoding="utf-8")
+
+    def test_template_has_the_sections_in_order_and_copies_match(self):
+        self.assertEqual(self.read(self.TEMPLATES[0]), self.read(self.TEMPLATES[1]))
+        text = self.read(self.TEMPLATES[0])
+        order = [text.index(f"## {n}. {name}") for n, name in enumerate(self.SECTIONS, 1)]
+        self.assertEqual(sorted(order), order)
+        self.assertLess(order[-1], text.index("## Amendments"))
+        for field in ("**Base commit:**", "**Status:** Draft", "**Tier:**", "**Size:**"):
+            self.assertIn(field, text)
+
+    def test_skill_states_tier_limits_and_contract_once_and_stays_in_budget(self):
+        self.assertEqual(self.read(self.SKILLS[0]), self.read(self.SKILLS[1]))
+        text = self.read(self.SKILLS[0])
+        self.assertLessEqual(len(text.encode()), 4000)
+        self.assertEqual(1, text.count("at most 8 steps"))
+        for phrase in ("2,000 lines", "4,000 lines", "Standard stop conditions", "Amendments",
+                       "Technical Lead and QA both review", "docs/plan/ST-XXXXXX_Implementation_Plan.md"):
+            self.assertIn(phrase, text)
+        self.assertIn(".mt-agent-devkit/templates/plan/Story_Implementation_Plan.md", text)
+
+    def test_bundle_ships_skill_and_template(self):
+        manifest = json.loads(self.read(self.PHASE2 + "bundle/deployment.json"))
+        files = {f["destination"] for f in manifest["files"] if f["phase"] != "retirement"}
+        for destination in [".mt-agent-devkit/skills/story-implementation-plan/SKILL.md",
+                            ".mt-agent-devkit/templates/plan/Story_Implementation_Plan.md"] + [
+                f".{provider}/skills/story-implementation-plan/SKILL.md" for provider in validator.PROVIDERS]:
+            self.assertIn(destination, files)
+
+
 class AdrFormatInvariantTests(unittest.TestCase):
     """ST-000245: the shipped tl-design ADR format keeps all five NFR headings."""
     RELATIVE = f"{validator.SKILL_TEMPLATES}/tl-design/SKILL_template.md"

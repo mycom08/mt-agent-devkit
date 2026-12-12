@@ -1,0 +1,31 @@
+---
+name: story-implementation-plan
+description: Story Implementation Plan - author mode, review mode and the execution contract, with the tier limits and standard stop conditions. Load before writing, reviewing or building from a plan.
+---
+
+# Story Implementation Plan
+
+**Requires:** `project-docs`, `comment`
+
+A plan a fresh session can build from. Template: `.mt-agent-devkit/templates/plan/Story_Implementation_Plan.md`; it holds the sections, so none are restated here. Path: `docs/feature/<feature_name>/plan/ST-XXXXXX_Implementation_Plan.md`, or `docs/plan/ST-XXXXXX_Implementation_Plan.md` for a story without a feature.
+
+## 1. Author
+
+Copy the template; fill the header (base commit, `Status: Draft`, tier, size line) and every section, or "none" with a one-line reason. Prove each current-state claim at the base commit. List the existing tests that cover each changed unit. Map every acceptance criterion to a test row. Add project items from the project's own documents, never from this skill.
+
+## 2. Tier
+
+`small` only if all hold: at most 8 steps; no touched file over 2,000 lines; at most 4,000 lines to read; no open design choice; not a migration or performance story. Otherwise `default`. `small` steps name one or two files, an exact instruction and a check. `default` steps may give a goal and a check. Each adapter maps the tier to a model.
+
+## 3. Review
+
+Technical Lead and QA both review. The Technical Lead decides the tier; a plan over any limit gets `default`. `Status` becomes `Approved` only after both pass.
+
+## 4. Execution Contract
+
+Before starting, re-check the current-state section against the current base; a claim no longer true stops work.
+
+Standard stop conditions: a current-state claim fails; a step's check fails twice; the work needs a file outside the impact map; a decision, the scope or a test must change.
+
+- **Small correction** (a line number, a path): record it in a dated Amendments note; no new approval.
+- **Change to a decision, the scope or the tests:** stop. Comment on the story, update the plan file on the story branch, then the owning role re-reviews: Technical Lead for a decision, Product Owner for scope, QA for tests.

@@ -43,6 +43,8 @@ Quick lookup for all project documents and external references. This is the sing
 | Feature: Test Scripts | `tests/feature/<feature_name>/scripts/` |
 | Feature: Test Reports | `tests/feature/<feature_name>/report/` |
 | Feature: Context Anchoring | `docs/feature/<feature_name>/questions/` |
+| Story Implementation Plan | `docs/feature/<feature_name>/plan/ST-XXXXXX_Implementation_Plan.md` |
+| Story Implementation Plan (no feature) | `docs/plan/ST-XXXXXX_Implementation_Plan.md` |
 
 ### Feature Analysis Docs
 
