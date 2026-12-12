@@ -12,11 +12,14 @@
       ".mt-agent-devkit/distribution/phase2/templates/rules/Audit_Rules_template.md": "[ST-000394] Scopes the drift check to the offered post-sync audit.",
       ".mt-agent-devkit/distribution/phase2/deployment.py": "[ST-000398] Silent about the commit-msg hook when the project manages hooks. [ST-000393] Renders the agent_tools setting into Claude role wrappers.",
       ".mt-agent-devkit/distribution/phase2/Sync_Devkit_Workflow_template.md": "[ST-000398] Reports only a commit-msg hook failure the user can act on. [ST-000393] Explains agent_tools rendering at plan time.; [ST-000394] Offers an independent read-only audit as the last step.",
-      ".mt-agent-devkit/distribution/phase2/build_bundle.py": "[ST-000393] Claude role wrappers declare the tools each role blocks.; [ST-000394] Ships the sync-auditor tool-limit definition for Claude.; [ST-000392] Ships project-status and names it in the entrypoint.",
+      ".mt-agent-devkit/distribution/phase2/build_bundle.py": "[ST-000393] Claude role wrappers declare the tools each role blocks.; [ST-000394] Ships the sync-auditor tool-limit definition for Claude.; [ST-000392] Ships project-status and names it in the entrypoint.; [ST-000404] Ships the story-implementation-plan skill and plan template.",
       ".mt-agent-devkit/distribution/phase2/templates/scripts/project_settings.py": "[ST-000393] Documents the new agent_tools setting.",
       ".mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md": "[ST-000393] Adds role tool limits and options that trim context.; [ST-000394] Notes the post-sync auditor's tool limit.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/project-status/SKILL_template.md": "[ST-000392] New read-only project status report skill.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/Repo_Root_Shared_template.md": "[ST-000392] Routes user status requests to project-status."
+      ".mt-agent-devkit/distribution/phase2/templates/shared/Repo_Root_Shared_template.md": "[ST-000392] Routes user status requests to project-status.",
+      ".mt-agent-devkit/distribution/phase2/templates/skills/story-implementation-plan/SKILL_template.md": "[ST-000404] New skill for writing, reviewing and building from a story implementation plan.",
+      ".mt-agent-devkit/distribution/phase2/templates/plan/Story_Implementation_Plan_template.md": "[ST-000404] New blank story implementation plan template.",
+      ".mt-agent-devkit/distribution/phase2/templates/context/Document_Index_template.md": "[ST-000404] Adds the story implementation plan paths."
     },
     "deployment": {
       "schema_version": 1,

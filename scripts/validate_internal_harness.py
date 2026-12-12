@@ -102,7 +102,7 @@ COMMON_SKILLS = ("pre-work", "token-efficiency", "shell-rules", "working-record"
                  "credential-gate", "retro", "retro-contribution", "handoff", "raise-question", "project-docs",
                  "git-workflow", "change-metadata", "pre-pr-gate", "pr-review", "clean-code", "gate-verdict")
 # Checks shared by workflows and role skills (ST-000335).
-WORKFLOW_SKILLS = ("sprint-status", "project-status")
+WORKFLOW_SKILLS = ("sprint-status", "project-status", "story-implementation-plan")
 DEV_SKILLS = ("dev-core", "dev-implement", "dev-deliver", "dev-verify", "dev-refine", "dev-hotfix")
 TL_SKILLS = ("tl-core", "tl-design", "tl-review", "tl-answer", "tl-implement", "tl-anchor")
 QA_SKILLS = ("qa-core", "qa-validate", "qa-testing", "qa-regression", "qa-hotfix", "qa-test-docs")
