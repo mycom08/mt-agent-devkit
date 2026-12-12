@@ -1578,8 +1578,8 @@
     {
       "id": "skills/story-implementation-plan",
       "path": "assets/skills_story-implementation-plan",
-      "sha256": "b90d2ed268c3f51537150f674d26ca4a7e3d4e64c0303c38fd8fa706a3673f5e",
-      "bytes": 3081,
+      "sha256": "8e48c11edc35b12ca78cde5215c535e1efdfb03811d56b328fe1adb824dc23c6",
+      "bytes": 3133,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "657282e79f820b5a1300522bc296f8c624f08379091b3c30432e340a8f962147",
-      "bytes": 56099,
+      "sha256": "a103b31b19120ea8e05a61b1c5cf9ce52542ab794a0d9df0d2a52ad6744a4fa7",
+      "bytes": 56219,
       "kind": "template"
     },
     {

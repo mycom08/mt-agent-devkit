@@ -15,7 +15,7 @@ Copy the template; fill the header (base commit, `Status: Draft`, tier, size lin
 
 ## 2. Tier
 
-`small` only if all hold: at most 8 steps; no touched file over 2,000 lines; at most 4,000 lines to read; no open design choice; not a migration or performance story. Otherwise `default`. `small` steps name one or two files, an exact instruction and a check. `default` steps may give a goal and a check. A `small` plan needs no checkpoints. The orchestrator re-checks the size line against these limits before routing. Each adapter maps the tier to a model.
+`small` only if all hold: at most 8 steps; no touched file over 2,000 lines; at most 4,000 lines to read; no open design choice; not a migration or performance story. Otherwise `default`. `small` steps name one or two files, an exact instruction and a check. `default` steps may give a goal and a check. A `small` plan needs no checkpoints. The orchestrator re-checks the size line against these limits before routing. Each adapter maps the tier to a model; one with no `small` mapping treats it as `default`.
 
 ## 3. Review
 
