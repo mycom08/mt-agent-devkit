@@ -113,7 +113,7 @@ After all implementer agents report back, check: **did every agent report all th
 
 ## Stage 3A — Implementation Plan (`Implementation Plan: true` only)
 
-With the pinned setting `false`, skip this stage: Stage 3 and the All-Clear Shortcut go straight to Stage 4, as before. With `true`, every story in the target sprint that Stage 3 or the All-Clear Shortcut left resolved and not escalated gets a Story Implementation Plan (`story-implementation-plan` skill). The state file keeps one line per story under `Plans:` (`#N: PR <number or none>, round <0-3>, TL <pending | PASS | GAPS>, QA <pending | PASS | GAPS>`); a resumed run continues each story from its line.
+With the pinned setting `false`, skip this stage: Stage 3 and the All-Clear Shortcut go straight to Stage 4, as before. With `true`, every story in the target sprint that Stage 3 or the All-Clear Shortcut left resolved and not escalated gets a Story Implementation Plan (`story-implementation-plan` skill). The state file keeps one line per story under `Plans:` (`#N: PR <number or none>, round <0-3>, TL <pending | PASS | GAPS>, QA <pending | PASS | GAPS>, state <authoring | in review | approved | merged | escalated>`). `approved` means the header commit is made but the merge is not (strict mode: the plan is not yet committed); `merged` (strict mode: committed) and `escalated` are terminal. A resumed run continues each story from its line and never reopens a terminal one.
 
 1. **Author.** Resume or spawn the story's implementer (**model: sonnet** for a Developer), naming `story-implementation-plan` author mode.
    - **GitHub mode:** the implementer writes the plan on branch `ST-XXXXXX/plan` cut from the story's Base Branch, opens a PR into that Base Branch with no closing keyword, adds `**Plan:** <plan path>` to the story body, and reports the PR number
@@ -123,8 +123,8 @@ With the pinned setting `false`, skip this stage: Stage 3 and the All-Clear Shor
    - **Strict mode:** each appends its verdict to the story's `## Comments`, citing the `git hash-object` revision of the plan file
 3. **Gaps.** The implementer fixes all gaps in one round by targeted edits and sets `Status` to `Draft`; only the reviewers who reported gaps re-check the changed parts. Each such round adds 1 to the story's `round`. Maximum 3 rounds: if a plan still has gaps after round 3, the story stays open, goes to the user, and the other stories continue.
 4. **Approve.** When both verdicts are PASS, the orchestrator sets `Status` to `Approved` and the TL's tier in the plan header.
-   - **GitHub mode:** one header-only commit on the plan branch (the verdicts stand, `gate-verdict` section 1); confirm the diff from the reviewed SHA touches only those lines, then merge the plan PR into the Base Branch. A diff that touches more is not merged and is reviewed again
-   - **Strict mode:** the orchestrator commits the plan with those two lines set to the story's Base Branch
+   - **GitHub mode:** one header-only commit on the plan branch (the verdicts stand, `gate-verdict` section 1); confirm the diff from the reviewed SHA touches only those lines, then merge the plan PR into the Base Branch. The reviewed SHA is the plan branch head cited by the last verdict, which is the re-check head after a fix round; any push after it, other than this header commit, is reviewed again and the PR is not merged until then
+   - **Strict mode:** before setting them, the orchestrator confirms `git hash-object` of the plan file equals the revision the last verdicts cite (a mismatch is reviewed again), then commits the plan with those two lines set to the story's Base Branch
 5. Update the story's `Plans:` line at each step and `Stage: 4` once every story is approved or escalated.
 
 ---

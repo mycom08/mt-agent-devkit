@@ -458,8 +458,8 @@
     {
       "id": "skills/po-promote-ready",
       "path": "assets/skills_po-promote-ready",
-      "sha256": "a678f9026222843024afba93dee7cfc3c9c5f52821fad16f54e51a759b58f3f8",
-      "bytes": 3463,
+      "sha256": "c6265d3988d02d50ef6b9466f289e8b9c8f422bfc3cb53ff2211c6f7e402d5cc",
+      "bytes": 3467,
       "kind": "template"
     },
     {
@@ -1690,8 +1690,8 @@
     {
       "id": "workflow_shared/Refine_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Refine_Sprint_Workflow.md",
-      "sha256": "c2a05c4842040186a3110672da7ee38299b9ba47d3fda03c755fe112df30cd98",
-      "bytes": 17271,
+      "sha256": "27d837d21de1b20a3df095142267a8f5aab4f465a7f20bbe357a078a41273496",
+      "bytes": 17843,
       "kind": "template"
     },
     {
