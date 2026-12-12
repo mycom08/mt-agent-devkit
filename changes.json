@@ -17,15 +17,18 @@
       ".mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md": "[ST-000393] Adds role tool limits and options that trim context.; [ST-000394] Notes the post-sync auditor's tool limit. [ST-000275] Lists the implementation_plan setting.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/project-status/SKILL_template.md": "[ST-000392] New read-only project status report skill.",
       ".mt-agent-devkit/distribution/phase2/templates/shared/Repo_Root_Shared_template.md": "[ST-000392] Routes user status requests to project-status.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/story-implementation-plan/SKILL_template.md": "[ST-000404] New skill for writing, reviewing and building from a story implementation plan. [ST-000275] Adds the cited-code check, pre-review checklist and targeted fixes.",
+      ".mt-agent-devkit/distribution/phase2/templates/skills/story-implementation-plan/SKILL_template.md": "[ST-000404] New skill for writing, reviewing and building from a story implementation plan. [ST-000275] Adds the cited-code check, pre-review checklist and targeted fixes. [ST-000338] Adds split ownership, equivalence-run and checkpoint plan checks.",
       ".mt-agent-devkit/distribution/phase2/templates/plan/Story_Implementation_Plan_template.md": "[ST-000404] New blank story implementation plan template.",
       ".mt-agent-devkit/distribution/phase2/templates/context/Document_Index_template.md": "[ST-000404] Adds the story implementation plan paths.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/orchestrator_instructions_shared_template.md": "[ST-000275] Pins implementation_plan at Refine Sprint start.",
+      ".mt-agent-devkit/distribution/phase2/templates/shared/orchestrator_instructions_shared_template.md": "[ST-000275] Pins implementation_plan at Refine Sprint start. [ST-000338] Adds the plan tier step to model precedence.",
       ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Refine_Sprint_Workflow_Shared_template.md": "[ST-000275] Adds the optional implementation plan stage and its readiness condition.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/po-promote-ready/SKILL_template.md": "[ST-000275] Readiness requires an Approved plan when the story names one.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/dev-implement/SKILL_template.md": "[ST-000275] Follow an approved plan and re-check it at start.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/tl-implement/SKILL_template.md": "[ST-000275] Follow an approved plan and re-check it at start.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-core/SKILL_template.md": "[ST-000275] Routes a QA implementer to the plan skill."
+      ".mt-agent-devkit/distribution/phase2/templates/skills/qa-core/SKILL_template.md": "[ST-000275] Routes a QA implementer to the plan skill.",
+      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Shared_Pipeline_Stages_Shared_template.md": "[ST-000338] Routes Haiku only for approved small plans, with a stall fallback.",
+      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Sprint_Workflow_Shared_template.md": "[ST-000338] Adds the Plan Stalls field to the story pipeline state.",
+      ".claude/harness/Provider_Adapter.md": "[ST-000338] Maps implementer tier small to Haiku at high effort."
     },
     "deployment": {
       "schema_version": 1,

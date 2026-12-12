@@ -1578,8 +1578,8 @@
     {
       "id": "skills/story-implementation-plan",
       "path": "assets/skills_story-implementation-plan",
-      "sha256": "4d5b16ecbae8e89a48e4495bb86ed33d2552bd2ab0f96c0b09027dd30df02984",
-      "bytes": 2543,
+      "sha256": "b90d2ed268c3f51537150f674d26ca4a7e3d4e64c0303c38fd8fa706a3673f5e",
+      "bytes": 3081,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "281e491f1f4de54b55d97711c0ac75943544ee7126c356932f7d142e549bf5e1",
-      "bytes": 55250,
+      "sha256": "657282e79f820b5a1300522bc296f8c624f08379091b3c30432e340a8f962147",
+      "bytes": 56099,
       "kind": "template"
     },
     {
@@ -1753,8 +1753,8 @@
     {
       "id": "workflow_shared/Sprint_Workflow.md",
       "path": "assets/workflow_shared_Sprint_Workflow.md",
-      "sha256": "2c7cfdb9bafdc45a858a88b915326162d89c4eb81e35cb51a4ae0d17cd978108",
-      "bytes": 20456,
+      "sha256": "e129e8844cf6628c3697e565cef3d0b28eb75bad3561fb412259a705895a6592",
+      "bytes": 20698,
       "kind": "template"
     },
     {
@@ -1795,8 +1795,8 @@
     {
       "id": "orchestrator_shared",
       "path": "assets/orchestrator_shared",
-      "sha256": "941541e5c557e7fe8e0d02a41d0a5b1ce30c7c79ede78fbc57e38e95d08d1df0",
-      "bytes": 16015,
+      "sha256": "550dc755795129dbf12b76cfb991b61af9b95ff55106da5b8b4bb44e316abf30",
+      "bytes": 16026,
       "kind": "template"
     },
     {
@@ -1963,8 +1963,8 @@
     {
       "id": "claude/Provider_Adapter.md",
       "path": "assets/claude_Provider_Adapter.md",
-      "sha256": "b385aa0413e5a9fec9e9f3262001884e48de4f09bbf2b732d7a709265a088e1b",
-      "bytes": 6585,
+      "sha256": "09058ac18108c84d8c13075ad570616747a1f81da037821fa776989065d56af1",
+      "bytes": 7048,
       "kind": "adapter"
     },
     {
