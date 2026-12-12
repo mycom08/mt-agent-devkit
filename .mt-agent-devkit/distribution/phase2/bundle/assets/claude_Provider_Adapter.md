@@ -18,6 +18,13 @@ review; `design-review` uses opus for TL architecture/review. `standard` uses
 sonnet; `closure` uses haiku for PO closure. Only choose models the active runtime
 actually exposes; no paid runtime is launched by this adapter's discovery check.
 
+Implementer tier: a plan's tier `small` maps to haiku at high effort, one model and
+effort pair used only when no explicit user instruction or `agent_models` entry set
+the model; a higher source's effort still wins. `default` uses the `implementation`
+policy. It applies to an implementing Developer only, never peer review or other
+roles. A model this runtime does not expose, or an effort it rejects, falls back to
+the `implementation` policy and is reported.
+
 Project model overrides: when the orchestrator passes a resolved `agent_models`
 override (role over policy, see `orchestrator_instructions.md`), it is the
 owner's explicit selection, so the `Agent` tool receives its `model` and `effort`.

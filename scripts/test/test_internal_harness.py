@@ -1880,7 +1880,7 @@ class AgentModelsSettingTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 text = self.read(relative)
                 for required in ("project_settings.py agent_models --role", "**Agent Models:**", "A resumed run uses its pinned value",
-                                 "explicit user instruction, role override, policy override, adapter policy, workflow default",
+                                 "explicit user instruction, role override, policy override, plan tier, adapter policy, workflow default",
                                  "an unsupported `effort` falls back the same way for that field only", "reported as not applied",
                                  "record the model actually used in the spawn's telemetry row", "never reads or changes `CLAUDE.md` or `AGENTS.md`"):
                     self.assertIn(required, text)
