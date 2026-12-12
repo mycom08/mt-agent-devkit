@@ -1,4 +1,5 @@
 {
   "po_execution": "subagent",
-  "sprint_capacity": 60
+  "sprint_capacity": 60,
+  "implementation_plan": false
 }

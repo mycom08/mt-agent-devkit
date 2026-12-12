@@ -33,6 +33,7 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 - [ST-000394] `sync devkit` now ends by offering an independent read-only audit that reports findings by severity and origin, fixes nothing, and files upstream problems only if you agree.
 - [ST-000392] Ask for "report project status" (or "daily status", "status report" and similar) to get a read-only report of the sprint, work in flight, problems, roadmap progress and one suggested next action; after upgrading, run `sync devkit` and start a new session.
 - [ST-000404] New `story-implementation-plan` skill and Story Implementation Plan template for writing, reviewing and building from a plan; after upgrading, run `sync devkit` and start a new session.
+- [ST-000275] New `implementation_plan` setting (default `false`) adds a refinement stage where each story's implementer writes an implementation plan that the Technical Lead and QA review; a story names its plan and becomes ready only once the plan is approved; after upgrading, run `sync devkit` and start a new session.
 
 ### Bug Fixes
 

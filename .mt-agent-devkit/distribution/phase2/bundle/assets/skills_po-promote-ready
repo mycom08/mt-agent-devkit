@@ -28,7 +28,8 @@ Run these steps for each story, in order, right before you set `status:ready`:
 1. **Open points.** The story has a real `**Assigned:**` role; every blocking PO scope/AC question is answered, and every TL technical/design question is answered (confirm with the TL).
 2. **AC against the decided approach.** Read each AC beside the approach decided on the story: the TL refinement answers, any design-first approval and any technical design the story links. Where an AC differs from that approach, re-sync the body first (`po-write-story`, announced with `po-comment`); the body must reflect every binding decision (AC synchronisation in `po-answer-questions`).
 3. **Dependencies.** Check the story's `**Depends on:**` line against the state of each named story. A dependency that is neither done nor scheduled ahead of this story in the sprint keeps it in `status:open`; record the story ID and reason in your report.
-4. **Promote.** Only when steps 1–3 pass, replace `status:open` with `status:ready`.
+4. **Plan.** A story that carries `**Plan:** <plan path>` needs that file to read `Status: Approved` on the story's Base Branch (strict mode: in the working tree); any other status, or a missing file, keeps it `status:open`. This step never reads the `implementation_plan` setting; a story without the marker skips it.
+5. **Promote.** Only when steps 1–4 pass, replace `status:open` with `status:ready`.
 
 If new questions arise after `status:ready`, set it back to `status:open` and notify the implementer.
 

@@ -9,6 +9,8 @@ description: Technical Lead as story implementer - branch and PR procedure, pre-
 
 Rare: only when `**Assigned:** Technical Lead` and you run Stage 1 (implementation). You cannot approve your own work; a Developer does the peer review.
 
+Plan: a story with `**Plan:** <path>` is built from that plan unless the user says otherwise; check its current-state section against the current base (`story-implementation-plan` section 4), resolve stale points, and post a point needing a decision as a comment to QA, the Developer or the related role. A story without a plan is built as before.
+
 ## 1. Branch, Commits, PR
 
 Follow `git-workflow` as every implementer does. Run `pre-pr-gate` before opening the PR and before each fix push; harness, template and rules changes run the validators and are never exempt as docs-only.

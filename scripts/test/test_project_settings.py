@@ -213,5 +213,51 @@ class SprintCapacityTests(unittest.TestCase):
                 self.assertTrue(stderr.startswith("project_settings: "))
 
 
+class ImplementationPlanTests(unittest.TestCase):
+    """ST-000275: implementation_plan is a boolean, default false, anything else means off."""
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        self.path = self.root / settings.SETTINGS_PATH
+        self.path.parent.mkdir(parents=True)
+
+    def cli(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            self.assertEqual(settings.main(["implementation_plan", "--root", str(self.root)]), 0)
+        return stdout.getvalue(), stderr.getvalue()
+
+    def test_absent_file_or_key_resolves_to_false_silently(self):
+        self.assertEqual(self.cli(), ("false\n", ""))
+        self.path.write_text('{"po_execution": "orchestrator"}', encoding="utf-8")
+        self.assertEqual(settings.resolve(self.root, "implementation_plan"), (False, None))
+        self.assertEqual(self.cli(), ("false\n", ""))
+
+    def test_boolean_resolves_as_written(self):
+        for raw, printed in (("true", "true"), ("false", "false")):
+            with self.subTest(raw=raw):
+                self.path.write_text(f'{{"implementation_plan": {raw}}}', encoding="utf-8")
+                self.assertEqual(self.cli(), (printed + "\n", ""))
+
+    def test_each_non_boolean_resolves_to_false_and_is_reported_once(self):
+        invalid = ('"true"', '"yes"', "1", "0", "null", "[true]", '{"on": true}')
+        files = [f'{{"implementation_plan": {raw}}}' for raw in invalid] + ["not json", "[]"]
+        for content in files:
+            with self.subTest(content=content):
+                self.path.write_text(content, encoding="utf-8")
+                value, report = settings.resolve(self.root, "implementation_plan")
+                self.assertIs(value, False)
+                self.assertTrue(report)
+                stdout, stderr = self.cli()
+                self.assertEqual(stdout, "false\n")
+                self.assertEqual(len(stderr.strip().splitlines()), 1)
+                self.assertTrue(stderr.startswith("project_settings: "))
+
+    def test_init_default_is_false(self):
+        self.assertIs(settings.DEFAULTS["implementation_plan"], False)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1813,7 +1813,7 @@ class PoExecutionSettingTests(unittest.TestCase):
             adaptations = {"CLAUDE.md": "# Fixture\n", ".mt-agent-devkit/context/Project_Priming.md": "# Fixture\n", ".mt-agent-devkit/context/Document_Index.md": "# Docs\n", ".gitignore": "# Ignore\n"}
             deployment.apply(target, deployment.plan(target, manifest, source, "github", "repo", bound, adaptations))
             settings = target / ".mt-agent-devkit/project_settings.json"
-            self.assertEqual(json.loads(settings.read_text(encoding="utf-8")), {"po_execution": "subagent", "sprint_capacity": 60})
+            self.assertEqual(json.loads(settings.read_text(encoding="utf-8")), {"po_execution": "subagent", "sprint_capacity": 60, "implementation_plan": False})
             settings.write_text('{"po_execution": "orchestrator"}\n', encoding="utf-8")
             deployment.apply(target, deployment.plan(target, manifest, source, "github", "repo", bound, adaptations))
             deployment.verify(target)
@@ -1967,7 +1967,7 @@ class OrchestratorPoModeTests(unittest.TestCase):
                 self.assertIn(required, text, relative)
             self.assertNotIn("Before acting, load each listed skill", text, relative)
         for name, required in (("po-promote-ready", ("1. **Open points.**", "2. **AC against the decided approach.**", "TL refinement answers",
-                                                     "design-first approval", "3. **Dependencies.**", "`**Depends on:**`", "4. **Promote.**")),
+                                                     "design-first approval", "3. **Dependencies.**", "`**Depends on:**`", "5. **Promote.**")),
                                ("po-comment", ("## Before Each Post", "2. Run the word count before posting", "start and end (`po-core`)")),
                                ("po-write-story", ("**AC states the testable requirement only, no rationale.**",)),
                                ("po-core", ("start and end of each PO activity (a spawned PO session or one inline activity)", "Stage 4 closure skips"))):

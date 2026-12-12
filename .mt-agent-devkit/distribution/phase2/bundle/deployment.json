@@ -458,8 +458,8 @@
     {
       "id": "skills/po-promote-ready",
       "path": "assets/skills_po-promote-ready",
-      "sha256": "f2d9df5676be0572b0d775ecad6293428b539ae5ea03f66325e10075f45b469a",
-      "bytes": 3144,
+      "sha256": "a678f9026222843024afba93dee7cfc3c9c5f52821fad16f54e51a759b58f3f8",
+      "bytes": 3463,
       "kind": "template"
     },
     {
@@ -1046,8 +1046,8 @@
     {
       "id": "skills/dev-implement",
       "path": "assets/skills_dev-implement",
-      "sha256": "3921d91ef6c195cc05729e472755df283ff64c50e64ab7a5482ff1b92de818c9",
-      "bytes": 2851,
+      "sha256": "dab6bbae29d7de2df55743317442ab57356c99f38517bdbad530ce30940869b9",
+      "bytes": 3244,
       "kind": "template"
     },
     {
@@ -1298,8 +1298,8 @@
     {
       "id": "skills/tl-implement",
       "path": "assets/skills_tl-implement",
-      "sha256": "441f6f6d0c9d20f49895cf089a7353e8229c9ec029ed1b8a6aecc07ab307afe7",
-      "bytes": 1756,
+      "sha256": "db8c4a04805dc342988f154bdf29d829df68430e178209543bcd6a61dcc168cb",
+      "bytes": 2105,
       "kind": "template"
     },
     {
@@ -1354,8 +1354,8 @@
     {
       "id": "skills/qa-core",
       "path": "assets/skills_qa-core",
-      "sha256": "1f1b08df9cdd3f61ff801afce5b54928623181d322bed739c43a9fa121a5e001",
-      "bytes": 1434,
+      "sha256": "b2aeb3dece1bed3b7df48e1fe0d805df40fc56f7b9e21426f3fdc6d68b662464",
+      "bytes": 1487,
       "kind": "template"
     },
     {
@@ -1578,8 +1578,8 @@
     {
       "id": "skills/story-implementation-plan",
       "path": "assets/skills_story-implementation-plan",
-      "sha256": "7afd72bd7c0091033980f8a532b98fab7ba36edd889293bc45e0472fa799375c",
-      "bytes": 2181,
+      "sha256": "4d5b16ecbae8e89a48e4495bb86ed33d2552bd2ab0f96c0b09027dd30df02984",
+      "bytes": 2543,
       "kind": "template"
     },
     {
@@ -1690,8 +1690,8 @@
     {
       "id": "workflow_shared/Refine_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Refine_Sprint_Workflow.md",
-      "sha256": "b4ca9cdfab58d3df8936963e83b1731a05e0f87e220ef17eadf5cf28441915da",
-      "bytes": 13650,
+      "sha256": "c2a05c4842040186a3110672da7ee38299b9ba47d3fda03c755fe112df30cd98",
+      "bytes": 17271,
       "kind": "template"
     },
     {
@@ -1795,8 +1795,8 @@
     {
       "id": "orchestrator_shared",
       "path": "assets/orchestrator_shared",
-      "sha256": "fef5199d8704c8b27526456b5aa36b6326914b288714ef1a1ad8a51bdb7de77f",
-      "bytes": 15114,
+      "sha256": "941541e5c557e7fe8e0d02a41d0a5b1ce30c7c79ede78fbc57e38e95d08d1df0",
+      "bytes": 16015,
       "kind": "template"
     },
     {
@@ -1837,8 +1837,8 @@
     {
       "id": "scripts/project_settings.py",
       "path": "assets/scripts_project_settings.py",
-      "sha256": "e873309586baac43c8b58e198dcff23e7bfcbab7a3aab4c288959f0978e3b82f",
-      "bytes": 9010,
+      "sha256": "d868d623b3b1b12a79309d399bbd0e0ba931b4a6e201f3f2a2d2eef657debeeb",
+      "bytes": 9818,
       "kind": "script"
     },
     {
@@ -2502,8 +2502,8 @@
     {
       "id": "build_bundle.py",
       "path": "assets/build_bundle.py",
-      "sha256": "4b04cf2da870524acde64657829d93e291bbd42b9ee8b44a8ab027a0682e42cc",
-      "bytes": 38618,
+      "sha256": "bdf32a93defa1656e83e64b0ef91b7281d8bef5b76f003a3547af514b2a35ce0",
+      "bytes": 38648,
       "kind": "script"
     },
     {
@@ -2516,15 +2516,15 @@
     {
       "id": "Workflow_Guide",
       "path": "assets/Workflow_Guide",
-      "sha256": "49f29d2d2e9e243b39d65f21b9adf94816a135bf8992476dc29136c073348dbb",
-      "bytes": 8218,
+      "sha256": "5dd0bd073286d4e25cd359eeed17e1d4742eb4fc5babe3693f559ff7e19067f9",
+      "bytes": 8449,
       "kind": "template"
     },
     {
       "id": "project_settings.json",
       "path": "assets/project_settings.json",
-      "sha256": "7b66ee769c84159b7f5cb371296a2b79d5b960b2952d203ab799ff9a77a9e00e",
-      "bytes": 58,
+      "sha256": "70eed45a2c2f378d8877147bb79fc9e96395c43f88af020e9872decc096e3c42",
+      "bytes": 90,
       "kind": "contract"
     },
     {
