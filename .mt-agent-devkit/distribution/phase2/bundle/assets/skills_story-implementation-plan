@@ -11,7 +11,7 @@ A plan a fresh session can build from. Template: `.mt-agent-devkit/templates/pla
 
 ## 1. Author
 
-Copy the template; fill the header (base commit, `Status: Draft`, tier, size line) and every section, or "none" with a one-line reason. Prove each current-state claim at the base commit. List the existing tests that cover each changed unit. Map every acceptance criterion to a test row. Add project items from the project's own documents, never from this skill.
+Copy the template; fill the header (base commit, `Status: Draft`, tier, size line) and every section, or "none" with a one-line reason. Prove each current-state claim at the base commit. List the existing tests that cover each changed unit. Map every acceptance criterion to a test row. Add project items from the project's own documents, never from this skill. Before review, check that every step orders and cites its dependencies, every test row names a spec and case with a failure path, and every command and path runs or exists as written.
 
 ## 2. Tier
 
@@ -19,7 +19,7 @@ Copy the template; fill the header (base commit, `Status: Draft`, tier, size lin
 
 ## 3. Review
 
-Technical Lead and QA both review. The Technical Lead decides the tier; a plan over any limit gets `default`. `Status` becomes `Approved` only after both pass.
+Technical Lead and QA both review. The Technical Lead decides the tier; a plan over any limit gets `default`. Reviewers also open or grep every endpoint, file, route map or selector the plan cites, and confirm each view a rule covers is tested. `Status` becomes `Approved` only after both pass. Fix gaps by targeted edits, not a rewrite.
 
 ## 4. Execution Contract
 

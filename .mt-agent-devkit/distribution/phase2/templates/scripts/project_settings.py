@@ -12,6 +12,13 @@ the number to the Product Owner. An absent file or key resolves to the default;
 any other value (strings, floats, booleans, zero and negatives included) also
 resolves to the default and is reported once.
 
+`implementation_plan` is a boolean (default `false`) that turns the Refine Sprint
+plan stage on or off. The orchestrator resolves it once at Refine Sprint start and
+pins it as `**Implementation Plan:**` in the refine state file; a resumed run keeps
+its pinned value. Only refinement reads it. An absent file or key resolves to
+`false`; any value that is not a JSON boolean also resolves to `false` and is
+reported once. `init` writes `false`; `sync` and `update` keep the project's value.
+
 `po_execution` decides who performs Product Owner activities:
 
 - `subagent` (default): a spawned Product Owner agent, as before.
@@ -57,6 +64,8 @@ Antigravity and Codex have no equivalent control.
 Usage:
   python .mt-agent-devkit/scripts/project_settings.py po_execution [--root .]
   python .mt-agent-devkit/scripts/project_settings.py sprint_capacity [--root .]
+  python .mt-agent-devkit/scripts/project_settings.py implementation_plan [--root .]
+    prints true or false
   python .mt-agent-devkit/scripts/project_settings.py agent_models --role "<Role>" --policy <policy> [--root .]
     prints one JSON object of the set fields; {} means no override
 """
@@ -69,7 +78,7 @@ import sys
 
 SETTINGS_PATH = ".mt-agent-devkit/project_settings.json"
 PO_EXECUTION_VALUES = ("subagent", "orchestrator")
-DEFAULTS = {"po_execution": "subagent", "sprint_capacity": 60}
+DEFAULTS = {"po_execution": "subagent", "sprint_capacity": 60, "implementation_plan": False}
 AGENT_ROLES = ("Developer", "Technical Lead", "QA", "Product Owner", "Business Analyst", "UI/UX Designer")
 MODEL_POLICIES = ("implementation", "design-review", "standard", "closure")
 OVERRIDE_FIELDS = ("model", "effort")
@@ -98,10 +107,14 @@ def _is_positive_integer(value: object) -> bool:
     return type(value) is int and value > 0
 
 
-ACCEPTS = {"po_execution": _is_po_execution, "sprint_capacity": _is_positive_integer}
+def _is_boolean(value: object) -> bool:
+    return type(value) is bool
 
 
-def resolve(root: Path, key: str) -> tuple[str | int, str | None]:
+ACCEPTS = {"po_execution": _is_po_execution, "sprint_capacity": _is_positive_integer, "implementation_plan": _is_boolean}
+
+
+def resolve(root: Path, key: str) -> tuple[str | int | bool, str | None]:
     """Resolve one setting to an accepted value, plus at most one report line."""
     if key not in DEFAULTS:
         raise KeyError(key)
@@ -113,7 +126,7 @@ def resolve(root: Path, key: str) -> tuple[str | int, str | None]:
     value = settings[key]
     if not ACCEPTS[key](value):
         shown = json.dumps(value)[:60]
-        return DEFAULTS[key], f"unrecognised {key} value {shown} in {SETTINGS_PATH}; using {DEFAULTS[key]}"
+        return DEFAULTS[key], f"unrecognised {key} value {shown} in {SETTINGS_PATH}; using {json.dumps(DEFAULTS[key])}"
     return value, None
 
 
@@ -185,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     value, report = resolve(args.root, args.key)
     if report:
         print("project_settings: " + report, file=sys.stderr)
-    print(value)
+    print(json.dumps(value) if isinstance(value, bool) else value)
     return 0
 
 

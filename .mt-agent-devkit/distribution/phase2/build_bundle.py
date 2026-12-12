@@ -68,7 +68,7 @@ RETIRED_SURVIVORS = {
 }
 RETIRED_RULES = tuple(RETIRED_SURVIVORS)
 # Defaults written once into a target's project-owned settings file.
-PROJECT_SETTINGS_DEFAULTS = {"po_execution": "subagent", "sprint_capacity": 60}
+PROJECT_SETTINGS_DEFAULTS = {"po_execution": "subagent", "sprint_capacity": 60, "implementation_plan": False}
 # The comment hook (check_gh_posts.py). Claude runs hooks from any directory, so
 # its path is anchored; Antigravity runs them from `.agents/`. `|| exit 0` keeps a
 # hook that cannot start from blocking every shell command.

@@ -22,12 +22,14 @@ The orchestrator maintains `{RUNTIME_ROOT}/tmp/refine_pipeline_state.md` to supp
 ```markdown
 # Refine Pipeline State
 **Sprint:** sprint-N
-**Stage:** <1 | 2 | 3 | 4>
+**Stage:** <1 | 2 | 3 | 3A | 4>
 **Loop Count:** <per-story loop counts, e.g. "#125: 1, #126: 1">
 **PO Execution:** <subagent | orchestrator> (resolved once at workflow start; a resumed run keeps it)
+**Implementation Plan:** <true | false> (resolved once at workflow start; a resumed run keeps it)
 **Agent Models:** <JSON object keyed "<Role>/<policy>" | none> (resolved once at workflow start; a resumed run keeps it)
 **PO Skills:** <one entry per inline PO activity, e.g. "refine-stage2-c1: po-core, po-answer-questions, po-comment, comment", or empty>
 **PO Memory:** <read, or empty>
+**Plans:** <one line per story while `Implementation Plan: true`, or empty>
 **Sessions:**
 - dev_session: <session_handle or empty>
 - tl_session: <session_handle or empty>
@@ -38,7 +40,7 @@ The orchestrator maintains `{RUNTIME_ROOT}/tmp/refine_pipeline_state.md` to supp
 **Observations:**
 ```
 
-**Write rules:** Create at Stage 1 entry. Update `Stage` + `Updated` after each stage transition. Update `Sessions` on spawn only — never overwrite a session ID when resuming via the selected adapter's resume operation. Set `PO Execution` at Stage 1 entry per the orchestrator instructions and keep it unchanged on resume. Set `Agent Models` the same way, from `project_settings.py agent_models` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it, never silently meaning `none`. In `orchestrator` mode, write `po_session: inline` and append `PO Skills` at each inline PO activity, and set `PO Memory: read` at the first one. Increment per-story loop count at the start of Stage 3. Append a one-line bullet to `Observations:` whenever the orchestrator makes a judgment call not covered by this workflow. Delete after workflow review is complete (see Stage 4).
+**Write rules:** Create at Stage 1 entry. Update `Stage` + `Updated` after each stage transition. Update `Sessions` on spawn only — never overwrite a session ID when resuming via the selected adapter's resume operation. Set `PO Execution` at Stage 1 entry per the orchestrator instructions and keep it unchanged on resume. Set `Implementation Plan` the same way, from `project_settings.py implementation_plan` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it. Set `Agent Models` the same way, from `project_settings.py agent_models` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it, never silently meaning `none`. In `orchestrator` mode, write `po_session: inline` and append `PO Skills` at each inline PO activity, and set `PO Memory: read` at the first one. Increment per-story loop count at the start of Stage 3. Append a one-line bullet to `Observations:` whenever the orchestrator makes a judgment call not covered by this workflow. Delete after workflow review is complete (see Stage 4).
 
 ---
 
@@ -65,7 +67,7 @@ The orchestrator maintains `{RUNTIME_ROOT}/tmp/refine_pipeline_state.md` to supp
 
 After all implementer agents report back, check: **did every agent report all their stories clear — i.e., every story carries only a step 7 cleared note, and no story has questions tagged to TL or PO?** Presence of a comment is not the test — every story now carries one; the test is whether any comment contains open questions.
 
-- **Yes — all clear:** Skip Stages 2 and 3 entirely. Go directly to Stage 4 (PO promotes stories to `status:ready`). Update state file: `Stage: 4`.
+- **Yes — all clear:** Skip Stages 2 and 3 entirely. Go directly to Stage 4 (PO promotes stories to `status:ready`), or to Stage 3A when `Implementation Plan: true`. Update state file: `Stage: 4` (`3A` when the plan stage runs).
 - **No — at least one story has comments:** Proceed to Stage 2 as normal.
 
 ---
@@ -94,8 +96,20 @@ After all implementer agents report back, check: **did every agent report all th
    - **If all answers are clear** → agent posts a final comment: "All open points resolved — story is ready for development. PO please move to ready." Set `**Thread Status:** Resolved`
    - **If answers raise new questions** → agent appends follow-up to the same comment thread; reports back to orchestrator (loop to Stage 2)
 4. **Loop limit:** Max 3 Impl→TL/PO cycles per story. If a story is still unresolved after cycle 3 → orchestrator escalates that story to the user and skips it; remaining stories continue
-5. Orchestrator increments each story's loop count in the state file at the **start of Stage 3** — each time the implementer reads TL/PO replies and may post follow-ups counts as one cycle. Updates `Stage: 4` when all stories are resolved or escalated → proceeds to Stage 4
+5. Orchestrator increments each story's loop count in the state file at the **start of Stage 3** — each time the implementer reads TL/PO replies and may post follow-ups counts as one cycle. Updates `Stage: 4` (`3A` when `Implementation Plan: true`) when all stories are resolved or escalated → proceeds to that stage
 6. Each implementer agent reports to orchestrator when all their stories have either a final "all clear" comment or are escalated (max 5-bullet summary)
+
+---
+
+## Stage 3A — Implementation Plan (`Implementation Plan: true` only)
+
+With the pinned setting `false`, skip this stage: Stage 3 and the All-Clear Shortcut go straight to Stage 4, as before. With `true`, every story in the target sprint that Stage 3 or the All-Clear Shortcut left resolved and not escalated gets a Story Implementation Plan (`story-implementation-plan` skill). The state file keeps one line per story under `Plans:` (`#N: PR <number or none>, round <0-3>, TL <pending | PASS | GAPS>, QA <pending | PASS | GAPS>, state <authoring | in review | approved | merged | escalated>`). `approved` means the header commit is made but the merge is not (strict mode: the plan is not yet committed); `merged` (strict mode: committed) and `escalated` are terminal. A resumed run continues each story from its line and never reopens a terminal one.
+
+1. **Author.** Resume or spawn the story's implementer (**model policy: implementation** for a Developer), naming `story-implementation-plan` author mode. The implementer writes the plan on branch `ST-XXXXXX/plan` cut from the story's Base Branch, opens a PR into that Base Branch with no closing keyword, adds `**Plan:** <plan path>` to the story body, and reports the PR number.
+2. **Review.** TL (**model policy: design-review**) and QA (**model policy: standard**) review in parallel against the same commit, each listing every gap in one pass. Each posts its verdict as a PR comment, the same way as on an implementation PR (`pr-review`, `gate-verdict`); the TL's verdict names the tier. Reviewers never edit the plan. When the story's implementer is the TL or QA, spawn a Developer in that reviewer's place, and the plan's tier is `default`, since the tier only routes a Developer.
+3. **Gaps.** The implementer fixes all gaps in one round by targeted edits, sets `Status` to `Draft`, pushes, and reports; only the reviewers who reported gaps re-check the changed parts. Each such round adds 1 to the story's `round`. Maximum 3 rounds: if a plan still has gaps after round 3, the story stays `status:open`, goes to the user, and the other stories continue.
+4. **Approve.** When both verdicts are PASS, the orchestrator sets `Status` to `Approved` and the TL's tier in one header-only commit on the plan branch (the verdicts stand, `gate-verdict` section 1), confirms the diff from the reviewed SHA touches only those lines, then merges the plan PR into the Base Branch. The reviewed SHA is the plan branch head cited by the last verdict, which is the re-check head after a fix round; any push after it, other than this header commit, is reviewed again and the PR is not merged until then.
+5. Update the story's `Plans:` line at each step and `Stage: 4` once every story is approved or escalated.
 
 ---
 
@@ -104,6 +118,7 @@ After all implementer agents report back, check: **did every agent report all th
 1. **`PO Execution: subagent`:** resume the PO agent via `po_session` from state file (spawn new if expired); name the `po-promote-ready` skill in the assignment. **`PO Execution: orchestrator`:** the orchestrator performs steps 2–3 inline as PO: load `po-core` and `po-promote-ready`, each at its point of use, record them in `PO Skills`, set `po_session: inline`, and write one `orchestrator_inline` telemetry row (`story_id` the sprint label, stage `refine-stage4`). The All-Clear Shortcut lands here too
 2. PO checks each story in the target sprint independently (`po-promote-ready` readiness test):
    - Implementer posted a final "all clear" comment → update story status to `ready`: remove `status:open`, add `status:ready`. This covers **both** paths: the Stage 3 resolution comment on a story that had questions, and the Stage 1 step 7 cleared note on a story that never had any.
+   - A story that carries `**Plan:** <plan path>` is promoted only when `po-promote-ready` finds that plan file `Approved`; otherwise leave it `status:open`
    - No comment at all, or questions still open → leave as `status:open` (no change)
 3. PO reports summary (max 5-bullet):
    - Stories moved to `status:ready` (IDs + titles)
@@ -121,6 +136,7 @@ After all implementer agents report back, check: **did every agent report all th
 - **Check state file first** — always read `refine_pipeline_state.md` before spawning any agent; resume from recorded stage if it exists
 - **Session IDs in state file** — save on spawn; never overwrite on resume
 - **PO Execution** — the pinned value routes Stage 2 and Stage 4 per the orchestrator instructions' PO touchpoint table; `subagent` behavior is unchanged
+- **Implementation Plan** — the pinned value adds Stage 3A only when `true`; with `false` refinement is unchanged
 - **TL before PO in Stage 2** — TL answers technical questions first; PO reads TL answers before making scope decisions
 - **Story bodies in prompt** — orchestrator pre-fetches and passes issue content; agents do not re-fetch
 - **Parallel implementers** — each implementer reviews their assigned stories in one pass; spawn in parallel at Stage 1

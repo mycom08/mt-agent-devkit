@@ -11,6 +11,8 @@ Rare: only when `**Assigned:** Technical Lead` and you run Stage 1 (implementati
 
 **Strict mode:** read "issue comment" as a story comment entry and labels as the story file's `**Status:**` (`Strict_Mode_Story_Guide.md`).
 
+Plan: a story with `**Plan:** <path>` is built from that plan unless the user says otherwise; check its current-state section against the current base (`story-implementation-plan` section 4), resolve stale points, and post a point needing a decision as a comment to QA, the Developer or the related role. A story without a plan is built as before.
+
 ## 1. Branch, Commits, PR
 
 Follow `git-workflow` as every implementer does. TL-only: add a `BREAKING CHANGE:` footer to the commit message when applicable. Do not open a PR targeting master: the feature branch is the merge target for all story PRs. Run `pre-pr-gate` before opening the PR and before each fix push; the build and unit tests always run, so no change is exempt as docs or config only.

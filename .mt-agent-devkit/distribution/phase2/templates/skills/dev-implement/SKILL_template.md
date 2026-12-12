@@ -24,5 +24,6 @@ Task skill for a story implementation spawn. Do the steps in order; none is opti
 
 9. Run branch preflight `create` from the immutable Base Branch and full Base/Remote Base SHAs, then move the story to `in-progress` and verify the branch (`git-workflow` section 1). A BLOCKED preflight stops for direction.
 10. **Spec first:** when the story's **API Spec Reference** section names endpoints, update the API spec before any implementation code, run codegen immediately, and commit both as the first working commit on the branch.
-11. Implement. Load each point-of-use skill in the `dev-core` load map right before its action, even if you read it earlier in the session.
-12. A question that surfaces mid-implementation: `raise-question` section 3 (post the question, report, pause).
+11. **Plan:** a story with `**Plan:** <path>` has a plan; read it and follow it unless the user says otherwise. Check its current-state section against the current base (`story-implementation-plan` section 4); resolve stale points, and post a point that needs a decision as a comment to the Technical Lead, QA or the related role (`raise-question`). A story without a plan is built as before.
+12. Implement. Load each point-of-use skill in the `dev-core` load map right before its action, even if you read it earlier in the session.
+13. A question that surfaces mid-implementation: `raise-question` section 3 (post the question, report, pause).
