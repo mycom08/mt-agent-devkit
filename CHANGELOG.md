@@ -29,6 +29,7 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 ### Changes
 
 - [ST-000414] Recorded the verdict, decision and follow-up issue for all 17 prompt audit findings (devkit docs only; nothing shipped changes).
+
 ### Bug Fixes
 
 ---

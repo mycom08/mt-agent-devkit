@@ -70,7 +70,7 @@ These have a draft edit in [Prompt_Audit_Proposed_Changes.patch](Prompt_Audit_Pr
 
 - **Verdict:** confirmed, in `instructions/orchestrator_instructions.md`:
   - Line 148 cites a `CLAUDE.md` rule that does not exist. The rule is in `workflows/Sprint_Workflow.md:70`.
-  - Line 225, and `context/Project_Priming_Read_On_Demand.md:61`, say Build Software stages 4 and 5 are unreleased. They exist in `.claude/agents/workflows/Build_Software_Workflow.md`.
+  - Line 225 says Build Software stages 4 and 5 are in a future release, and `context/Project_Priming_Read_On_Demand.md:62` lists only "Stages 1–3". Stages 4 and 5 exist in `.claude/agents/workflows/Build_Software_Workflow.md`.
   - Lines 331-339 list five roles instead of six.
   - Line 414 names the frozen templates as audit scope. `rules/Audit_Rules.md:4` excludes them.
 - **Decision:** fix. The facts are wrong.
@@ -200,8 +200,19 @@ After the fix stories merge, run the existing `audit agent files` command. It co
 | JSON data files | Leave out | Data, not prompts |
 | Python scripts | Leave out | Code with its own tests |
 | Generated bundle | Leave out | Built from the sources |
+| `AGENTS.md`, including the unread end | Audited in ST-000414 | 87 lines, so it was read in full here |
 
 **Known gap:** `audit agent files` does not compare a template with the devkit's own copy, and does not cover `AGENTS.md`. No story was created for either.
+
+### Result of the `AGENTS.md` audit
+
+Read in full at `a0ad161` and compared with the files it cites: the priming file, provider contract, the three adapters, the Codex orchestration policy, the orchestrator file, the project-status skill, the role instructions and the harness documents. Every named path exists, and no instruction conflicting with those files was found.
+
+One new observation, not one of the 17 findings and not fixed:
+
+- **A required read is out of date.** `AGENTS.md:47-50`, and the same section of `CLAUDE.md`, send harness efficiency work to `docs/reviews/Stage_Specific_Read_Profiles_Proposal.md` first. The proposal says no template changes have been implemented, plans new files under the frozen `.claude/agents/templates/`, and builds on Developer rules files that are no longer in the active templates. This matters for [#415](https://github.com/mycom08/mt-agent-devkit/issues/415). The Product Owner decides where it goes.
+
+Minor: `AGENTS.md:51` mentions "the token-efficiency analysis" without a path, and `docs/reviews/` holds several documents on that subject.
 
 ## Using the draft patch
 
