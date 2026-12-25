@@ -2,7 +2,7 @@
 
 **Readers:** Product Owner, Business Analyst, orchestrator. Implementers do not read this file; it is not part of Project Priming.
 **Owner:** Product Owner
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-25
 
 One line per topic, linking to the topic's own roadmap or umbrella issue. Never list stories here; a topic's story list lives in its own roadmap. No dates. A topic moves bucket when its state changes, and a new topic is added when work on it starts.
 
@@ -12,7 +12,7 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Next
 
-- None.
+- Prompt audit follow-up: check the audit's contradictions, stale facts and dated instructions in the agent files, then decide the fixes — [#414](https://github.com/mycom08/mt-agent-devkit/issues/414)
 
 ## Later
 

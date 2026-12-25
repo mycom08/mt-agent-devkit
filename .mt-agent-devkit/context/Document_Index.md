@@ -31,6 +31,8 @@ Quick lookup for all project documents and external references. This is the sing
 |---|---|
 | Top Four Agent Harness Fixes — Implementation Guide | `docs/reviews/fix_guidline/Top_Four_Agent_Harness_Fix_Guide.md` |
 | Four Agent Harness Fixes — Execution and Test Plan | `docs/reviews/fix_guidline/Four_Fix_Execution_and_Test_Plan.md` |
+| Prompt Audit Findings (ST-000414) | `docs/reviews/Prompt_Audit_Findings.md` |
+| Prompt Audit Proposed Changes (draft patch) | `docs/reviews/Prompt_Audit_Proposed_Changes.patch` |
 
 ### Sprint Docs
 
@@ -74,7 +76,7 @@ Quick lookup for all project documents and external references. This is the sing
 
 ---
 
-**Last Updated:** 2026-11-03
+**Last Updated:** 2026-12-25
 
 ## Multi-Provider Harness
 

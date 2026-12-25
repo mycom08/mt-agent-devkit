@@ -1,0 +1,256 @@
+--- a/.mt-agent-devkit/context/Project_Priming_Read_On_Demand.md
++++ b/.mt-agent-devkit/context/Project_Priming_Read_On_Demand.md
+@@ -59,7 +59,7 @@
+ |---------|-------------|
+ | `init project [path]` | Scaffolds the AI Scrum team into a target project |
+ | `update project [path]` | Applies current local templates to an already-initialized project |
+-| `build software <idea>` | Analyzes an idea, plans the repo structure and wires the team (Stages 1–3) |
++| `build software <idea>` | Analyzes an idea, plans the repo structure and wires the team (Stages 1–5) |
+ | `apply retros [label]` | Applies community retro contributions to the templates |
+ | `audit agent files` | Audits the devkit's own agent files for duplication, contradictions and dead references |
+ | `workflow help` | Shows this devkit's available commands |
+--- a/.mt-agent-devkit/distribution/phase2/templates/shared/workflows/Refine_Sprint_Workflow_Shared_template.md
++++ b/.mt-agent-devkit/distribution/phase2/templates/shared/workflows/Refine_Sprint_Workflow_Shared_template.md
+@@ -145,7 +145,7 @@
+ 5. **Workflow review:** read `Observations:` from the state file
+    - If **non-empty**: present each observation as a proposed improvement to the user; apply approved changes to this workflow file
+    - If **empty**: no action needed
+-6. Orchestrator deletes `{{AGENT_DIR_PREFIX}}/agents/tmp/refine_pipeline_state.md`, then deletes any remaining files in `{{AGENT_DIR_PREFIX}}/agents/tmp/` with `rm {{AGENT_DIR_PREFIX}}/agents/tmp/*.md`
++6. Orchestrator deletes `{{AGENT_DIR_PREFIX}}/agents/tmp/refine_pipeline_state.md` and the temporary files this workflow created, each by its literal path; other workflows' state files stay
+ 
+ ---
+ 
+--- a/.mt-agent-devkit/distribution/phase2/templates/shared/workflows/Shared_Pipeline_Stages_Shared_template.md
++++ b/.mt-agent-devkit/distribution/phase2/templates/shared/workflows/Shared_Pipeline_Stages_Shared_template.md
+@@ -429,7 +429,7 @@
+ 0a. **Approval-scope gate (mandatory, independent of the CI gate):** find the most recent `**Approved-SHA:**` the reviewer cited at Stage 2 and diff it against the current head: `git diff <Approved-SHA> <head-SHA> --name-only`.
+     - **No post-approval exception for agent runtime state:** Memory, Working Records, retrospectives, telemetry, and pipeline state are uncommitted. Any tracked change since `Approved-SHA`, including a test-scenario document, requires a refreshed review.
+     - **Anything else added or modified since the Approved-SHA** (any AC-functional, template, workflow, or code content the reviewer did not see) → the sign-off no longer covers the artifact about to merge. Do not merge; resume the reviewer (`reviewer_session`) with just the post-approval delta for a fresh look, and get a refreshed `Approved-SHA` before retrying this gate.
+-    - Add the outcome (unchanged / bookkeeping-only / re-review triggered) to the same audit comment as step 0.
++    - Add the outcome (unchanged / re-review triggered) to the same audit comment as step 0.
+ 1. Get the PR branch name: `gh pr view <PR-number> --json headRefName --jq '.headRefName'`
+ 2. Merge the PR: `gh pr merge <PR-number> --merge`
+ 3. Delete the remote dev branch: `git push origin --delete <branch-name>`
+--- a/.mt-agent-devkit/distribution/phase2/templates/shared/workflows/Sprint_Workflow_Shared_template.md
++++ b/.mt-agent-devkit/distribution/phase2/templates/shared/workflows/Sprint_Workflow_Shared_template.md
+@@ -202,5 +202,5 @@
+ 
+      i. **Commit** — GitHub mode commits straight to the base branch (per `po-plan-docs`); strict mode commits locally on `sprint-N-dev`. No PR, no story.
+ 
+-  7. **Cleanup** — delete the state file, then delete any remaining files in `{{AGENT_DIR_PREFIX}}/agents/tmp/` with `rm {{AGENT_DIR_PREFIX}}/agents/tmp/*.md`. Agents must also delete any tmp files they created immediately after the file is no longer needed (e.g., after `gh` call using `--body-file`).
++  7. **Cleanup** — delete the state file and the temporary files this workflow created, each by its literal path; other workflows' state files stay. Agents must also delete any tmp files they created immediately after the file is no longer needed (e.g., after `gh` call using `--body-file`).
+ <!-- SHARED-END -->
+--- a/.mt-agent-devkit/distribution/phase2/templates/skills/tl-core/SKILL_template.md
++++ b/.mt-agent-devkit/distribution/phase2/templates/skills/tl-core/SKILL_template.md
+@@ -11,7 +11,7 @@
+ 
+ Review code, approve PRs, discuss design, implement if assigned. Never tick AC (PO does at closure), test, or clarify scope (PO); never self-approve (use `gh pr comment`). Body holds `**Assigned:**`, User Story, AC, Deliverables; discuss only in comments (strict mode: the story file's `**Status:**` and `## Comments`). Read issues (feature label).
+ 
+-Status `Backlog → Open → Ready → In Progress → Review → Testing → Done`: PO owns Backlog, Open, Ready, Done. When Dev opens a PR and tags you, move the story to `status:review`; after you approve, before merge, to `status:testing`; QA tests the dev branch, merge only after QA passes. Gates: `Story_Standard.md` §4.
++Status `Backlog → Open → Ready → In Progress → Review → Testing → Done`: PO owns Backlog, Open, Ready, Done. The implementer sets `status:review` when the PR opens; after you approve, before merge, you set `status:testing`; QA tests the dev branch, merge only after QA passes. Gates: `Story_Standard.md` §4.
+ 
+ ## Load Map
+ 
+--- a/.mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md
++++ b/.mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md
+@@ -16,7 +16,7 @@
+ 
+ ```
+ 1. create stories       ← Create new stories in the backlog
+-2. plan next sprint     ← Assign backlog stories to a sprint, create sprint plan (PO + TL)
++2. plan next sprint     ← Assign backlog stories to a sprint, label them into it (PO)
+ 3. refine sprint        ← Raise and resolve questions before work starts
+ 4. continue sprint      ← Execute all ready stories (implement → review → QA → close)
+ ```
+@@ -48,8 +48,8 @@
+          local MD files in strict mode).
+ 
+ Step 2 — plan next sprint [feature-name]
+-         PO verifies current sprint is done, then PO + TL assign backlog stories
+-         to the next sprint and create the sprint plan.
++         PO verifies current sprint is done, then assigns backlog stories
++         to the next sprint by label.
+ 
+ Step 3 — refine sprint
+          Developer, TL, and QA review each planned story and post any questions
+--- a/.mt-agent-devkit/instructions/orchestrator_instructions.md
++++ b/.mt-agent-devkit/instructions/orchestrator_instructions.md
+@@ -145,7 +145,7 @@
+ 
+ **Why the `Session:` field matters.** Spawn-vs-resume is the largest single cost lever you have — a resumed
+ round skips all pre-work reads and re-establishes no context, and has measured several times cheaper per
+-step than a cold spawn. `CLAUDE.md`'s resume-over-spawn rule depends on it; this field is what makes it
++step than a cold spawn. The "Session reuse" rule in `Sprint_Workflow.md` depends on it; this field is what makes it
+ verifiable rather than assumed.
+ 
+ ### What you do after the agent completes
+@@ -222,7 +222,7 @@
+ | `report project status` | `status report` | Read-only report of sprint, work in flight, problems and roadmap |
+ | `init project [path]` | `init project` | Scaffold a complete AI Scrum team setup into a target project (prompts for mode) |
+ | `update project [path]` | `update project` | Apply latest local devkit templates to an already-initialized target project (same logic as `sync devkit` but uses local files) |
+-| `build software <idea>` | — | End-to-end workflow: analyze idea, plan repo structure, split docs per repo, initialise repos, and wire the AI Scrum team (Stages 1–3 available; Stages 4–5 in a future release) |
++| `build software <idea>` | — | End-to-end workflow: analyze idea, plan repo structure, split docs per repo, initialise repos, and wire the AI Scrum team |
+ | `apply retros [label]` | `process retros` | Scan community retro contribution Issues (label `retro:contribution`), prioritise the signals, let you pick which to apply, edit the templates, and fold the batch into the current unreleased version's `changes.json` entry |
+ | `audit agent files` | — | Scan the devkit's own agent instruction/rules/workflow corpus for cross-file duplication, contradictions, and dead references (Tier A detection only); write a timestamped report and apply only user-approved findings on a dedicated branch |
+ 
+@@ -337,6 +337,7 @@
+ | QA | Acceptance validation, test scenarios, regression suite |
+ | Product Owner | Backlog, story AC, sprint planning, story closure |
+ | Business Analyst | Requirements elicitation, spec writing |
++| UI/UX Designer | Runnable prototypes from wireframes or stories |
+ 
+ ---
+ 
+@@ -385,7 +386,7 @@
+ - **Stage 1** — Runs the full Analyst workflow; produces all analyst documents in `/result/analyst/`
+ - **Stage 2** — Orchestrator reads `architecture.md` and produces `/result/build/repo_structure.md` (repo decision + table)
+ - **Stage 3** — Parallel agents split `implementation_roadmap.md` and `architecture.md` per repo; full summary docs copied to all repos
+-- **Stages 4–5** — Repo initialisation and Scrum team wiring (implemented in ST-000003)
++- **Stages 4–5** — Repo initialisation and Scrum team wiring
+ 
+ Pipeline state is stored in `{COMMAND_ROOT}/tmp/build_software_state.md`. Running `build software` when the state file exists automatically resumes from the last completed stage.
+ 
+@@ -411,7 +412,7 @@
+ 
+ Trigger: user says **"audit agent files"**
+ 
+-Devkit-internal maintainer workflow that scans the devkit's own agent instruction/rules/workflow corpus (`.claude/agents/templates/`, `.mt-agent-devkit/workflows/commands/`, `.mt-agent-devkit/`) for Tier A findings only: cross-file duplication (byte-identical and role-parallel), contradictions, and dead or orphaned references. Spawns a general-purpose subagent to perform the scan so the corpus text never enters the orchestrator's own context. Writes a single timestamped report and applies **only** user-approved findings — per-finding approval, never a whole-report accept — on a dedicated branch with a git-diff-scoped revert path.
++Devkit-internal maintainer workflow that scans the devkit's own agent instruction/rules/workflow corpus (`.mt-agent-devkit/`, including the active target templates, and `.claude/agents/workflows/`) for Tier A findings only: cross-file duplication (byte-identical and role-parallel), contradictions, and dead or orphaned references. Spawns a general-purpose subagent to perform the scan so the corpus text never enters the orchestrator's own context. Writes a single timestamped report and applies **only** user-approved findings — per-finding approval, never a whole-report accept — on a dedicated branch with a git-diff-scoped revert path.
+ 
+ **Not an agent role.** There is no `auditor_instructions.md` and no roster entry — this workflow is reached purely through this trigger row, the same pattern `apply retros` already uses.
+ 
+--- a/.mt-agent-devkit/rules/Agent_Common_Core.md
++++ b/.mt-agent-devkit/rules/Agent_Common_Core.md
+@@ -6,7 +6,7 @@
+ 
+ Read selected adapter first from original path, canonical role instruction second, selected Common third. Consume the validated explicit manifest; complete actual returned full/exact coverage and recover truncation before dependent actions. Native reader is mandatory when available; otherwise only selected adapter sanctioned reads. Digests, summaries and persisted output never replace actual returned coverage. Attest only observed reads with actual provider/session identity. Missing adapter/concrete bindings blocks state access. Never recursively discover another provider state or procedures.
+ 
+-Registry-selected verified capability consumers use this Core; other providers retain full safe Bootstrap. These policies are mutually exclusive authorities. Developer Bootstrap/on-demand procedures remain authoritative until ST-000265. Preserve role authority, required tests, truthful verification, independent TL/QA and PO acceptance. Never invent product decisions, tick AC as implementer, self-approve or merge without gates. Missing verification is NOT VERIFIED.
++Registry-selected verified capability consumers use this Core; other providers retain full safe Bootstrap. These policies are mutually exclusive authorities. Preserve role authority, required tests, truthful verification, independent TL/QA and PO acceptance. Never invent product decisions, tick AC as implementer, self-approve or merge without gates. Missing verification is NOT VERIFIED.
+ 
+ Proven same-session receipts omit only unchanged source/selector/relevant-route reads. New context/delta always reads. Expired/missing sessions and unknown provenance restore all required safe entry reads. Fresh/expired entry always applies bounded own Standing Checks and inspects Keyword Index; empty/nonmatching indexes load no fact bodies. Legacy single-file memories retain full safe reads until explicitly migrated; no automatic format conversion or dropped facts.
+ 
+--- a/.mt-agent-devkit/rules/Story_Standard.md
++++ b/.mt-agent-devkit/rules/Story_Standard.md
+@@ -138,12 +138,11 @@
+ 5. Request dev fix if needed
+ 
+ ### Status: Testing → Done
+-**When:** All AC verified passing  
++**When:** All AC verified passing on the dev branch, and the PR is merged  
+ **Action:**
+-1. Check dev branch is merged to main. If not, Comment to notify and wait
+-2. All AC verification results reported in Comment
+-3. Notify PO that all AC have passed — PO will tick the checkboxes
+-4. Remove label `status:testing`, add label `status:done`
++1. QA reports all AC verification results in a Comment, before merge
++2. After merge, the PO (or the orchestrator acting as PO) ticks the checkboxes
++3. The PO (or the orchestrator acting as PO) removes label `status:testing` and adds `status:done`
+ 
+ ---
+ 
+@@ -345,9 +344,3 @@
+ 
+ **Created:** 2026-06-16  
+ **Version:** 1.7 — §9 role-only additions: the Developer's peer-review CI paste is owned by `pr-review` (ST-000309)  
+-**Previous:** 1.6 — §4 and the §12 implementer gate point to the shared `pre-pr-gate` skill; the stale `Developer_Rules_Read_On_Demand.md §5` citation is gone (ST-000308)  
+-**Previous:** 1.5 — §9 and the §12 Commenter gate point to the shared `comment` skill, which now owns the comment standard (ST-000304)  
+-**Previous:** 1.4 — §1 Done row, §7 and §14: acceptance by the PO, or the orchestrator acting as PO under `po_execution: orchestrator`; §14 tracked split: in `orchestrator` mode the scope decision is the user's (ST-000291)  
+-**Previous:** 1.3 — §9: one-topic-per-comment promoted to a numbered writing rule, transcript prohibition made explicit with a single named carve-out for gate-mandated CI evidence, "body edits are announced, not reproduced" added; §12: new **Commenter** gate makes the ~150–200 word cap a `wc -w` self-check, split into a before-you-draft shape target and before-you-post checks so the count is a backstop rather than a trim-and-recount loop (ST-000038)  
+-**Previous:** 1.2 — §2, §4, §7, §13: adds `UI/UX Designer` as a sixth valid `**Assigned:**` role and role-boundary row (ST-000021)  
+-**Previous:** 1.1 — §3 adds per-file vs global fixture-coverage AC guidance; §9 requires same-pass body-AC reconciliation when a design-first approval narrows an AC (ST-000016 retro)
+--- a/.mt-agent-devkit/skills/dev-core/SKILL.md
++++ b/.mt-agent-devkit/skills/dev-core/SKILL.md
+@@ -9,7 +9,7 @@
+ 
+ ## Role and Status
+ 
+-Implement, open PRs, ask for guidance, self-check every AC. Never tick AC (QA owns it), answer PO scope questions, or review code unless assigned peer reviewer. Status by issue label, `Backlog → Open → Ready → In Progress → Review → Testing → Done`: Developer moves In Progress, Review and Hotfix; PO owns Backlog, Open, Ready and Done; QA owns Testing. Merge needs TL approval, QA sign-off and passing local checks.
++Implement, open PRs, ask for guidance, self-check every AC. Never tick AC (PO does at closure), answer PO scope questions, or review code unless assigned peer reviewer. Status by issue label, `Backlog → Open → Ready → In Progress → Review → Testing → Done`: Developer moves In Progress, Review and Hotfix; PO owns Backlog, Open, Ready and Done; TL moves Testing after approval. Merge needs TL approval, QA sign-off and passing local checks.
+ 
+ ## Load Map
+ 
+--- a/.mt-agent-devkit/skills/dev-deliver/SKILL.md
++++ b/.mt-agent-devkit/skills/dev-deliver/SKILL.md
+@@ -22,5 +22,5 @@
+ ## 3. After TL Approval
+ 
+ 1. Add the PR and commit links to the issue Deliverables; announce the body edit per `comment`.
+-2. Notify QA and perform the mechanical `status:review` → `status:testing` label handoff. QA owns the Testing work and verdict.
++2. TL sets `status:testing` on approval; do not change the label. QA owns the Testing work and verdict.
+ 3. Never bypass the independent QA sign-off required before merge. After QA passes, follow `git-workflow` section 5 (merge sync).
+--- a/.mt-agent-devkit/skills/tl-core/SKILL.md
++++ b/.mt-agent-devkit/skills/tl-core/SKILL.md
+@@ -9,9 +9,9 @@
+ 
+ ## Role and Status
+ 
+-Review code, approve PRs, discuss design, implement when assigned. Never tick AC (QA), test, or clarify scope (PO); never self-approve (use `gh pr comment`). Body holds `**Assigned:**`, User Story, AC, Deliverables; discuss only in comments. Read the sprint's issues (`sprint-N`).
++Review code, approve PRs, discuss design, implement when assigned. Never tick AC (PO does at closure), test, or clarify scope (PO); never self-approve (use `gh pr comment`). Body holds `**Assigned:**`, User Story, AC, Deliverables; discuss only in comments. Read the sprint's issues (`sprint-N`).
+ 
+-Status `Backlog → Open → Ready → In Progress → Review → Testing → Done`: PO owns Backlog, Open, Ready, Done. When Dev opens a PR and tags you, move the story to `status:review`; after you approve, before merge, to `status:testing` (QA tests the dev branch; merge only after QA passes). Gates: `Story_Standard.md` §4.
++Status `Backlog → Open → Ready → In Progress → Review → Testing → Done`: PO owns Backlog, Open, Ready, Done. The implementer sets `status:review` when the PR opens; after you approve, before merge, you set `status:testing` (QA tests the dev branch; merge only after QA passes). Gates: `Story_Standard.md` §4.
+ 
+ ## Load Map
+ 
+--- a/.mt-agent-devkit/workflows/Refine_Sprint_Workflow.md
++++ b/.mt-agent-devkit/workflows/Refine_Sprint_Workflow.md
+@@ -127,7 +127,7 @@
+ 5. **Workflow review:** read `Observations:` from the state file
+    - If **non-empty**: present each observation as a proposed improvement to the user; apply approved changes to this workflow file
+    - If **empty**: no action needed
+-6. Orchestrator deletes `{RUNTIME_ROOT}/tmp/refine_pipeline_state.md`, then deletes any remaining files in `{RUNTIME_ROOT}/tmp/` with `rm {RUNTIME_ROOT}/tmp/*.md`
++6. Orchestrator deletes `{RUNTIME_ROOT}/tmp/refine_pipeline_state.md` and the temporary files this workflow created, each by its literal path; other workflows' state files stay
+ 
+ ---
+ 
+--- a/.mt-agent-devkit/workflows/Shared_Pipeline_Stages.md
++++ b/.mt-agent-devkit/workflows/Shared_Pipeline_Stages.md
+@@ -399,14 +399,14 @@
+    - **State 1 — checks reported, all `completed`, none `fail`:** gate satisfied against the head SHA.
+    - **State 2 — pending or failed evidence:** both block advancement, but waiting is distinct from failure. Pending/in-progress checks route to ci-watch using a bounded supported wait; window expiry remains PENDING. Failed, cancelled or timed-out checks route to fixes or a truthful blocked report. Re-run the gate at the exact current head after completion; reviewer approval does not override it.
+    - **State 3 — zero checks reported:** this is **not** State 1. Determine which of two distinct causes applies before proceeding — they resolve differently:
+-     - **(a) A CI-suppression token (e.g. `[skip ci]`) sits in the head commit's message.** This suppresses the run for the whole push — `validate-templates.yml`'s `paths:` filter is evaluated against the PR's entire changed-file set on every push, not the individually pushed commit, so a bookkeeping-only commit landing last does not by itself explain an empty rollup when the total diff still touches `.claude/agents/templates/**` or `.claude/agents/workflows/**` (tested and disproven — ST-000148: a retro-only push still produced a fresh green run at the new head; there is no commit-ordering hazard). To resolve: walk the branch's commits backward from head and find the most recent SHA that actually has a recorded check-run (`gh api repos/mycom08/mt-agent-devkit/commits/<SHA>/check-runs`) — that SHA is the last push that wasn't suppressed. If its run is `completed` and passing, the gate is satisfied **against that SHA**, not head; record which SHA was used. If no such run exists, or it failed, treat this the same as State 2 and abort.
++     - **(a) A CI-suppression token (e.g. `[skip ci]`) sits in the head commit's message.** This suppresses the run for the whole push — `validate-templates.yml`'s `paths:` filter is evaluated against the PR's entire changed-file set on every push, not the individually pushed commit, so a bookkeeping-only commit landing last does not by itself explain an empty rollup when the total diff still touches `.claude/agents/templates/**` or `.claude/agents/workflows/**`. To resolve: walk the branch's commits backward from head and find the most recent SHA that actually has a recorded check-run (`gh api repos/mycom08/mt-agent-devkit/commits/<SHA>/check-runs`) — that SHA is the last push that wasn't suppressed. If its run is `completed` and passing, the gate is satisfied **against that SHA**, not head; record which SHA was used. If no such run exists, or it failed, treat this the same as State 2 and abort.
+      - **(b) No commit's push ever produced a run because no path in the PR's whole changed-file set (`gh pr diff <PR-number> --name-only`) matches `validate-templates.yml`'s `paths:` filter.** Nothing was ever eligible. State this outcome explicitly rather than proceeding silently: the merge decision rests entirely on reviewer sign-off, with the absence of any eligible check recorded as a deliberate, evidenced exception — not as a passed check.
+    - **Prior-run scope:** record the prior evidence SHA, current head and every file changed between them; verify the suppression cause and that the permitted exception covers that scope. Helper prior candidates remain NO RUN until this explicit decision.
+    - **Audit requirement (whichever state leads to a merge):** before step 2 below, post a `gh pr comment` recording which state applied (1 / 3a / 3b) and the evidence used.
+ 0a. **Approval-scope gate (mandatory, independent of the CI gate):** find the most recent `**Approved-SHA:**` the reviewer cited at Stage 2 and diff it against the current head: `git diff <Approved-SHA> <head-SHA> --name-only`.
+     - **No post-approval exception for agent runtime state:** memory, working records, retrospectives, telemetry, and pipeline state stay uncommitted. Any tracked change since `Approved-SHA`, including a test-scenario document, requires refreshed review.
+     - **Anything else added or modified since the Approved-SHA** → the sign-off no longer covers the artifact about to merge. Do not merge; resume the reviewer (`reviewer_session`) with just the post-approval delta, and get a refreshed `Approved-SHA` before retrying this gate.
+-    - Add the outcome (unchanged / bookkeeping-only / re-review triggered) to the same audit comment as step 0.
++    - Add the outcome (unchanged / re-review triggered) to the same audit comment as step 0.
+ 1. Get the PR branch name: `gh pr view <PR-number> --repo mycom08/mt-agent-devkit --json headRefName --jq '.headRefName'`
+ 2. Merge the PR: `gh pr merge <PR-number> --repo mycom08/mt-agent-devkit --merge`
+ 3. Delete the remote dev branch: `git push origin --delete <branch-name>`
+@@ -428,7 +428,7 @@
+ 
+ **Acceptance pre-check — both paths and modes:** Before any checkbox, done-status or closure write, apply `Story_Standard.md §14`: confirm merge and current independent PASS evidence for every remaining AC. FAIL, NOT VERIFIED, missing verdicts or insufficient evidence stop closure; a previous testing-pass summary is insufficient when its scope/evidence is stale. An auto-closed issue is not acceptance evidence; reopen it if unresolved verification remains. An approved tracked split requires updated linked bodies and renewed QA of the remaining scope before advancement. Fast-path and skipped-validator exceptions do not waive per-AC verification.
+ 
+-> **GitHub mode closure-comment ordering (mandatory pre-check on both paths, not a memory item):** before posting any closure comment, apply the closure-comment ordering in the `po-verify-close` skill (`.mt-agent-devkit/skills/po-verify-close/SKILL.md`, Close step 1): check `gh issue view <number> --json state --jq '.state'` first, and on `CLOSED` post the comment with a separate `gh issue comment`. Checking state first turns this from a rule to remember into a branch to execute — the prose warning alone was insufficient in practice (recurred in ST-000032 after already being documented from ST-000026).
++> **GitHub mode closure-comment ordering (mandatory pre-check on both paths, not a memory item):** before posting any closure comment, apply the closure-comment ordering in the `po-verify-close` skill (`.mt-agent-devkit/skills/po-verify-close/SKILL.md`, Close step 1): check `gh issue view <number> --json state --jq '.state'` first, and on `CLOSED` post the comment with a separate `gh issue comment`.
+ 
+ > **Roadmap update (orchestrator-direct, both paths, github and strict):** the orchestrator, not the PO agent, updates `docs/Project_Roadmap.md` only when this story makes a topic change bucket (Now / Next / Later / Done) or introduces a new topic; edit that topic's one line and `Last updated`, and leave the file untouched otherwise. When the file is missing, report it and skip; never create it here. In github mode commit and push the edit straight to the base branch (per the `po-plan-docs` skill); in strict mode commit it locally on `sprint-N-dev`. Closure is incremental; the sprint-end reconciliation is a separate story's job.
+ 
+--- a/.mt-agent-devkit/workflows/Workflow_Guide.md
++++ b/.mt-agent-devkit/workflows/Workflow_Guide.md
+@@ -16,7 +16,7 @@
+ 
+ ```
+ 1. create stories       ← Create new stories in the backlog
+-2. plan next sprint     ← Assign backlog stories to a sprint, create sprint plan (PO + TL)
++2. plan next sprint     ← Assign backlog stories to a sprint, label them into it (PO)
+ 3. refine sprint        ← Raise and resolve questions before work starts
+ 4. continue sprint      ← Execute all ready stories (implement → review → QA → close)
+ ```
+@@ -47,8 +47,8 @@
+          they are saved to the backlog as GitHub Issues.
+ 
+ Step 2 — plan next sprint [feature-name]
+-         PO verifies current sprint is done, then PO + TL assign backlog stories
+-         to the next sprint and create the sprint plan.
++         PO verifies current sprint is done, then assigns backlog stories
++         to the next sprint by label.
+ 
+ Step 3 — refine sprint
+          Developer, TL, and QA review each planned story and post any questions
