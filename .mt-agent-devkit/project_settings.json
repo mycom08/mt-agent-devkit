@@ -1,3 +1,4 @@
 {
-  "po_execution": "orchestrator"
+  "po_execution": "orchestrator",
+  "sprint_capacity": 30
 }
