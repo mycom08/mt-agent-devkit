@@ -22,7 +22,9 @@
       ".mt-agent-devkit/distribution/phase2/templates/skills/qa-core/SKILL_template.md": "[ST-000093] Reviewer sets Testing; QA works it.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/qa-hotfix/SKILL_template.md": "[ST-000093] QA tests the fix branch before merge, reports to orchestrator.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/qa-validate/SKILL_template.md": "[ST-000093] QA reports to the orchestrator instead of the Developer.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-core/SKILL_template.md": "[ST-000093] Implementer sets review; only the orchestrator merges."
+      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-core/SKILL_template.md": "[ST-000093] Implementer sets review; only the orchestrator merges.",
+      ".mt-agent-devkit/distribution/phase2/templates/wiki/Code_Review_Checklist_template.md": "[ST-000093] Self-check AC before the PR; PO ticks.",
+      ".mt-agent-devkit/distribution/phase2/templates/rules/CICD_Validation_Guide_template.md": "[ST-000093] Only the orchestrator merges a dispatch-only workflow change."
     },
     "deployment": {
       "schema_version": 1,

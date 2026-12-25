@@ -183,7 +183,7 @@ Scripts live in `tests/feature/<feature_name>/scripts/ST-XXXXXX_<description>.sh
 
 ### Status: Testing → Done
 **When:** All AC verified passing on the dev branch
-**Action, in this order** (strict mode: merge and closing follow `Strict_Mode_Story_Guide.md`):
+**Action, in this order** (strict mode: merge by the strict block of the Merge Procedure in `Shared_Pipeline_Stages.md`):
 1. QA reports all AC verification results in a Comment and reports to the orchestrator
 2. The orchestrator merges through the Merge Procedure; no other role merges
 3. The PO (or the orchestrator acting as PO) ticks the checkboxes
@@ -326,7 +326,7 @@ All discussions happen as comments (GitHub Issue comments in GitHub mode, `## Co
 - Test against AC checklist
 - Report verification results per AC in Comment
 - Notify PO when all AC pass so PO can tick them
-- Mark story Done when all AC confirmed
+- Report the result to the orchestrator; the PO sets Done
 - Report failures in Comment
 
 ### PO Responsibilities

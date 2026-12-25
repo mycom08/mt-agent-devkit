@@ -17,4 +17,4 @@ Task skill for a bug found after a story is `status:done`. **Never fix on the fe
 4. Report the fix PR to the orchestrator as a post-Done fix. Never merge.
 5. The order from here: TL approves and sets `status:testing`; QA tests the fix branch; the orchestrator runs the Merge Procedure; the PO ticks the AC and sets `status:done`. Never tick AC or set Done yourself.
 
-**Strict mode:** the PR is the review record; review and merge follow `Strict_Mode_Story_Guide.md`.
+**Strict mode:** the PR is the review record (`Strict_Mode_Story_Guide.md`); the orchestrator merges by the strict block of the Merge Procedure in `Shared_Pipeline_Stages.md`.

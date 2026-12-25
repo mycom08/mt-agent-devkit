@@ -108,8 +108,8 @@
     {
       "id": "rules/CICD_Validation_Guide.md",
       "path": "assets/rules_CICD_Validation_Guide.md",
-      "sha256": "3a4f90917639ce694fcd5f808bf0f6e3c14ce081a6f6215ac560a839f1fd3fb6",
-      "bytes": 7229,
+      "sha256": "186e034f6098640baf50d4ba59b32d4f19d769afaf116e3554b76356cd8ff4e6",
+      "bytes": 7388,
       "kind": "template"
     },
     {
@@ -136,8 +136,8 @@
     {
       "id": "rules/Story_Standard.md",
       "path": "assets/rules_Story_Standard.md",
-      "sha256": "4d171038e3844c315db18210b15d18bd13fad62999e2db17c0f74079326657d6",
-      "bytes": 32569,
+      "sha256": "dc347d508c88c10c43a4566bfcb3b9c521d4c6fd03570570458031e01ea87dc4",
+      "bytes": 32613,
       "kind": "template"
     },
     {
@@ -878,8 +878,8 @@
     {
       "id": "skills/git-workflow",
       "path": "assets/skills_git-workflow",
-      "sha256": "1350a4aab118a388234e3edff8098e47863dcc38ee41c18ffd855c4654223584",
-      "bytes": 3994,
+      "sha256": "7434aff86bec288420cdbebfad86a234b931d9ddb0c65d0c0c250e913e27fd32",
+      "bytes": 3977,
       "kind": "template"
     },
     {
@@ -1158,8 +1158,8 @@
     {
       "id": "skills/dev-hotfix",
       "path": "assets/skills_dev-hotfix",
-      "sha256": "6f8b06ed0665754fe9e40a4a121e45a47520c2269f8f2664fcff970333b559f1",
-      "bytes": 1534,
+      "sha256": "74813238cd5f7c86b16b19e1fa59522da8b5eea59bef1b6b17d362f853fcb24d",
+      "bytes": 1610,
       "kind": "template"
     },
     {

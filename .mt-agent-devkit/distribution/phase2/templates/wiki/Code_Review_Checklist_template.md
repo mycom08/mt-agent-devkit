@@ -24,7 +24,7 @@ Before creating a PR, verify all items:
 
 ### Story Workflow
 
-- [ ] All AC ticked `[x]` in the story issue
+- [ ] All AC self-checked (do not tick them; the PO ticks after merge)
 - [ ] Story status label updated to `status:review`
 - [ ] PR title format: `[ST-XXXXXX] Story title`
 - [ ] Local tests pass: `{{TEST_RUN_COMMAND}}`

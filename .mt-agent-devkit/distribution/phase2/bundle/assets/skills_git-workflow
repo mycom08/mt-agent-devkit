@@ -43,7 +43,7 @@ The only way any role, or the orchestrator, creates a PR:
 
 **Hook:** on a story-ID branch, `gh pr create` is denied for a wrong or missing story title, a body without `Closes #N`/`Refs #N`, or an unreadable body ("cannot read body"). PR bodies are exempt from the bare-number ban.
 
-**Strict mode:** no PR; follow `Strict_Mode_Story_Guide.md` for review and merge.
+**Strict mode:** no PR; review per `Strict_Mode_Story_Guide.md`.
 
 ## 5. Post-Merge Sync
 
