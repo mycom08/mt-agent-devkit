@@ -5,7 +5,7 @@ description: Developer delivery after the PR opens - PR-opened comment, status t
 
 # Dev Deliver
 
-**Requires:** `comment` (before any comment or body edit), `pre-pr-gate` (before each fix push), `git-workflow` (push and merge sync)
+**Requires:** `comment` (before any comment or body edit), `pre-pr-gate` (before each fix push), `git-workflow` (push and post-merge sync)
 
 **Strict mode:** read "issue comment" as a story comment entry and labels as the story file's `**Status:**` (`Strict_Mode_Story_Guide.md`).
 
@@ -24,5 +24,5 @@ description: Developer delivery after the PR opens - PR-opened comment, status t
 ## 3. After TL Approval
 
 1. Add the PR and commit links to the issue Deliverables; announce the body edit per `comment`.
-2. Notify QA. TL owns the Testing transition; QA owns the Testing work and verdict.
-3. Never bypass the independent QA sign-off required before merge. After QA passes, follow `git-workflow` section 5 (merge sync).
+2. Notify QA. The reviewer sets `status:testing` on approval; QA owns the Testing work and verdict.
+3. Never merge. After QA passes, the orchestrator merges through the Merge Procedure; sync afterwards per `git-workflow` section 5.

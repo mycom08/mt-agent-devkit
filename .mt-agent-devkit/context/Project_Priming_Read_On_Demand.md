@@ -25,7 +25,7 @@ Backlog → Open → Ready → In Progress → Review → Testing → Done
 | Ready | PO | After refinement |
 | In Progress | Implementer | Work branch created |
 | Review | Implementer | PR created, reviewer requested |
-| Testing | TL | After TL approval, before merge (merge only after QA passes) |
+| Testing | Reviewer (TL, or the Developer peer-reviewing TL work) | After approval, before merge (the orchestrator merges after QA passes) |
 | Done | PO | After all AC verified and ticked |
 
 **Collaboration rules:**

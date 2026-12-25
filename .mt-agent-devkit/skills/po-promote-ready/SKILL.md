@@ -16,7 +16,7 @@ description: Product Owner story status workflow and readiness test - promote op
 | **Ready** | **PO** | After assigning to implementer | `status:ready` |
 | In Progress | Implementer | Dev branch created | `status:in-progress` |
 | Review | Implementer | After PR created | `status:review` |
-| Testing | TL | After TL PR approval | `status:testing` |
+| Testing | Reviewer | After PR approval | `status:testing` |
 | **Done** | **PO** | After all AC pass and checkboxes ticked | `status:done` |
 
 ## Readiness Test

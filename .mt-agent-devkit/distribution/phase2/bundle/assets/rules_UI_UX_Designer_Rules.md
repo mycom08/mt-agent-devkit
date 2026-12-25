@@ -44,7 +44,7 @@ Once all blocking questions are resolved, create the branch and move the story t
 Story status: `Backlog → Open → Ready → In Progress → Review → Testing → Done`
 
 - Update story status by changing the GitHub Issue label at each stage.
-- Cannot merge without: TL approval + local checks passing.
+- Only the orchestrator merges, through the Merge Procedure, after TL approval and QA sign-off. Never merge.
 - **Do NOT tick Acceptance Criteria** — AC checkboxes are ticked by **PO at story closure (Stage 4)**, not by UI/UX Designer. Ticking AC yourself is a role violation.
 
 See `Story_Standard_UIUX.md` §1 for status workflow and gate conditions.
@@ -90,7 +90,7 @@ If any applicable check fails, fix it before creating the PR.
 3. Handoff note (mock-only parts) included in PR description
 4. PR created with title `[ST-XXXXXX][FEATURE] Story title`
 5. TL has reviewed and approved PR
-6. Update story label to `status:done` after merge (or `status:testing` first, if the story requires QA validation of the prototype's flows)
+6. Update story label to `status:review` after PR is opened; the reviewer sets `status:testing` and the PO sets `status:done`
 
 ---
 

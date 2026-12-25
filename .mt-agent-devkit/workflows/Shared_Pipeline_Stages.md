@@ -150,6 +150,8 @@ Pass `Feature` and `Phase` to all agents spawned in Stages 1–3 so they can rou
 
 Store `Type` in the pipeline state file. It controls fast-path routing in Stages 3 and 4. **`Type` never routes Stage 2** — in this repo the shipped product is its Markdown (templates, rules, instructions, workflows), so a `non-behavioral` diff is still a change to agent behaviour and always gets a full reviewer.
 
+**Post-Done fix (hotfix):** when the Developer reports a fix PR for a story that was `status:done` (`dev-hotfix`), continue at Stage 2. A post-Done fix always takes the behavioral path of Stages 3 and 4, so no fast path skips the Technical Lead or QA.
+
 ---
 
 ## Telemetry collection — mandatory after every completed stage
@@ -351,7 +353,7 @@ After the implementer reports completion, append a bullet to `Observations:` for
    - **Stub/TODO re-check:** confirm the implementer's Stage 1 scan was actually done — spot-check for stub markers in AC-functional content. A hit with no owning backlog story blocks approval (see `tl-review` for the full checklist).
 4. **If changes requested** → resume Implementer via `the selected adapter's resume operation` to `impl_session` with reviewer feedback (spawn new if expired); on Implementer completion **resume Reviewer via `reviewer_session` to re-review** (spawn new if expired)
 5. Reviewer evaluates/completes its own metadata under `Agent_Common_Bootstrap.md §7`; only required triggers load/write its contribution before handoff.
-6. **If approved** → proceed to Stage 3
+6. **If approved** → the reviewer (Technical Lead, or the Developer peer-reviewing Technical Lead work) sets the story to `status:testing` with the approval (`pr-review`); confirm the label and set it if missing, then proceed to Stage 3. Do not merge here
 
 ### Orchestrator Observation Check — Stage 2
 

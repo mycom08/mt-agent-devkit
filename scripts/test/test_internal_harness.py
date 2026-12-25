@@ -1395,7 +1395,7 @@ class TlDistributionTests(unittest.TestCase):
 
     def test_target_tl_rules_have_their_text_in_the_named_skill_template(self):
         rows = {  # old target TL section -> (skill, distinctive phrase)
-            "Story Standard TL 1 status, Bootstrap 3": ("tl-core", "after you approve, before merge, to `status:testing`"),
+            "Story Standard TL 1 status, Bootstrap 3": ("tl-core", "on approval you set `status:testing`"),
             "Story Standard TL 2 structure, 7 boundaries": ("tl-core", "Never tick AC (PO does at closure)"),
             "Bootstrap 4 evaluating": ("tl-design", "team capability"),
             "Bootstrap 4 recommendations": ("tl-design", "implementation timeline and critical path"),
@@ -1489,7 +1489,7 @@ class Phase2SkillTemplatesTests(unittest.TestCase):
             "2 design first": ("dev-implement", "Design approved"),
             "2 questions": ("raise-question", "do not begin implementation until every blocking question"),
             "2 start": ("git-workflow", "branch_preflight.py create"),
-            "3 status": ("dev-core", "TL owns Testing"),
+            "3 status": ("dev-core", "the reviewer sets Testing"),
             "4 development standard": ("clean-code", "docs/wiki/Development_Standards.md"),
             "4 source naming": ("clean-code", "`utils`, `helpers`, `types`, `errors`, `interface`"),
             "4 shared helper": ("clean-code", "Shared helper scope"),

@@ -32,6 +32,8 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 
 ### Bug Fixes
 
+- [ST-000093] Rules and skills now agree on who ticks AC, sets status labels and merges: only the orchestrator merges, and a hotfix is reviewed and tested before its merge.
+
 ---
 
 ## [0.1.61] - 2026-12-12

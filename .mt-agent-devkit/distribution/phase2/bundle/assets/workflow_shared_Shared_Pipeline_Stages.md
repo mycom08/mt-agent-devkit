@@ -130,6 +130,8 @@ Pass `Feature` and `Phase` to all agents spawned in Stages 1–3 so they can rou
 
 Store `Type` in the pipeline state file. It controls fast-path routing in Stages 2 and 3.
 
+**Post-Done fix (hotfix):** when the Developer reports a fix PR for a story that was `status:done` (`dev-hotfix`), continue at Stage 2. A post-Done fix always takes the behavioral path of Stages 2, 3 and 4, so no fast path skips the Technical Lead or QA.
+
 ---
 
 ## Telemetry collection — mandatory after every completed stage
@@ -345,7 +347,7 @@ After the implementer reports completion, append a bullet to `Observations:` for
    - **Every AC confirmed from diff + reference files alone** → record approval:
      - **GitHub mode:** post approval as `gh pr comment` on the PR, citing the current head SHA as `**Approved-SHA:** <sha>` (`gh pr view <PR-number> --json headRefOid --jq '.headRefOid'`) — the Merge Procedure's Approval-scope gate reads this back later
      - **Strict mode:** update review-record MD `**Status:** approved` and `## Verdict` section, recording `**Approved-SHA:** <sha>` (`git rev-parse HEAD` on the story branch); append approval comment entry to story MD `## Comments`
-     → proceed to Stage 3 without spawning a reviewer agent
+     → set the story to `status:testing` (strict mode: `**Status:** testing`), then proceed to Stage 3 without spawning a reviewer agent
    - **Any AC requires domain knowledge not derivable from the diff or reference files** (runtime behaviour, architecture, external system specifics) → fall back to the behavioral path below for full TL review
 3. If changes are needed, resume Implementer via `impl_session` (spawn new if expired); re-run this fast path on completion
 
@@ -363,7 +365,7 @@ After the implementer reports completion, append a bullet to `Observations:` for
 4. **If changes requested** → resume Implementer via the selected adapter's resume operation to `impl_session` with reviewer feedback (spawn new if expired); on Implementer completion **resume Reviewer via `reviewer_session` to re-review** (spawn new if expired)
 5. Reviewer evaluates/completes its own metadata under `Agent_Common_Bootstrap.md §7`; only required triggers load/write its contribution before handoff.
 6. **If approved:**
-   - **GitHub mode:** update the story label to `status:testing` — do this immediately, before proceeding to Stage 3. QA tests on the dev branch before merge; the label signals QA to begin
+   - **GitHub mode:** the reviewer (Technical Lead, or the Developer peer-reviewing Technical Lead work) sets the story to `status:testing` with the approval (`pr-review`); confirm the label and set it if missing — do this immediately, before proceeding to Stage 3. QA tests on the dev branch before merge; the label signals QA to begin
    - **Do NOT execute the Merge Procedure here** — it fires only after QA automation passes (Stage 3 behavioral path step 9). TL approval is not a merge signal
    → proceed to Stage 3
 
