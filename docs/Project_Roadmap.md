@@ -9,11 +9,10 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 ## Now
 
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
-
-## Next
-
 - Prompt audit follow-up: check the audit's contradictions, stale facts and dated instructions in the agent files, then decide the fixes — [#414](https://github.com/mycom08/mt-agent-devkit/issues/414)
 - Harness structure review: find which pipeline stages, gates and rules current models still need, and plan experiments to test it — [#415](https://github.com/mycom08/mt-agent-devkit/issues/415)
+
+## Next
 
 ## Later
 
