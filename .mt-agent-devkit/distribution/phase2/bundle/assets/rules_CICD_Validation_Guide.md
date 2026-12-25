@@ -79,7 +79,7 @@ GitHub only discovers `workflow_dispatch` workflows from the default branch, so 
 
 **Step 1 — Merge to master first**
 
-Open the PR with a thorough description and get TL review as normal, but skip the CI Validation run URL requirement. State in the PR description:
+Open the PR with a thorough description, but skip the CI Validation run URL requirement. TL review and QA run as normal; after QA passes, the orchestrator merges through the Merge Procedure. The implementer never merges. State in the PR description:
 
 ```
 ## CI Validation
@@ -89,7 +89,7 @@ Post-merge validation will be run on ci-validation; hotfix will follow if needed
 
 **Step 2 — Post-merge validation on `ci-validation`**
 
-After merging to master, sync `ci-validation` with master so it picks up the new workflow file:
+After the orchestrator has merged to master, sync `ci-validation` with master so it picks up the new workflow file:
 
 ```bash
 git push origin master:ci-validation --force
@@ -110,7 +110,7 @@ gh run view <run-id> --log
 
 **Step 3 — Hotfix if the run fails**
 
-If the post-merge run fails, create a hotfix branch off master, fix the workflow, and merge back through a standard PR. Apply the same `workflow_dispatch` exception — no pre-merge ci-validation run required.
+If the post-merge run fails, create a hotfix branch off master, fix the workflow, and open a standard PR that follows the same review, QA and merge route. Apply the same `workflow_dispatch` exception — no pre-merge ci-validation run required.
 
 ---
 

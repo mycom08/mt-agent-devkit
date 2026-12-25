@@ -108,8 +108,8 @@
     {
       "id": "rules/CICD_Validation_Guide.md",
       "path": "assets/rules_CICD_Validation_Guide.md",
-      "sha256": "3a4f90917639ce694fcd5f808bf0f6e3c14ce081a6f6215ac560a839f1fd3fb6",
-      "bytes": 7229,
+      "sha256": "186e034f6098640baf50d4ba59b32d4f19d769afaf116e3554b76356cd8ff4e6",
+      "bytes": 7388,
       "kind": "template"
     },
     {
@@ -136,8 +136,8 @@
     {
       "id": "rules/Story_Standard.md",
       "path": "assets/rules_Story_Standard.md",
-      "sha256": "41ad8c7c9f12064ff6c87d3be14e76e6ae83e3a72a6ec826e3e8d437ff7be622",
-      "bytes": 32043,
+      "sha256": "dc347d508c88c10c43a4566bfcb3b9c521d4c6fd03570570458031e01ea87dc4",
+      "bytes": 32613,
       "kind": "template"
     },
     {
@@ -157,8 +157,8 @@
     {
       "id": "rules/UI_UX_Designer_Rules.md",
       "path": "assets/rules_UI_UX_Designer_Rules.md",
-      "sha256": "9da6d0fa2c33a8394e237b2fe6feb7e4dff2365622515f597a0ae4376d9b9a88",
-      "bytes": 8950,
+      "sha256": "023f8a3f1dbd99c29e095eff89c17b78d7d1401f17fbdd24f1cc05c097c452e2",
+      "bytes": 8984,
       "kind": "template"
     },
     {
@@ -458,8 +458,8 @@
     {
       "id": "skills/po-promote-ready",
       "path": "assets/skills_po-promote-ready",
-      "sha256": "c6265d3988d02d50ef6b9466f289e8b9c8f422bfc3cb53ff2211c6f7e402d5cc",
-      "bytes": 3467,
+      "sha256": "326fb9daf5822d2c16207a2694a4ea6dba189bfc458ad6a04e2ebc2cd186d8cb",
+      "bytes": 3470,
       "kind": "template"
     },
     {
@@ -878,29 +878,29 @@
     {
       "id": "skills/git-workflow",
       "path": "assets/skills_git-workflow",
-      "sha256": "d1ec8b406492f0637f930ba8722fc79001395bda83c86dd5dc11477105ee9cef",
+      "sha256": "7434aff86bec288420cdbebfad86a234b931d9ddb0c65d0c0c250e913e27fd32",
       "bytes": 3977,
       "kind": "template"
     },
     {
       "id": "claude/skill/git-workflow",
       "path": "assets/claude_skill_git-workflow",
-      "sha256": "9948b592ccbd0d95160cd4c8826ff3521f876e6e2569272a092df9b264162d18",
-      "bytes": 409,
+      "sha256": "a3c460b3ba1086eee0d385971f37ff7220122eeb1df1947f3ecead6283069c83",
+      "bytes": 406,
       "kind": "adapter"
     },
     {
       "id": "antigravity/skill/git-workflow",
       "path": "assets/antigravity_skill_git-workflow",
-      "sha256": "9948b592ccbd0d95160cd4c8826ff3521f876e6e2569272a092df9b264162d18",
-      "bytes": 409,
+      "sha256": "a3c460b3ba1086eee0d385971f37ff7220122eeb1df1947f3ecead6283069c83",
+      "bytes": 406,
       "kind": "adapter"
     },
     {
       "id": "codex/skill/git-workflow",
       "path": "assets/codex_skill_git-workflow",
-      "sha256": "9948b592ccbd0d95160cd4c8826ff3521f876e6e2569272a092df9b264162d18",
-      "bytes": 409,
+      "sha256": "a3c460b3ba1086eee0d385971f37ff7220122eeb1df1947f3ecead6283069c83",
+      "bytes": 406,
       "kind": "adapter"
     },
     {
@@ -934,8 +934,8 @@
     {
       "id": "skills/pr-review",
       "path": "assets/skills_pr-review",
-      "sha256": "72dabc439e6d8d059104c43f8c0f439353a66c4019fb580179b023d3235d6f87",
-      "bytes": 3393,
+      "sha256": "31640655575130a892b63fe8a7dc02924151504d2f559fe6821d8096f2dc14b2",
+      "bytes": 3585,
       "kind": "template"
     },
     {
@@ -1018,8 +1018,8 @@
     {
       "id": "skills/dev-core",
       "path": "assets/skills_dev-core",
-      "sha256": "36517aff10ecd1f59d74d02dfff52ce879006b7a1e5fd3fcd8a34407afe81ee3",
-      "bytes": 1496,
+      "sha256": "0c993453e0cdc7d8324346a387c2264e9c3c1596c2ab029fbd9b3b2bba468417",
+      "bytes": 1476,
       "kind": "template"
     },
     {
@@ -1074,8 +1074,8 @@
     {
       "id": "skills/dev-deliver",
       "path": "assets/skills_dev-deliver",
-      "sha256": "fa2fcd9ca0108cf087cbe3cc346fd20aee1631f8384a8181266fb19c94db30bb",
-      "bytes": 1439,
+      "sha256": "428a74c40c35a88923bbdfed1810b518595d303b705c97c3e9e5821c7197edfb",
+      "bytes": 1462,
       "kind": "template"
     },
     {
@@ -1158,36 +1158,36 @@
     {
       "id": "skills/dev-hotfix",
       "path": "assets/skills_dev-hotfix",
-      "sha256": "70c52eb32c59b8e3fba15cbad3def1a177e80ca0feeba34d3b8ca99d0a0e3188",
-      "bytes": 1209,
+      "sha256": "74813238cd5f7c86b16b19e1fa59522da8b5eea59bef1b6b17d362f853fcb24d",
+      "bytes": 1610,
       "kind": "template"
     },
     {
       "id": "claude/skill/dev-hotfix",
       "path": "assets/claude_skill_dev-hotfix",
-      "sha256": "49ec266209d214f3351d4afa1014fa8922cc3a16c511c42baa33c5cd88f5e625",
-      "bytes": 391,
+      "sha256": "9c3fa3ce819af8fb9a8623820547bbeae4c2144fe4417c431bf7903bb75a7fa7",
+      "bytes": 389,
       "kind": "adapter"
     },
     {
       "id": "antigravity/skill/dev-hotfix",
       "path": "assets/antigravity_skill_dev-hotfix",
-      "sha256": "49ec266209d214f3351d4afa1014fa8922cc3a16c511c42baa33c5cd88f5e625",
-      "bytes": 391,
+      "sha256": "9c3fa3ce819af8fb9a8623820547bbeae4c2144fe4417c431bf7903bb75a7fa7",
+      "bytes": 389,
       "kind": "adapter"
     },
     {
       "id": "codex/skill/dev-hotfix",
       "path": "assets/codex_skill_dev-hotfix",
-      "sha256": "49ec266209d214f3351d4afa1014fa8922cc3a16c511c42baa33c5cd88f5e625",
-      "bytes": 391,
+      "sha256": "9c3fa3ce819af8fb9a8623820547bbeae4c2144fe4417c431bf7903bb75a7fa7",
+      "bytes": 389,
       "kind": "adapter"
     },
     {
       "id": "skills/tl-core",
       "path": "assets/skills_tl-core",
-      "sha256": "ab1b7c036bb7e771b6f29f67b28b54c24025f51f8303ae82cf8e534a2d5c62dd",
-      "bytes": 1600,
+      "sha256": "0672fc8a13a4a94ed67997b8ce4498d3158004b2c8e724ad4f99e8fc9f827359",
+      "bytes": 1547,
       "kind": "template"
     },
     {
@@ -1354,8 +1354,8 @@
     {
       "id": "skills/qa-core",
       "path": "assets/skills_qa-core",
-      "sha256": "b2aeb3dece1bed3b7df48e1fe0d805df40fc56f7b9e21426f3fdc6d68b662464",
-      "bytes": 1487,
+      "sha256": "017873726fd6fb186419bbbcfd4bd8d093f40742cd5dd44d0d0500849de5e0b2",
+      "bytes": 1513,
       "kind": "template"
     },
     {
@@ -1382,29 +1382,29 @@
     {
       "id": "skills/qa-validate",
       "path": "assets/skills_qa-validate",
-      "sha256": "e8527f7a031a79335f9393271e196877607029628817823b8a19242b17f84927",
-      "bytes": 3057,
+      "sha256": "d5f094cc2fec84fcf50054314dc136c193af5db5ea7be57e7068d1edd97a25c9",
+      "bytes": 3133,
       "kind": "template"
     },
     {
       "id": "claude/skill/qa-validate",
       "path": "assets/claude_skill_qa-validate",
-      "sha256": "dac7ad1cf42da06d04d8e9ce40bd5077ad9f93cbc176aa740ee3fd7f760d270b",
-      "bytes": 371,
+      "sha256": "2d425abd4c86668294427ed4c6dceaf94650ca177e50c92c265e28c964e5dfb5",
+      "bytes": 384,
       "kind": "adapter"
     },
     {
       "id": "antigravity/skill/qa-validate",
       "path": "assets/antigravity_skill_qa-validate",
-      "sha256": "dac7ad1cf42da06d04d8e9ce40bd5077ad9f93cbc176aa740ee3fd7f760d270b",
-      "bytes": 371,
+      "sha256": "2d425abd4c86668294427ed4c6dceaf94650ca177e50c92c265e28c964e5dfb5",
+      "bytes": 384,
       "kind": "adapter"
     },
     {
       "id": "codex/skill/qa-validate",
       "path": "assets/codex_skill_qa-validate",
-      "sha256": "dac7ad1cf42da06d04d8e9ce40bd5077ad9f93cbc176aa740ee3fd7f760d270b",
-      "bytes": 371,
+      "sha256": "2d425abd4c86668294427ed4c6dceaf94650ca177e50c92c265e28c964e5dfb5",
+      "bytes": 384,
       "kind": "adapter"
     },
     {
@@ -1466,29 +1466,29 @@
     {
       "id": "skills/qa-hotfix",
       "path": "assets/skills_qa-hotfix",
-      "sha256": "0de786e7a066accbfd081742d3893cc1bf0e7c7cad90ccceb931b13c7a815935",
-      "bytes": 671,
+      "sha256": "6ecb21b8fba82708340c5ada645e084337ad6754eea774c1c9d10e05743add2f",
+      "bytes": 828,
       "kind": "template"
     },
     {
       "id": "claude/skill/qa-hotfix",
       "path": "assets/claude_skill_qa-hotfix",
-      "sha256": "8d1cfacd33ab30ccf2494a6cd9734604e212407879d99978acc420d83f93b058",
-      "bytes": 362,
+      "sha256": "307dc2c7a118585ad4915f2b1b1ab7d3eaf41fd8305c7b816250fad5b949b881",
+      "bytes": 374,
       "kind": "adapter"
     },
     {
       "id": "antigravity/skill/qa-hotfix",
       "path": "assets/antigravity_skill_qa-hotfix",
-      "sha256": "8d1cfacd33ab30ccf2494a6cd9734604e212407879d99978acc420d83f93b058",
-      "bytes": 362,
+      "sha256": "307dc2c7a118585ad4915f2b1b1ab7d3eaf41fd8305c7b816250fad5b949b881",
+      "bytes": 374,
       "kind": "adapter"
     },
     {
       "id": "codex/skill/qa-hotfix",
       "path": "assets/codex_skill_qa-hotfix",
-      "sha256": "8d1cfacd33ab30ccf2494a6cd9734604e212407879d99978acc420d83f93b058",
-      "bytes": 362,
+      "sha256": "307dc2c7a118585ad4915f2b1b1ab7d3eaf41fd8305c7b816250fad5b949b881",
+      "bytes": 374,
       "kind": "adapter"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "a103b31b19120ea8e05a61b1c5cf9ce52542ab794a0d9df0d2a52ad6744a4fa7",
-      "bytes": 56219,
+      "sha256": "aeca142da198fe2dac0194b8d9811f85d5dc603afd554903ead06fbb1b2a6924",
+      "bytes": 56700,
       "kind": "template"
     },
     {
@@ -1858,8 +1858,8 @@
     {
       "id": "priming_repo",
       "path": "assets/priming_repo",
-      "sha256": "186b5313b7b8c267697d66ce6da7445a1749b67c7d4bbade931367575ab0d49e",
-      "bytes": 7858,
+      "sha256": "b9204a3703d6742282ca2b972ccb9b21fde9cea133fe5401047a3708efc29cd1",
+      "bytes": 7936,
       "kind": "template"
     },
     {

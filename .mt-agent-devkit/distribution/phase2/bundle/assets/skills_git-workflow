@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Git workflow for every implementer - branch preflight inspect and create, branch naming, Conventional Commits, [skip ci] by CI path filter, standard PR-create form and post-QA merge sync. Load before branching, committing, pushing or opening a PR.
+description: Git workflow for every implementer - branch preflight inspect and create, branch naming, Conventional Commits, [skip ci] by CI path filter, standard PR-create form and post-merge sync. Load before branching, committing, pushing or opening a PR.
 ---
 
 # Git Workflow
@@ -43,10 +43,10 @@ The only way any role, or the orchestrator, creates a PR:
 
 **Hook:** on a story-ID branch, `gh pr create` is denied for a wrong or missing story title, a body without `Closes #N`/`Refs #N`, or an unreadable body ("cannot read body"). PR bodies are exempt from the bare-number ban.
 
-**Strict mode:** no PR; follow `Strict_Mode_Story_Guide.md` for review and merge.
+**Strict mode:** no PR; review per `Strict_Mode_Story_Guide.md`.
 
-## 5. Post-QA Merge Sync (after QA passes)
+## 5. Post-Merge Sync
 
-1. Merge: `gh pr merge <number> --merge`.
-2. Sync: `git checkout <feature-branch> && git pull origin <feature-branch>`.
-3. Confirm the merge commit is present locally before reporting completion. Never signal completion before that.
+1. Never merge your PR: after QA passes, only the orchestrator merges, through the Merge Procedure (`Shared_Pipeline_Stages.md`).
+2. After that merge, sync: `git checkout <feature-branch> && git pull origin <feature-branch>`.
+3. Confirm the merge commit is present locally.

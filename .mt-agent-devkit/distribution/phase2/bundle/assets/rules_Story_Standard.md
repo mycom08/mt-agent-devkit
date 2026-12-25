@@ -21,7 +21,7 @@ Backlog → Open → Ready → In Progress → Review → Testing → Done
 | **Ready** | Refined, ready to start | PO | After refinement | `status:ready` |
 | **In Progress** | Active development | Developer | Dev branch created | `status:in-progress` |
 | **Review** | Dev complete, awaiting TL code review | Developer | After creating PR | `status:review` |
-| **Testing** | Code approved, QA testing | TL | After TL PR approval | `status:testing` |
+| **Testing** | Code approved, QA testing | Reviewer (TL, or the Developer peer-reviewing TL work) | After PR approval, before merge | `status:testing` |
 | **Done** | Verified complete | PO, or the orchestrator acting as PO under `po_execution: orchestrator` | After all AC pass and the PO, or the orchestrator acting as PO under `po_execution: orchestrator`, ticks | `status:done` |
 | **Hotfix** | Bug found after Done; fix in progress | Developer | After hotfix branch created | `status:hotfix` |
 
@@ -158,7 +158,7 @@ When an AC requires "one negative fixture (or test) per check/invariant," distin
 2. Push new commits
 3. Re-request review in issue Comment
 
-> **Note:** Moving the story to `status:testing` is **TL's action** — TL sets the label immediately after approving the PR (see the `tl-core` skill). The Implementer does not change the label after opening the PR.
+> **Note:** Moving the story to `status:testing` is the **reviewer's action** — the TL, or the Developer peer-reviewing TL work, sets the label immediately after approving the PR (see the `pr-review` skill). The Implementer does not change the label after opening the PR.
 
 ---
 
@@ -182,13 +182,13 @@ Scripts live in `tests/feature/<feature_name>/scripts/ST-XXXXXX_<description>.sh
 7. Request dev fix if needed
 
 ### Status: Testing → Done
-**When:** All AC verified passing
-**Action:**
-1. Check dev branch is merged to feature branch. If not, Comment to notify and wait for merge to complete
-2. All AC verification results reported in Comment
-3. Notify PO that all AC have passed — PO will tick the checkboxes
-4. Remove label `status:testing`, add label `status:done`
-5. Add final test report link in Deliverables (edit issue body, if available)
+**When:** All AC verified passing on the dev branch
+**Action, in this order** (strict mode: merge by the strict block of the Merge Procedure in `Shared_Pipeline_Stages.md`):
+1. QA reports all AC verification results in a Comment and reports to the orchestrator
+2. The orchestrator merges through the Merge Procedure; no other role merges
+3. The PO (or the orchestrator acting as PO) ticks the checkboxes
+4. The PO (or the orchestrator acting as PO) removes label `status:testing` and adds `status:done`
+5. QA adds the final test report link in Deliverables (edit issue body, if available)
 
 ---
 
@@ -212,19 +212,18 @@ Scripts live in `tests/feature/<feature_name>/scripts/ST-XXXXXX_<description>.sh
 ### Step 3 — Fix & Review
 - Developer implements the fix on `fix/ST-XXXXXX/...`
 - Developer creates a PR targeting the **feature branch**
-- Developer requests TL review in the Comment
-- TL reviews and approves
+- Developer removes label `status:hotfix`, adds label `status:review`
+- Developer requests TL review in a Comment that says this is a post-Done fix, then reports to the orchestrator. The Developer never merges.
+- TL reviews, approves and sets `status:testing`
 
 ### Step 4 — Re-Test
 **Before any hotfix merge:** affected AC must be exercised on the fix branch and current independent verification must satisfy the acceptance contract in section 14. FAIL or NOT VERIFIED stops merge; post-merge rechecks do not replace this pre-merge gate.
 
-- Developer merges fix branch to feature branch
-- Developer removes label `status:hotfix`, adds label `status:testing`
-- Developer notifies QA in Comment
-- QA re-tests the affected AC against the API spec
+- QA re-tests the affected AC against the API spec on the fix branch
+- QA reports results in a Comment and to the orchestrator
+- The orchestrator runs the Merge Procedure; no other role merges
 
 ### Step 5 — Done
-- QA reports results in Comment
 - PO ticks affected AC checkboxes
 - Remove label `status:testing`, add label `status:done`
 
@@ -314,8 +313,7 @@ All discussions happen as comments (GitHub Issue comments in GitHub mode, `## Co
 ### Developer Responsibilities
 - Update story status as work progresses
 - Create PR only after all AC locally complete
-- **Wait for TL review** before merging (no skipping!)
-- Update story status to Testing after merge
+- **Never merge** your own PR: the orchestrator merges through the Merge Procedure after TL approval and QA sign-off
 - Use good file naming
 
 ### TL Responsibilities
@@ -328,7 +326,7 @@ All discussions happen as comments (GitHub Issue comments in GitHub mode, `## Co
 - Test against AC checklist
 - Report verification results per AC in Comment
 - Notify PO when all AC pass so PO can tick them
-- Mark story Done when all AC confirmed
+- Report the result to the orchestrator; the PO sets Done
 - Report failures in Comment
 
 ### PO Responsibilities
@@ -381,11 +379,11 @@ Applies to every role, on every issue comment: run the Commenter gate in the `co
 
 ### Merge Gate
 
-- [ ] TL has reviewed and approved PR ✓
+- [ ] TL has reviewed and approved PR ✓ (TL work: the Developer peer reviewer)
 - [ ] Applicable independent QA evidence confirms PASS for every current AC under `Story_Standard.md §14`; no FAIL, NOT VERIFIED, absent verdict, or stale-scope sign-off ✓
 - [ ] PR review status shows "Approved"
 
-**Only then:** Merge dev to feature branch
+**Only then:** the orchestrator merges dev to the feature branch through the Merge Procedure
 
 ---
 

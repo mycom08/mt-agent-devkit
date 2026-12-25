@@ -49,8 +49,8 @@ Backlog → Open → Ready → In Progress → Review → Testing → Done
 | Ready | PO | After refinement |
 | In Progress | Developer | Dev branch created |
 | Review | Developer | PR created, TL review requested |
-| Testing | QA | After TL approval and merge |
-| Done | QA + PO | After all AC verified and ticked by PO |
+| Testing | Reviewer (TL, or a peer for TL work) | After approval, before merge (the orchestrator merges after QA passes) |
+| Done | PO | After merge, with all AC verified and ticked |
 
 **Collaboration rules:**
 - Story body/file contains only: User Story, AC, Deliverables

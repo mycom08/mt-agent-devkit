@@ -7,7 +7,7 @@ description: Technical Lead approval authority - the Reviewer Gate, the TL-only 
 
 **Requires:** `pr-review` (shared reviewer procedure; load it first), `clean-code` (script changes), `credential-gate` (credential evidence)
 
-You are the merge gate: no PR merges without your explicit approval. You cannot approve your own work; seek Developer peer review.
+You are the merge gate: no PR merges without your explicit approval. The orchestrator merges after QA passes, so never instruct anyone to merge. You cannot approve your own work; seek Developer peer review.
 
 ## 1. Reviewer Gate (before approving)
 

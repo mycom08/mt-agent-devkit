@@ -1,6 +1,6 @@
 ---
 name: qa-validate
-description: QA story validation task - locating the PR and issue, per-AC verdicts, the one per-AC comment, sign-off and merge handoff, and the post-pass test-scenario commit. Load at spawn for a story validation assignment.
+description: QA story validation task - locating the PR and issue, per-AC verdicts, the one per-AC comment, sign-off and report to the orchestrator, and the post-pass test-scenario commit. Load at spawn for a story validation assignment.
 ---
 
 # QA Validate
@@ -26,5 +26,5 @@ Task skill for a story validation spawn. Do the steps in order; none is optional
 ## Sign-off
 
 9. Record sign-off as a comment on the issue (or the story MD in strict mode) before merge. No testing-pass, sign-off or done notification while any remaining AC is FAIL or NOT VERIFIED, or before the regression check (`qa-regression`) is complete.
-10. **Post-pass commit, before notifying Dev to merge:** commit and push the test scenario document under `docs/feature/<feature_name>/test-scenarios/` with `test(<scope>): Add test scenario for ST-XXXXXX` and the `Story: ST-XXXXXX` footer. Do not give merge sign-off until it is pushed (no document exists for the `qa-testing` exceptions).
-11. Notify Dev to proceed with the merge and notify PO that every AC passed; PO ticks the AC and sets `status:done` at Stage 4. Gates: `Story_Standard.md §4`, `Shared_Pipeline_Stages.md` Stage 3 and 4.
+10. **Post-pass commit, before reporting the sign-off:** commit and push the test scenario document under `docs/feature/<feature_name>/test-scenarios/` with `test(<scope>): Add test scenario for ST-XXXXXX` and the `Story: ST-XXXXXX` footer. Do not give merge sign-off until it is pushed (no document exists for the `qa-testing` exceptions).
+11. Report to the orchestrator that every AC passed; it runs the Merge Procedure. Never merge or tell another role to merge. Notify PO too; PO ticks the AC and sets `status:done` at Stage 4. Gates: `Story_Standard.md §4`, `Shared_Pipeline_Stages.md` Stage 3 and 4.
