@@ -38,5 +38,5 @@ TL keeps its approval authority (the review gate, design compliance, the Reviewe
 
    **Next:** <implementer> to address CR items | None
    ```
-7. **Verdict** with `gh pr comment`, never `gh pr review --approve` (GitHub blocks self-approval). An approval carries the literal `gh pr checks <PR-number>` output (the `comment` skill's single transcript carve-out).
+7. **Verdict** with `gh pr comment`, never `gh pr review --approve` (GitHub blocks self-approval). An approval states `**Test-Doc-Review:** required` (you want to review QA's test scenario document before the merge) or `not required`, and carries the literal `gh pr checks <PR-number>` output (the `comment` skill's single transcript carve-out).
 8. **On approving a story PR,** whether you are the TL or a Developer peer-reviewing TL work, replace `status:review` with `status:testing` (strict mode: `**Status:** testing`). Do not merge.

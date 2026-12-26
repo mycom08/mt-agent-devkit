@@ -934,8 +934,8 @@
     {
       "id": "skills/pr-review",
       "path": "assets/skills_pr-review",
-      "sha256": "31640655575130a892b63fe8a7dc02924151504d2f559fe6821d8096f2dc14b2",
-      "bytes": 3585,
+      "sha256": "bacc68b426dc1750f6ad336c4d4675fda6d9ff11d07d6dfccaa5e1d8cce35738",
+      "bytes": 3713,
       "kind": "template"
     },
     {
@@ -1242,8 +1242,8 @@
     {
       "id": "skills/tl-review",
       "path": "assets/skills_tl-review",
-      "sha256": "6a1f6bb7909ffe8c38fb67d1b4619c1629ed34105148e2215759a84ade2fd7ac",
-      "bytes": 3999,
+      "sha256": "4ca467f7c6a0f9f4d7894b5dc794d4b38a10c61fd70066451c5b26ae29852ece",
+      "bytes": 3975,
       "kind": "template"
     },
     {
@@ -1382,8 +1382,8 @@
     {
       "id": "skills/qa-validate",
       "path": "assets/skills_qa-validate",
-      "sha256": "d5f094cc2fec84fcf50054314dc136c193af5db5ea7be57e7068d1edd97a25c9",
-      "bytes": 3133,
+      "sha256": "2a5bc78343c828cc78aab7b177415922f7561e72e2b7d185c5aeefc2430f7120",
+      "bytes": 3210,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "aeca142da198fe2dac0194b8d9811f85d5dc603afd554903ead06fbb1b2a6924",
-      "bytes": 56700,
+      "sha256": "1494027438c72492437e78169268e2db96cf0d85b47ebef1956e6e1329fb3353",
+      "bytes": 57916,
       "kind": "template"
     },
     {
