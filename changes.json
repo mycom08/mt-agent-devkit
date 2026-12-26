@@ -25,7 +25,10 @@
       ".mt-agent-devkit/distribution/phase2/templates/skills/tl-core/SKILL_template.md": "[ST-000093] Implementer sets review; only the orchestrator merges.",
       ".mt-agent-devkit/distribution/phase2/templates/wiki/Code_Review_Checklist_template.md": "[ST-000093] Self-check AC before the PR; PO ticks.",
       ".mt-agent-devkit/distribution/phase2/templates/rules/CICD_Validation_Guide_template.md": "[ST-000093] Only the orchestrator merges a dispatch-only workflow change.",
-      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-review/SKILL_template.md": "[ST-000273] Approval includes the Test-Doc-Review line."
+      ".mt-agent-devkit/distribution/phase2/templates/skills/tl-review/SKILL_template.md": "[ST-000273] Approval includes the Test-Doc-Review line.",
+      ".mt-agent-devkit/distribution/phase2/templates/skills/project-docs/SKILL_template.md": "[ST-000273] Test scenario documents need no index row.",
+      ".mt-agent-devkit/distribution/phase2/templates/context/Document_Index_template.md": "[ST-000273] No per-story row for test scenario documents.",
+      ".mt-agent-devkit/distribution/phase2/templates/rules/Strict_Mode_Story_Guide_template.md": "[ST-000273] Review record carries approval fields; merge runs the gate."
     },
     "deployment": {
       "schema_version": 1,

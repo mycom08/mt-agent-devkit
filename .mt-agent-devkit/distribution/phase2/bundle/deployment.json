@@ -143,8 +143,8 @@
     {
       "id": "rules/Strict_Mode_Story_Guide.md",
       "path": "assets/rules_Strict_Mode_Story_Guide.md",
-      "sha256": "b8835004cac57a60b8806f7542e6623a06f76b6a87b8f077afdf6b6625a46523",
-      "bytes": 9087,
+      "sha256": "1d5ae41877d46506c888e0fe568cb0f1a0485b842a20c78789332ba3b8de8044",
+      "bytes": 9490,
       "kind": "template"
     },
     {
@@ -850,8 +850,8 @@
     {
       "id": "skills/project-docs",
       "path": "assets/skills_project-docs",
-      "sha256": "57336d834e7bf9bf6e3b4f6c9d9b293765b847b4f6347b091b63b8f781eed631",
-      "bytes": 1001,
+      "sha256": "6c0d9db2d9d98789631f06d3ef4adcee1fb2d8f027cc7e98cb3e5eb6f644c63d",
+      "bytes": 1078,
       "kind": "template"
     },
     {
@@ -934,8 +934,8 @@
     {
       "id": "skills/pr-review",
       "path": "assets/skills_pr-review",
-      "sha256": "bacc68b426dc1750f6ad336c4d4675fda6d9ff11d07d6dfccaa5e1d8cce35738",
-      "bytes": 3713,
+      "sha256": "d8a242ed292e711c78dba2cc884ad7e4f1896c2a3168434c7dde7ed73d7d4225",
+      "bytes": 3832,
       "kind": "template"
     },
     {
@@ -1242,8 +1242,8 @@
     {
       "id": "skills/tl-review",
       "path": "assets/skills_tl-review",
-      "sha256": "4ca467f7c6a0f9f4d7894b5dc794d4b38a10c61fd70066451c5b26ae29852ece",
-      "bytes": 3975,
+      "sha256": "0a3b6d8e43fe8e85af3121a4213b0fbc2403e18cc4329e6ce5896620308d30db",
+      "bytes": 3980,
       "kind": "template"
     },
     {
@@ -1382,8 +1382,8 @@
     {
       "id": "skills/qa-validate",
       "path": "assets/skills_qa-validate",
-      "sha256": "2a5bc78343c828cc78aab7b177415922f7561e72e2b7d185c5aeefc2430f7120",
-      "bytes": 3210,
+      "sha256": "a5bbb1004d9261acbc0a411d15ccba8fe16245ae04b7009c3903e970663d73c5",
+      "bytes": 3238,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "1494027438c72492437e78169268e2db96cf0d85b47ebef1956e6e1329fb3353",
-      "bytes": 57916,
+      "sha256": "b8584ea52f7837aa6fb2b53a24da4fe032af48975b1786f2123dc781fafa93ab",
+      "bytes": 58043,
       "kind": "template"
     },
     {
@@ -1872,8 +1872,8 @@
     {
       "id": "document_index",
       "path": "assets/document_index",
-      "sha256": "2f182d50255549aabe14df0adcbd123a1649db48b58691ee60e03fddc92bb9d4",
-      "bytes": 3214,
+      "sha256": "b41e77534740242457a9bcb954dbb510e3a5cef9226467fa621fe73faef73a76",
+      "bytes": 3272,
       "kind": "template"
     },
     {

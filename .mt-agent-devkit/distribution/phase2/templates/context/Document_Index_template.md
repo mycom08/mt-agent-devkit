@@ -1,6 +1,6 @@
 # Document Index — {{PROJECT_NAME}}
 
-Quick lookup for all project documents and external references. This is the single document path list: `Project_Priming.md §6` points here, and placement rules live in the `project-docs` skill. Update this file whenever a document is added, moved, or removed.
+Quick lookup for all project documents and external references. This is the single document path list: `Project_Priming.md §6` points here, and placement rules live in the `project-docs` skill. Update this file whenever a document is added, moved, or removed; a story's test scenario document needs no row of its own.
 
 ---
 
