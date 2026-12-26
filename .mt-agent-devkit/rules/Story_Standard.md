@@ -280,7 +280,7 @@ When creating a new story, **create a GitHub Issue** in `mycom08/mt-agent-devkit
 [Filled in after work complete: PR links, commits, artifacts]
 ```
 
-> **Porting an already-validated pattern:** if this story replicates a split, refactor, or pattern already implemented and validated elsewhere in the repo (a prior story, a reference commit), name the exact reference commit SHA and/or file(s) to model in `Technical Scope` — not just the target file names or a prose description of the desired end state. An implementer given only the outcome has to reverse-engineer the actual boundary (which content moved where, section renumbering, deliberate gaps) via git archaeology before writing anything (ST-000132 retro).
+> **Porting an already-validated pattern:** if this story replicates a split, refactor, or pattern already implemented and validated elsewhere in the repo (a prior story, a reference commit), name the exact reference commit SHA and/or file(s) to model in `Technical Scope` — not just the target file names or a prose description of the desired end state. An implementer given only the outcome has to reverse-engineer the actual boundary (which content moved where, section renumbering, deliberate gaps) via git archaeology before writing anything.
 
 ---
 
@@ -342,11 +342,4 @@ allow-list is available.
 
 ## Version
 
-**Created:** 2026-06-16  
-**Version:** 1.7 — §9 role-only additions: the Developer's peer-review CI paste is owned by `pr-review` (ST-000309)  
-**Previous:** 1.6 — §4 and the §12 implementer gate point to the shared `pre-pr-gate` skill; the stale `Developer_Rules_Read_On_Demand.md §5` citation is gone (ST-000308)  
-**Previous:** 1.5 — §9 and the §12 Commenter gate point to the shared `comment` skill, which now owns the comment standard (ST-000304)  
-**Previous:** 1.4 — §1 Done row, §7 and §14: acceptance by the PO, or the orchestrator acting as PO under `po_execution: orchestrator`; §14 tracked split: in `orchestrator` mode the scope decision is the user's (ST-000291)  
-**Previous:** 1.3 — §9: one-topic-per-comment promoted to a numbered writing rule, transcript prohibition made explicit with a single named carve-out for gate-mandated CI evidence, "body edits are announced, not reproduced" added; §12: new **Commenter** gate makes the ~150–200 word cap a `wc -w` self-check, split into a before-you-draft shape target and before-you-post checks so the count is a backstop rather than a trim-and-recount loop (ST-000038)  
-**Previous:** 1.2 — §2, §4, §7, §13: adds `UI/UX Designer` as a sixth valid `**Assigned:**` role and role-boundary row (ST-000021)  
-**Previous:** 1.1 — §3 adds per-file vs global fixture-coverage AC guidance; §9 requires same-pass body-AC reconciliation when a design-first approval narrows an AC (ST-000016 retro)
+**Version:** 1.7

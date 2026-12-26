@@ -67,5 +67,4 @@ This is a starting point, not a mandate. Adapt the format to the target project'
 
 ## Version
 
-**Version:** 1.0 — Initial version (ST-000023): four log levels, single-log rule, sensitive-data prohibition, adaptable format guidance
-**Created:** 2026-07-20
+**Version:** 1.0

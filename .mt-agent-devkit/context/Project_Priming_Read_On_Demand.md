@@ -136,8 +136,6 @@ Replacing a role's rules files with canonical skills (ST-000288: the PO rules be
 
 ---
 
-**Document Version:** 1.2 — §3 Testing ownership and §10 command list corrected.
-**Previous:** 1.1 — §15a de-numbered to an unnumbered `### Adding a New Agent Role (Nth Role)` sub-heading of §15: it was never wanted without §15, and as a flat `## 15a.` it bounded a §15 extraction and forced a second fetch. Preamble trimmed to drop the section inventory duplicated from the bootstrap file.
-**Previous:** 1.0 — created 2026-08-21, split out of `Project_Priming.md` v1.1 (devkit's own team only).
+**Document Version:** 1.2
 **Audience:** Development team, architects, AI agents
 

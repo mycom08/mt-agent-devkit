@@ -126,10 +126,3 @@ Proposed edit: correct the reference (fix the path/anchor) if the intended targe
 Findings are grouped by class in this fixed order, one report section per class: `## Duplication - byte-identical` (`D-n`), `## Duplication - role-parallel` (`RP-n`), `## Contradictions (report-only)` (`C-n`), `## Dead references` (`X-n`). One line per finding: ID, `file:line-range` for every instance, proposed target file (dedup classes only, or `report-only` for `C-n`), one-clause rationale.
 
 **Reviewability over exhaustiveness.** The tier boundaries above (>=15 lines, N>=2/N>=3, three-condition contradiction test, carve-outs) exist specifically so the report stays short enough to actually read. A report of hundreds of marginal items gets rubber-stamped, which defeats the purpose of a per-finding approval gate — when in doubt about whether something clears a threshold, it is not a finding.
-
----
-
-## Version
-
-**Created:** 2026-07-30 (ST-000035)
-**Updated:** 2026-11-25 (ST-000353) — scans the active templates; the mandatory-read test follows the spawn-time load map.

@@ -84,5 +84,4 @@ Writing rules:
 
 ## Version
 
-**Version:** 1.3 (see `CHANGELOG.md` for this file's change history)
-**Created:** 2026-05-25
+**Version:** 1.3

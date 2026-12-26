@@ -123,8 +123,7 @@ No Docker or local sandbox. To run a workflow against a real target project, rea
 
 ---
 
-**Document Version:** 1.11 — §14 points to the workflow test guide.
-**Previous:** 1.10 — §11 team size and known limitations corrected.
+**Document Version:** 1.11
 **Last Updated:** 2026-11-26
 **Audience:** Development team, architects, AI agents
 

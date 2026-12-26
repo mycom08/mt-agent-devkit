@@ -58,5 +58,4 @@ The real UI **always** implements against real data and real APIs. If the real b
 
 ## Version
 
-**Version:** 1.0 — initial version
-**Created:** 2026-07-20
+**Version:** 1.0

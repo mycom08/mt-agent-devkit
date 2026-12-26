@@ -47,10 +47,3 @@ One line per finding, inside the audit report and in its line format. Start the 
 No drift is the expected, common case and adds no line.
 
 **Reviewability over exhaustiveness.** When in doubt whether something is genuinely traceable to mode adaptation versus a general content judgment call, it is not a finding — a report padded with marginal items defeats the purpose of a cheap, rarely-triggered scan.
-
----
-
-## Version
-
-**Created:** 2026-07-31 (ST-000037) — injectable counterpart of the devkit-internal `Audit_Rules.md` (ST-000035), scoped down to the single finding class a template-blind, detect-only target-side scan can actually support.
-**Updated:** 2026-12-10 (ST-000394) — drift check of the offered post-sync audit.
