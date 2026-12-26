@@ -30,6 +30,7 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 
 - [ST-000414] Recorded the verdict, decision and follow-up issue for all 17 prompt audit findings (devkit docs only; nothing shipped changes).
 - [ST-000175] Rules and priming files now carry only their current version, and pipeline and story rules no longer carry past-incident notes.
+- [ST-000415] Listed the structural parts of the harness with a proposal for each, and planned the experiments that would test simplifying them (devkit docs only; nothing shipped changes).
 
 ### Bug Fixes
 
