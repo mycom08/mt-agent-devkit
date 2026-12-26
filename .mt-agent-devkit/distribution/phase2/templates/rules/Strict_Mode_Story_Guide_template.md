@@ -149,6 +149,9 @@ Replaces `gh pr create` / `gh pr comment` / `gh pr diff`.
 ## Verdict
 
 *(pending — Technical Lead writes: approved / changes-requested + required changes)*
+
+**Approved-SHA:** *(on approval: `git rev-parse HEAD` on the story branch)*
+**Test-Doc-Review:** *(on approval: required or not required)*
 ```
 
 The orchestrator creates this file before spawning the reviewer agent. The reviewer reads it, appends notes and verdict, and updates `**Status:**`. If changes are requested, the implementer appends a reply under a new `## Round N Response` heading.
@@ -211,6 +214,8 @@ story start (Stage 1):
   inspect/create `story/<id>-<slug>` from Base Branch=sprint-N-dev and its recorded verified full SHA
 
 story done (after Stage 4 PO closure):
+  git diff <Approved-SHA> story/<id>-<slug> --no-renames --name-status
+  → Approval-scope gate (Shared_Pipeline_Stages.md Merge Procedure): stop on case 3, case 4 or a missing Approved-SHA
   git checkout sprint-N-dev
   git merge story/<id>-<slug> --no-ff -m "Merge ST-XXXXXX: <title>"
   git branch -d story/<id>-<slug>
@@ -243,7 +248,7 @@ Quick lookup for all GitHub → strict-mode equivalents used in workflows.
 | `gh pr create` | Create review-record MD; commit to story branch |
 | `gh pr diff` | `git diff sprint-N-dev...story/<branch> ` |
 | `gh pr comment -b "..."` | Append to `## Comments` in story MD or review-record MD |
-| `gh pr merge` | `git checkout sprint-N-dev && git merge story/<branch> --no-ff` |
+| `gh pr merge` | Approval-scope gate (`Shared_Pipeline_Stages.md` Merge Procedure), then `git checkout sprint-N-dev && git merge story/<branch> --no-ff` |
 | `git push origin --delete <branch>` | `git branch -d <branch>` (local delete only) |
 | `git pull origin <target>` | Not needed — no remote sync |
 | `gh label list \| grep "sprint-"` | Glob `docs/stories/*.md`, collect unique `**Sprint:**` values |

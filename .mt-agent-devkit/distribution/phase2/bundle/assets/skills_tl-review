@@ -27,7 +27,7 @@ Pending CI follows `pr-review` step 3 (ci-watch, exact head, strict mode). Tick 
 - Verify compliance with `docs/wiki/Development_Standards.md` and the approved implementation design. Check data isolation, error format, test coverage and migration correctness.
 - **Source code changes only:** verify the `clean-code` skill.
 - **UI Prototype PRs** (a repo with or paired with a `-ui-prototype` repo): apply `.mt-agent-devkit/rules/UI_Prototype_Rules.md` before approving a screen with a prototype counterpart.
-- **Approve** by PR comment when all criteria pass; leave blocking comments if not. Change requests and notices: `pr-review` steps 5-7. Strict mode: post the verdict as a story comment entry.
+- **Approve** with `Approved-SHA` and `Test-Doc-Review` (`pr-review` step 7) when all criteria pass; leave blocking comments if not. Change requests and notices: steps 5-6.
 
 ## 3. CI/Workflow Stories (Technical Scope is `.github/workflows/**` only)
 
