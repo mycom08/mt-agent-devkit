@@ -202,5 +202,5 @@ The Story Base Preflight `inspect` PASS in `Shared_Pipeline_Stages.md` verifies 
 
      i. **Commit** — GitHub mode commits straight to the base branch (per `po-plan-docs`); strict mode commits locally on `sprint-N-dev`. No PR, no story.
 
-  7. **Cleanup** — delete the state file, then delete any remaining files in `{RUNTIME_ROOT}/tmp/` with `rm {RUNTIME_ROOT}/tmp/*.md`. Agents must also delete any tmp files they created immediately after the file is no longer needed (e.g., after `gh` call using `--body-file`).
+  7. **Cleanup** — delete the state file and the temporary files this workflow created, each by its literal path; other workflows' state files stay. Agents must also delete any tmp files they created immediately after the file is no longer needed (e.g., after `gh` call using `--body-file`).
 <!-- SHARED-END -->

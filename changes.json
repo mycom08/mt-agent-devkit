@@ -28,7 +28,11 @@
       ".mt-agent-devkit/distribution/phase2/templates/skills/tl-review/SKILL_template.md": "[ST-000273] Approval includes the Test-Doc-Review line.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/project-docs/SKILL_template.md": "[ST-000273] Test scenario documents need no index row.",
       ".mt-agent-devkit/distribution/phase2/templates/context/Document_Index_template.md": "[ST-000273] No per-story row for test scenario documents.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Strict_Mode_Story_Guide_template.md": "[ST-000273] Review record carries approval fields; merge runs the gate."
+      ".mt-agent-devkit/distribution/phase2/templates/rules/Strict_Mode_Story_Guide_template.md": "[ST-000273] Review record carries approval fields; merge runs the gate.",
+      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Refine_Sprint_Workflow_Shared_template.md": "[ST-000416] Cleanup deletes only this workflow's own temporary files.",
+      ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Sprint_Workflow_Shared_template.md": "[ST-000416] Sprint cleanup deletes only this workflow's own temporary files.",
+      ".mt-agent-devkit/distribution/phase2/templates/rules/Agent_Common_Core_template.md": "[ST-000416] Removed the stale Developer rules files citation.",
+      ".mt-agent-devkit/distribution/phase2/templates/workflows/Workflow_Guide_template.md": "[ST-000416] Plan Sprint is PO-run; lists github and strict artifacts."
     },
     "deployment": {
       "schema_version": 1,

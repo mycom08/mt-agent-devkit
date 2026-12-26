@@ -16,7 +16,7 @@ This project uses selected provider as an AI Scrum team. Workflows are commands 
 
 ```
 1. create stories       ← Create new stories in the backlog
-2. plan next sprint     ← Assign backlog stories to a sprint, create sprint plan (PO + TL)
+2. plan next sprint     ← Assign backlog stories to the next sprint (PO)
 3. refine sprint        ← Raise and resolve questions before work starts
 4. continue sprint      ← Execute all ready stories (implement → review → QA → close)
 ```
@@ -48,8 +48,11 @@ Step 1 — create stories
          local MD files in strict mode).
 
 Step 2 — plan next sprint [feature-name]
-         PO verifies current sprint is done, then PO + TL assign backlog stories
-         to the next sprint and create the sprint plan.
+         PO verifies current sprint is done, then assigns backlog stories
+         to the next sprint. GitHub mode records the sprint as sprint-N labels
+         on the issues. Strict mode records it in files: a sprint overview file
+         and the Status and Sprint fields of each story file (a feature sprint
+         also updates the feature's Product_Backlog.md).
 
 Step 3 — refine sprint
          Developer, TL, and QA review each planned story and post any questions

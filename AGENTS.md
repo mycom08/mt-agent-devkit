@@ -46,10 +46,10 @@ legacy, changed only for reviewed sync bridges.
 
 ## Agent Harness Efficiency Work
 
-Read `docs/reviews/Stage_Specific_Read_Profiles_Proposal.md`, then
-`docs/Agent_Workflow_Test_Strategy.md` for harness efficiency/routing/testing work.
-Read the token-efficiency analysis only for baseline evidence, and
-`docs/Template_Test_Strategy.md` for test-infrastructure changes.
+Read `docs/Agent_Workflow_Test_Strategy.md` for harness efficiency/routing/testing
+work. Read `docs/reviews/Agent_Harness_Token_Efficiency_Analysis.md` only for
+baseline evidence, and `docs/Template_Test_Strategy.md` for test-infrastructure
+changes.
 
 ## Agent Roster
 

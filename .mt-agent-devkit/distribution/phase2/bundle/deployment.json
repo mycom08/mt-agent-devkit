@@ -24,8 +24,8 @@
     {
       "id": "rules/Agent_Common_Core.md",
       "path": "assets/rules_Agent_Common_Core.md",
-      "sha256": "dcb5b519e39aa560731cd191f95e63567150b33bc23993d50fd9cd5407802125",
-      "bytes": 13612,
+      "sha256": "8a095a3867b0c058730b320735f805adf99c4fb1dbd6b573e3d46fa32c4462f9",
+      "bytes": 13533,
       "kind": "template"
     },
     {
@@ -1690,8 +1690,8 @@
     {
       "id": "workflow_shared/Refine_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Refine_Sprint_Workflow.md",
-      "sha256": "27d837d21de1b20a3df095142267a8f5aab4f465a7f20bbe357a078a41273496",
-      "bytes": 17843,
+      "sha256": "8bbc4bee2df8ee2e69e91e87302c1b18705c5b5d22b5c99e0d7a4f6c9768b300",
+      "bytes": 17857,
       "kind": "template"
     },
     {
@@ -1753,8 +1753,8 @@
     {
       "id": "workflow_shared/Sprint_Workflow.md",
       "path": "assets/workflow_shared_Sprint_Workflow.md",
-      "sha256": "e129e8844cf6628c3697e565cef3d0b28eb75bad3561fb412259a705895a6592",
-      "bytes": 20698,
+      "sha256": "c91c0e044f99acd9420ecb48cdb15dc36526ebde413bf4e8de5491e71ea9d8d4",
+      "bytes": 20713,
       "kind": "template"
     },
     {
@@ -2516,8 +2516,8 @@
     {
       "id": "Workflow_Guide",
       "path": "assets/Workflow_Guide",
-      "sha256": "5dd0bd073286d4e25cd359eeed17e1d4742eb4fc5babe3693f559ff7e19067f9",
-      "bytes": 8449,
+      "sha256": "ca11fc781dcad885b64fc4bfa0a4a0351b72beb6dfdccadc2eeea18e0810d6f4",
+      "bytes": 8663,
       "kind": "template"
     },
     {

@@ -16,7 +16,7 @@ This project uses the selected provider as an AI Scrum team. Workflows are comma
 
 ```
 1. create stories       ← Create new stories in the backlog
-2. plan next sprint     ← Assign backlog stories to a sprint, create sprint plan (PO + TL)
+2. plan next sprint     ← Assign backlog stories to the next sprint (PO)
 3. refine sprint        ← Raise and resolve questions before work starts
 4. continue sprint      ← Execute all ready stories (implement → review → QA → close)
 ```
@@ -47,8 +47,8 @@ Step 1 — create stories
          they are saved to the backlog as GitHub Issues.
 
 Step 2 — plan next sprint [feature-name]
-         PO verifies current sprint is done, then PO + TL assign backlog stories
-         to the next sprint and create the sprint plan.
+         PO verifies current sprint is done, then assigns backlog stories
+         to the next sprint by sprint-N label.
 
 Step 3 — refine sprint
          Developer, TL, and QA review each planned story and post any questions
