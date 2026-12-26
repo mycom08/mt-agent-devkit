@@ -55,7 +55,4 @@ Writing rules:
 
 ## Version
 
-**Version:** 1.2 — Added §7, the requirement spec format (ST-000245).
-**Previous:** 1.1 — §1 points to `pre-pr-gate`, the stricter gate (ST-000308).
-**Previous:** 1.0 — Split out of `Business_Analyst_Rules.md` (now `_Bootstrap.md`) §2, unchanged content, renumbered §1.
-**Created:** 2026-08-25
+**Version:** 1.2

@@ -17,8 +17,8 @@
     {
       "id": "rules/Agent_Common_Bootstrap.md",
       "path": "assets/rules_Agent_Common_Bootstrap.md",
-      "sha256": "385b94cfb59289df06076054b5e122126f8718b8701ca57aedb64788a5b3fa5f",
-      "bytes": 19355,
+      "sha256": "2df656f3230790447d2ae480c045d4a8313579a7eb0200a0f58f303305fb6c11",
+      "bytes": 19303,
       "kind": "template"
     },
     {
@@ -45,8 +45,8 @@
     {
       "id": "rules/Agent_Common_Read_On_Demand.md",
       "path": "assets/rules_Agent_Common_Read_On_Demand.md",
-      "sha256": "9d63cf2f3f66b9311e7d91e4e363aeb850bc5ee8e9bcc5096e3639b431ddbba3",
-      "bytes": 11880,
+      "sha256": "e468f52bf3deee3d6b3f1ce2a804eca9576df7d0e125f416055a0efcf970d9fa",
+      "bytes": 10689,
       "kind": "template"
     },
     {
@@ -87,8 +87,8 @@
     {
       "id": "rules/Audit_Rules.md",
       "path": "assets/rules_Audit_Rules.md",
-      "sha256": "0e9ce877ddfbd4d93698d980733b5a463145dca43ff074817f3e07c44d21874c",
-      "bytes": 5407,
+      "sha256": "2a2082c40c1051b8f1cf2ad25421b4635db61fecf204e49a671dff51050d2b3a",
+      "bytes": 5080,
       "kind": "template"
     },
     {
@@ -101,22 +101,22 @@
     {
       "id": "rules/Business_Analyst_Rules.md",
       "path": "assets/rules_Business_Analyst_Rules.md",
-      "sha256": "56502820dd54aaac3dd428846143a0fd364257cd8466b3cd9e6b885eb0d62827",
-      "bytes": 4091,
+      "sha256": "043870ae53a2b85cbf608f688e770e44096775c60189cfd534abb55bda58a871",
+      "bytes": 4015,
       "kind": "template"
     },
     {
       "id": "rules/CICD_Validation_Guide.md",
       "path": "assets/rules_CICD_Validation_Guide.md",
-      "sha256": "186e034f6098640baf50d4ba59b32d4f19d769afaf116e3554b76356cd8ff4e6",
-      "bytes": 7388,
+      "sha256": "3e299521edb118b6c5fc849bc6f043d97822fe06be279426aa4e34a4c90f9899",
+      "bytes": 7049,
       "kind": "template"
     },
     {
       "id": "rules/Logging_Standard.md",
       "path": "assets/rules_Logging_Standard.md",
-      "sha256": "329c03f823dd24c7373343b4a66ee693ecfe59428a85f40444b810a9bdd171c5",
-      "bytes": 4537,
+      "sha256": "56de4eb0861f890b62b327453e3723174ec13d0eba3910cdb3d505fec9af0160",
+      "bytes": 4392,
       "kind": "template"
     },
     {
@@ -136,8 +136,8 @@
     {
       "id": "rules/Story_Standard.md",
       "path": "assets/rules_Story_Standard.md",
-      "sha256": "dc347d508c88c10c43a4566bfcb3b9c521d4c6fd03570570458031e01ea87dc4",
-      "bytes": 32613,
+      "sha256": "4a4a6e9e23d99a5c9aea0b74e09e83c4ea28a06e7c9064f8a5e84eaeb9149a3d",
+      "bytes": 31390,
       "kind": "template"
     },
     {
@@ -150,15 +150,15 @@
     {
       "id": "rules/UI_Prototype_Rules.md",
       "path": "assets/rules_UI_Prototype_Rules.md",
-      "sha256": "9b1c38da401fc66bd3579d11b82e4dd47dc5a695a634d5712b2339aa2d97a389",
-      "bytes": 4974,
+      "sha256": "2de0ab59b66962e7bccb1e0c6419acac6449ac72d1553eb6f1c0bbc213210c3e",
+      "bytes": 4930,
       "kind": "template"
     },
     {
       "id": "rules/UI_UX_Designer_Rules.md",
       "path": "assets/rules_UI_UX_Designer_Rules.md",
-      "sha256": "023f8a3f1dbd99c29e095eff89c17b78d7d1401f17fbdd24f1cc05c097c452e2",
-      "bytes": 8984,
+      "sha256": "0653146d87828a4da378d1bfabe8e9a5010d1f9adff8bf7d5fff32490df80707",
+      "bytes": 8818,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "b8584ea52f7837aa6fb2b53a24da4fe032af48975b1786f2123dc781fafa93ab",
-      "bytes": 58043,
+      "sha256": "14eb6bc6ccfc19293b489eaa14e9935b331fd6cb373c5d1eab13b88c49c26ff0",
+      "bytes": 57693,
       "kind": "template"
     },
     {

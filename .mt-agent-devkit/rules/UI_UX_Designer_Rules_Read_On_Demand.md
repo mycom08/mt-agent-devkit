@@ -21,6 +21,4 @@ The rule is `raise-question` §5 (`.mt-agent-devkit/skills/raise-question/SKILL.
 
 ## Version
 
-**Version:** 1.1 — §1 and §2 point to `raise-question` §3 and §5 (ST-000308).
-**Previous:** 1.0 — Split out of `UI_UX_Designer_Rules.md` (now `_Bootstrap.md`) §2's two conditional sub-blocks, unchanged content, renumbered §1/§2.
-**Created:** 2026-08-25
+**Version:** 1.1

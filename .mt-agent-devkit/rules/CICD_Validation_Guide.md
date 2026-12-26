@@ -153,6 +153,4 @@ Either commit the path, add it to the check's known-runtime-path allowlist, or s
 
 ## Version
 
-**Version:** 1.4 — Step 0 pre-check added: skip the `ci-validation` push when the workflow's `pull_request` trigger already covers the change — the PR's own run is the validation run  
-**Previous:** 1.3 — New exception added: a new check's first red run genuinely catching a defect is an expected, acceptable gate outcome  
-**Created:** 2026-06-16
+**Version:** 1.4
