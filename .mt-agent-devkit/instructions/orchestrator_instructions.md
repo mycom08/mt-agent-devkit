@@ -145,7 +145,7 @@ Technical Lead, QA, Product Owner, Business Analyst, UI/UX Designer):
 
 **Why the `Session:` field matters.** Spawn-vs-resume is the largest single cost lever you have — a resumed
 round skips all pre-work reads and re-establishes no context, and has measured several times cheaper per
-step than a cold spawn. `CLAUDE.md`'s resume-over-spawn rule depends on it; this field is what makes it
+step than a cold spawn. The "Session reuse" rule in `Sprint_Workflow.md` depends on it; this field is what makes it
 verifiable rather than assumed.
 
 ### What you do after the agent completes
@@ -222,7 +222,7 @@ These are the devkit's own workflows. The devkit also runs its own sprint workfl
 | `report project status` | `status report` | Read-only report of sprint, work in flight, problems and roadmap |
 | `init project [path]` | `init project` | Scaffold a complete AI Scrum team setup into a target project (prompts for mode) |
 | `update project [path]` | `update project` | Apply latest local devkit templates to an already-initialized target project (same logic as `sync devkit` but uses local files) |
-| `build software <idea>` | — | End-to-end workflow: analyze idea, plan repo structure, split docs per repo, initialise repos, and wire the AI Scrum team (Stages 1–3 available; Stages 4–5 in a future release) |
+| `build software <idea>` | — | End-to-end workflow: analyze idea, plan repo structure, split docs per repo, initialise repos, and wire the AI Scrum team |
 | `apply retros [label]` | `process retros` | Scan community retro contribution Issues (label `retro:contribution`), prioritise the signals, let you pick which to apply, edit the templates, and fold the batch into the current unreleased version's `changes.json` entry |
 | `audit agent files` | — | Scan the devkit's own agent instruction/rules/workflow corpus for cross-file duplication, contradictions, and dead references (Tier A detection only); write a timestamped report and apply only user-approved findings on a dedicated branch |
 
@@ -291,40 +291,15 @@ Output is written to `/result/analyst/`. Start with `summary.md`.
 
 ### What `init project` produces
 
-Scaffolds these files into the target project. The exact structure depends on the selected mode.
+Both modes install these into the target project:
 
-**GitHub mode:**
-```
-<project>/
-├── CLAUDE.md                          ← Mode: github + sprint workflow commands
-├── .gitignore                         ← .claude/agents/tmp/ + /result/ added
-└── .claude/agents/
-    ├── context/Project_Priming_Bootstrap.md
-    ├── instructions/                  ← 5 agent instruction files
-    ├── rules/                         ← Story standard + per-role rules
-    ├── memory/                        ← Blank agent memory files (5 files)
-    ├── working-record/                ← Blank working records (5 files)
-    └── workflows/                     ← Sprint workflow files
-```
+- `CLAUDE.md` and `AGENTS.md`: the entry files. `CLAUDE.md` serves Claude; `AGENTS.md` serves Antigravity and Codex.
+- `.mt-agent-devkit/`: the shared agent instructions, rules, skills, workflows, scripts, contracts and context.
+- `.claude/`, `.antigravity/`, `.codex/`: one folder per selected provider, holding its harness adapter, discovery files and runtime state.
+- `docs/`: project documents.
+- `.gitignore`: github mode ignores each provider's runtime state. Strict mode ignores `.mt-agent-devkit/` and every selected provider folder, so all agent data stays local.
 
-**Strict mode:**
-```
-<project>/
-├── CLAUDE.md                          ← Mode: strict + sprint workflow commands
-├── .gitignore                         ← .claude/agents/ (entire folder) + /result/ added
-└── .claude/agents/                    ← entirely gitignored
-    ├── context/Project_Priming_Bootstrap.md
-    ├── instructions/                  ← 5 agent instruction files
-    ├── rules/                         ← Story standard + per-role rules + Strict_Mode_Story_Guide.md
-    ├── memory/                        ← Blank agent memory files (5 files)
-    ├── working-record/                ← Blank working records (5 files)
-    ├── workflows/                     ← Sprint workflow files
-    └── docs/                          ← All agent-generated data (stories, reviews, sprints)
-        ├── stories/                   ← ST-XXXXXX.md files
-        ├── sprints/                   ← Sprint overview files
-        ├── reviews/                   ← Local review-record files (replaces PRs)
-        └── story_counter.txt          ← Auto-increment ID counter (starts at 0)
-```
+The installer's full file list is `.mt-agent-devkit/distribution/phase2/bundle/deployment.json`.
 
 ---
 
@@ -337,6 +312,7 @@ Scaffolds these files into the target project. The exact structure depends on th
 | QA | Acceptance validation, test scenarios, regression suite |
 | Product Owner | Backlog, story AC, sprint planning, story closure |
 | Business Analyst | Requirements elicitation, spec writing |
+| UI/UX Designer | Runnable prototypes from wireframes or stories |
 
 ---
 
@@ -385,7 +361,7 @@ End-to-end workflow that takes a software idea from raw description through to i
 - **Stage 1** — Runs the full Analyst workflow; produces all analyst documents in `/result/analyst/`
 - **Stage 2** — Orchestrator reads `architecture.md` and produces `/result/build/repo_structure.md` (repo decision + table)
 - **Stage 3** — Parallel agents split `implementation_roadmap.md` and `architecture.md` per repo; full summary docs copied to all repos
-- **Stages 4–5** — Repo initialisation and Scrum team wiring (implemented in ST-000003)
+- **Stages 4–5** — Repo initialisation and Scrum team wiring
 
 Pipeline state is stored in `{COMMAND_ROOT}/tmp/build_software_state.md`. Running `build software` when the state file exists automatically resumes from the last completed stage.
 
@@ -411,7 +387,7 @@ Read `.mt-agent-devkit/workflows/commands/Apply_Retros_Workflow.md` for the comp
 
 Trigger: user says **"audit agent files"**
 
-Devkit-internal maintainer workflow that scans the devkit's own agent instruction/rules/workflow corpus (`.claude/agents/templates/`, `.mt-agent-devkit/workflows/commands/`, `.mt-agent-devkit/`) for Tier A findings only: cross-file duplication (byte-identical and role-parallel), contradictions, and dead or orphaned references. Spawns a general-purpose subagent to perform the scan so the corpus text never enters the orchestrator's own context. Writes a single timestamped report and applies **only** user-approved findings — per-finding approval, never a whole-report accept — on a dedicated branch with a git-diff-scoped revert path.
+Devkit-internal maintainer workflow that scans the devkit's own agent instruction/rules/workflow corpus (`.mt-agent-devkit/`, including the active target templates, and `.claude/agents/workflows/`) for Tier A findings only: cross-file duplication (byte-identical and role-parallel), contradictions, and dead or orphaned references. Spawns a general-purpose subagent to perform the scan so the corpus text never enters the orchestrator's own context. Writes a single timestamped report and applies **only** user-approved findings — per-finding approval, never a whole-report accept — on a dedicated branch with a git-diff-scoped revert path.
 
 **Not an agent role.** There is no `auditor_instructions.md` and no roster entry — this workflow is reached purely through this trigger row, the same pattern `apply retros` already uses.
 

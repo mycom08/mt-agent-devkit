@@ -59,7 +59,7 @@ For complex changes (new workflow stage, major template restructure, new devkit 
 |---------|-------------|
 | `init project [path]` | Scaffolds the AI Scrum team into a target project |
 | `update project [path]` | Applies current local templates to an already-initialized project |
-| `build software <idea>` | Analyzes an idea, plans the repo structure and wires the team (Stages 1–3) |
+| `build software <idea>` | Analyzes an idea, plans the repo structure and wires the team (Stages 1–5) |
 | `apply retros [label]` | Applies community retro contributions to the templates |
 | `audit agent files` | Audits the devkit's own agent files for duplication, contradictions and dead references |
 | `workflow help` | Shows this devkit's available commands |

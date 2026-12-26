@@ -145,7 +145,7 @@ With the pinned setting `false`, skip this stage: Stage 3 and the All-Clear Shor
 5. **Workflow review:** read `Observations:` from the state file
    - If **non-empty**: present each observation as a proposed improvement to the user; apply approved changes to this workflow file
    - If **empty**: no action needed
-6. Orchestrator deletes `{{AGENT_DIR_PREFIX}}/agents/tmp/refine_pipeline_state.md`, then deletes any remaining files in `{{AGENT_DIR_PREFIX}}/agents/tmp/` with `rm {{AGENT_DIR_PREFIX}}/agents/tmp/*.md`
+6. Orchestrator deletes `{{AGENT_DIR_PREFIX}}/agents/tmp/refine_pipeline_state.md` and the temporary files this workflow created, each by its literal path; other workflows' state files stay
 
 ---
 
