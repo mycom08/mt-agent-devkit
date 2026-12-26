@@ -10,7 +10,7 @@ This document lists the structural parts of the internal harness, why each one w
 
 ## Summary
 
-- Most of the structure answers a real incident and should stay. Safety boundaries are not proposed for testing.
+- Most of the structure answers a real incident and should stay. No safety boundary is proposed for removal. Experiment A changes only how the state file and session IDs are written (rows 7.1 and 7.7); what they must contain is protected.
 - The parts most worth simplifying are **bookkeeping** (state, telemetry and retro records) and **read manifests**. Each accounts for at most about a tenth of total cost.
 - Resuming an idle worker is the other large cost. [#213](https://github.com/mycom08/mt-agent-devkit/issues/213) already covers it, but its 50-minute limit does not match our data: worker caches expire after 5 minutes.
 - **The story's suggested first experiment, re-reading skills, would save almost nothing.** Repeat reads cost at most $0.0032 per worker session.
@@ -54,14 +54,15 @@ Paths are relative to `.mt-agent-devkit/`. "Pipeline" means `workflows/Shared_Pi
 
 | # | Part | Original reason | Class | Proposal |
 |---|---|---|---|---|
-| 2.1 | Separate implementer, reviewer and QA identities | Original design | Safety | Keep |
-| 2.2 | Resume an existing worker for fix rounds | Original design; #213 proposes a limit | Workaround (saves re-reading) | Make conditional on idle time, in #213 (experiment E) |
+| 2.1 | The implementer is never the one who checks the work | Original design | Safety | Keep |
+| 2.2 | Resume an existing worker for fix rounds | Original design; #213 proposes a limit | Workaround (saves re-reading) | Make conditional on idle time, in #213. Experiment E covers reviewers only |
 | 2.3 | Mid-implementation consultation loop | June 2026 (`d7002dd`), no issue found | Quality | Keep. It costs nothing when unused |
 | 2.4 | Scope-Change Escalation to the user | #291, #292 | Safety | Keep |
 | 2.5 | Task ownership and no extra test workers | #270: the orchestrator took over validation owned by a role | Safety for independence | Keep |
 | 2.6 | Bounded resume packet with changes only | #211 | Workaround | Keep. Experiment E uses it for a fresh worker too |
 | 2.7 | Report of at most 5 bullets | Original design; #56 covers token conventions in general | Workaround | Keep. It is one short line and limits orchestrator context |
 | 2.8 | Model and effort choice per role | #12, #322 | Quality | Keep. #204 and #408 track open points |
+| 2.9 | Reviewer and QA are two separate workers | Original design | Quality | Keep. Make conditional for low-risk stories only if experiment C passes (row 1.8) |
 
 ## 3. Review and QA gates
 
@@ -71,7 +72,7 @@ Paths are relative to `.mt-agent-devkit/`. "Pipeline" means `workflows/Shared_Pi
 | 3.2 | Credential gate | #48: an analogy replaced a real check | Safety | Keep |
 | 3.3 | Reviewer Gate: CI finished, not failed, actually ran | #47, #50, #52 | Safety | Keep |
 | 3.4 | `Approved-SHA` and `Test-Doc-Review` | #186, #273 | Safety | Keep |
-| 3.5 | Reviewer checklists (`pr-review`, `tl-review`) | Added item by item from retros | Quality | Test a goal-based rewrite (experiment D), except the gate items in rows 3.1 to 3.4 |
+| 3.5 | Reviewer checklists (`pr-review`, `tl-review`) | Added item by item from retros | Quality | Test a goal-based rewrite of three items (experiment D). The gate items in rows 3.1 to 3.4, and any item without a seeded defect, stay as they are |
 | 3.6 | QA test scenario document before testing | Original design | Quality | Make conditional. It is already skipped for two story types; decide after experiment C |
 | 3.7 | QA regression check and suites | Original design | Quality | Keep. It caught the ST-000378 defect |
 | 3.8 | Pre-PR gate | Original design, extended by #183 | Quality | Keep. #241 covers running the full CI suite once |
@@ -86,7 +87,7 @@ Paths are relative to `.mt-agent-devkit/`. "Pipeline" means `workflows/Shared_Pi
 | 4.2 | Generated manifest with digests, coverage and validation | #254 | Workaround | Simplify to a generated list of paths (experiment B) |
 | 4.3 | Receipts and `attest` | #254 | Workaround | Test removal, inside experiment B. Workers called `attest` 0 times in 118 sessions |
 | 4.4 | `extend` for later triggers | #254, #264 | Workaround | Test removal, inside experiment B. Used once. Skills now load at the point of use |
-| 4.5 | Worker Entry Read Contract: adapter first, native reader | #227 (`b05ba91`) | Workaround | Simplify: one short line in the assignment. 65 of 66 workers with a manifest opened every listed file |
+| 4.5 | Worker Entry Read Contract: adapter first, native reader | #227 (`b05ba91`) | Workaround | Keep for now. 65 of 66 workers with a manifest opened every listed file, so a shorter text may be enough, but no planned experiment tests that |
 | 4.6 | `Agent_Common_Core.md` | #264 | Workaround | No provider is routed to it today. Decide in the experiment B follow-up whether to use it or remove it |
 
 ## 5. Forced re-reads
@@ -102,7 +103,7 @@ Paths are relative to `.mt-agent-devkit/`. "Pipeline" means `workflows/Shared_Pi
 
 | # | Part | Original reason | Class | Proposal |
 |---|---|---|---|---|
-| 6.1 | Orchestrator Observation Checks after every stage | In the first scaffold (`dd6c58f`); no incident found | Workaround | Simplify: a script can check labels, state fields and session IDs (experiment A) |
+| 6.1 | Orchestrator Observation Checks after every stage | In the first scaffold (`dd6c58f`); no incident found | Workaround | Simplify: a script can check labels, state fields, session IDs, telemetry and retro records (experiment A). The other items stay manual |
 | 6.2 | Commenter gate and 150 to 200 word limit | #106, #107 | Quality | Simplify: #257 added a hook, so remove only the reminders that the hook enforces |
 | 6.3 | Commit message and PR form reminders | #377, #378 (hooks) | Quality | Same as 6.2 |
 | 6.4 | Deletion plan before removing files | June 2026 (`f5a2ba4`), no issue found | Safety | Keep |
@@ -188,7 +189,7 @@ These are ceilings, not expected savings. A request that did several things had 
 ### Idle workers
 
 - All worker cache writes used a 5-minute lifetime. Claude Code's [documentation](https://code.claude.com/docs/en/prompt-caching) says that is the default for subagents.
-- 53 of 109 resumes had to write most of the context again. This cost about $25.60 more than reading it from the cache.
+- 53 of 109 resumes had to write most of the context again. This cost about $25.60 more than reading it from the cache. About half of that was in Technical Lead sessions, 40% in Developer sessions and 10% in QA sessions.
 - A one-hour lifetime can be set, but it makes every write dearer. Applied to all 118 sessions it would have cost **more**: about $137 instead of $127. It pays only for workers that are later resumed.
 
 ### What review and QA found
@@ -204,7 +205,7 @@ In 31 stories of sprints 12 to 18:
 | ST-000377 | The hook misread text containing backticks, `$1` and `$@` |
 | ST-000378 | The new hook blocked a commit format that a workflow requires |
 
-- Defects also passed both checks, for example the open issue #387.
+- Defects also passed both checks. One example is ST-000398: the hook added by ST-000378 showed a needless notice at session start in projects that manage their own hooks. It was found after the release.
 
 QA found these by searching wider and trying unusual input. The second check is therefore useful for scripts, hooks and rules that exist in several files.
 
