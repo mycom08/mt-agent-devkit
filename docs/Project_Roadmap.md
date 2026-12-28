@@ -8,6 +8,7 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Now
 
+- Harness simplification follow-ups: deferred prompt audit findings and one-command pipeline bookkeeping — [docs/feature/harness-simplification/](feature/harness-simplification/)
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
 
 ## Next
