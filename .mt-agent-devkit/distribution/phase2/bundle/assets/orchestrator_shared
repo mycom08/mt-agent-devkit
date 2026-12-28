@@ -86,7 +86,7 @@ When any spawned agent completes and returns to the orchestrator, it **must** li
 4. Any blockers or open items
 5. Next action required (if any)
 
-Detailed activity logs go in the agent's Working Record — not in the orchestrator message. The orchestrator relays a brief status update to the user after each stage.
+Detail goes on the story or PR, not in the orchestrator message. The orchestrator relays a brief status update to the user after each stage.
 
 ---
 

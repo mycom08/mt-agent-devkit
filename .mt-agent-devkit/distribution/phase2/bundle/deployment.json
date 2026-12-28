@@ -122,8 +122,8 @@
     {
       "id": "rules/Retro_Rules.md",
       "path": "assets/rules_Retro_Rules.md",
-      "sha256": "89ed012d90aab29cebf6c0ffa57d06e2155368bac7a2d35a8f6c2730239a4e8b",
-      "bytes": 6696,
+      "sha256": "96d85f913e76f776681a5ba0aae5ccc61b7022fe27ef21c596ae6ab877e45578",
+      "bytes": 6674,
       "kind": "template"
     },
     {
@@ -143,8 +143,8 @@
     {
       "id": "rules/Strict_Mode_Story_Guide.md",
       "path": "assets/rules_Strict_Mode_Story_Guide.md",
-      "sha256": "1d5ae41877d46506c888e0fe568cb0f1a0485b842a20c78789332ba3b8de8044",
-      "bytes": 9490,
+      "sha256": "5dda716d1fb3fa0e5f699caad646a16448ae0648544ec228bc81a01052621b15",
+      "bytes": 9501,
       "kind": "template"
     },
     {
@@ -1795,8 +1795,8 @@
     {
       "id": "orchestrator_shared",
       "path": "assets/orchestrator_shared",
-      "sha256": "8cd73546c492478215e0033913b2515b84b35081773a62cbf79353b319ee7726",
-      "bytes": 16117,
+      "sha256": "a5eff40035bd2f3efb83c2ae0c304770a8e4ebc57808f87ad3be48df396943c0",
+      "bytes": 16089,
       "kind": "template"
     },
     {

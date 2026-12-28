@@ -90,7 +90,7 @@ When any spawned agent completes and returns to the orchestrator, it **must** li
 4. Any blockers or open items
 5. Next action required (if any)
 
-Detailed activity logs go in the agent's Working Record — not in the orchestrator message. The orchestrator relays a brief status update to the user after each stage.
+Detail goes on the story or PR, not in the orchestrator message. The orchestrator relays a brief status update to the user after each stage.
 
 **Agent observations (optional):** After the 5 bullets, an agent may append an `**Observations:**` section listing any workflow friction it encountered — unclear instructions, gaps in the rules, edge cases not covered. One line per item. The orchestrator appends each observation to the `Observations:` field in the pipeline state file, prefixed with the agent role (e.g., `[Developer] <observation>`). Agents should only report genuine friction, not commentary on their own work.
 

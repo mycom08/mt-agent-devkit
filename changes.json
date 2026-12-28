@@ -28,7 +28,7 @@
       ".mt-agent-devkit/distribution/phase2/templates/skills/tl-review/SKILL_template.md": "[ST-000273] Approval includes the Test-Doc-Review line.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/project-docs/SKILL_template.md": "[ST-000273] Test scenario documents need no index row.",
       ".mt-agent-devkit/distribution/phase2/templates/context/Document_Index_template.md": "[ST-000273] No per-story row for test scenario documents.",
-      ".mt-agent-devkit/distribution/phase2/templates/rules/Strict_Mode_Story_Guide_template.md": "[ST-000273] Review record carries approval fields; merge runs the gate.",
+      ".mt-agent-devkit/distribution/phase2/templates/rules/Strict_Mode_Story_Guide_template.md": "[ST-000273] Review record carries approval fields; merge runs the gate. [ST-000424] Comment detail no longer goes to the Working Record.",
       ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Refine_Sprint_Workflow_Shared_template.md": "[ST-000416] Cleanup deletes only this workflow's own temporary files. [ST-000424] Working Record written only for unfinished work or clearing entries.",
       ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Sprint_Workflow_Shared_template.md": "[ST-000416] Sprint cleanup deletes only this workflow's own temporary files.",
       ".mt-agent-devkit/distribution/phase2/templates/rules/Agent_Common_Core_template.md": "[ST-000416] Removed the stale Developer rules files citation. [ST-000424] Working Record written only for unfinished work or clearing entries.",
@@ -46,7 +46,7 @@
       ".mt-agent-devkit/distribution/phase2/templates/instructions/technical_lead_instructions_template.md": "[ST-000424] Re-load a skill only if changed or out of context. Working Record written only for unfinished work or clearing entries.",
       ".mt-agent-devkit/distribution/phase2/templates/instructions/ui_ux_designer_instructions_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries. Record triggers match the write rule.",
       ".mt-agent-devkit/distribution/phase2/templates/rules/Agent_Common_Working_Record_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries.",
-      ".mt-agent-devkit/distribution/phase2/templates/shared/orchestrator_instructions_shared_template.md": "[ST-000424] Re-load a skill only if changed or out of context. Working Record written only for unfinished work or clearing entries.",
+      ".mt-agent-devkit/distribution/phase2/templates/shared/orchestrator_instructions_shared_template.md": "[ST-000424] Re-load a skill only if changed or out of context. Working Record written only for unfinished work or clearing entries. Completion detail goes on the story or PR.",
       ".mt-agent-devkit/distribution/phase2/templates/shared/workflows/Plan_Sprint_Workflow_Shared_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/comment/SKILL_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/dev-implement/SKILL_template.md": "[ST-000424] Re-load a skill only if changed or out of context.",
@@ -56,7 +56,8 @@
       ".mt-agent-devkit/distribution/phase2/templates/skills/po-plan-sprint/SKILL_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/pre-work/SKILL_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries.",
       ".mt-agent-devkit/distribution/phase2/templates/skills/working-record/SKILL_template.md": "[ST-000424] Working Record written only for unfinished work or clearing entries.",
-      ".mt-agent-devkit/contracts/Read_Manifest.md": "[ST-000424] Working Record triggers match the write rule."
+      ".mt-agent-devkit/contracts/Read_Manifest.md": "[ST-000424] Working Record triggers match the write rule.",
+      ".mt-agent-devkit/distribution/phase2/templates/rules/Retro_Rules_template.md": "[ST-000424] Working Record no longer cited as holding verification detail."
     },
     "deployment": {
       "schema_version": 1,

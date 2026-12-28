@@ -109,7 +109,7 @@ Renamed. Branch ready for QA.
 Rules:
 - Always append — never delete or overwrite existing comment entries
 - Include role name and ISO timestamp on the header line
-- Keep entries concise — details go in the agent's Working Record
+- Keep entries concise — point to the changed files and documents for detail
 - **Writing standard and Commenter gate:** the `comment` skill (`.mt-agent-devkit/skills/comment/SKILL.md`) applies unchanged to every entry, with "issue comment" read as "comment entry". Its single transcript carve-out covers PR approval comments only; strict mode has no PRs, so nothing is exempt here
 
 ---
