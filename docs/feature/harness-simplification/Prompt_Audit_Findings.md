@@ -4,7 +4,7 @@
 **Tracked by:** [ST-000414](https://github.com/mycom08/mt-agent-devkit/issues/414)
 **Audit date:** 2026-12-25, at commit `63d7c75` (0.1.62-SNAPSHOT)
 **Re-check:** 2026-12-25, at commit `a0ad161`. No audited file had changed since the audit.
-**Status:** All 17 findings confirmed and decided. The follow-up stories for the 13 to be fixed merged in sprint 18; findings 13 to 16 are tracked by ST-000424.
+**Status:** All 17 findings confirmed and decided. The follow-up stories for the 13 to be fixed merged in sprint 18; findings 13 to 16 merged in sprint 19 (ST-000424).
 
 A read-only audit looked for prompt text written for older models, instructions that contradict each other, and facts the repository has outgrown. ST-000414 re-checked every finding and recorded what happens to each one.
 
