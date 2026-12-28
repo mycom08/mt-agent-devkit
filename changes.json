@@ -7,6 +7,9 @@
     ],
     "removed": [],
     "descriptions": {
+      ".claude/harness/Provider_Adapter.md": "[ST-000425] Claude telemetry is recorded with the stage command, not the collector.",
+      ".antigravity/harness/Provider_Adapter.md": "[ST-000425] Antigravity stages are recorded with the stage command and reported counters.",
+      ".codex/harness/Provider_Adapter.md": "[ST-000425] Codex stages are recorded with the stage command and reported counters.",
       ".claude/agents/templates/workflows/Sync_Devkit_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
       ".claude/agents/templates/workflows/Sync_Devkit_Project_Workflow_template.md": "Compatible legacy sync bridge; shared payload declared separately.",
       ".mt-agent-devkit/distribution/phase2/templates/context/Project_Priming_template.md": "[ST-000093] Testing is set by the reviewer before merge; PO closes. [ST-000424] Working Record written only for unfinished work or clearing entries.",
