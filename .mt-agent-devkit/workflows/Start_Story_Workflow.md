@@ -42,6 +42,6 @@ The orchestrator runs the [Shared Pipeline Stages](Shared_Pipeline_Stages.md) fo
   4. Read `Sprint` from this story's state; append its story section to
      `{RUNTIME_ROOT}/retros/sprint_N_summary.md` (see Sprint_Workflow.md for format).
   5. Preserve the source retro and completion evidence; record reviewed sources so resumed reviews do not duplicate summary findings.
-  6. Delete the state file
+  6. Delete the state file, after `stage_transition.py check --gate final` is clear for this story
 
 > The pipeline state file format and write rules are defined in [Sprint_Workflow.md](Sprint_Workflow.md) — the same file is shared between Sprint and Start Story workflows.

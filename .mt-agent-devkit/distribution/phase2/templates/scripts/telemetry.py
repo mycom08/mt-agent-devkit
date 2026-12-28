@@ -57,6 +57,8 @@ OPTIONAL_FIELDS = (
 TELEMETRY_FIELDS = REQUIRED_FIELDS + OPTIONAL_FIELDS
 METADATA_FIELDS = tuple(field for field in REQUIRED_FIELDS if field not in {"schema_version", "usage_source", "unavailable_fields"}) + ("session_final_tokens",)
 USAGE_FIELDS = OPTIONAL_FIELDS[3:]
+# A time with no recorded evidence is null and listed in unavailable_fields.
+TIME_FIELDS = ("started_at", "ended_at", "duration_ms")
 # `orchestrator_inline` (additive schema-v1 value) marks a role activity the top-level
 # orchestrator performed inline, e.g. PO work under `po_execution: orchestrator`.
 # No worker transcript exists, so its rows always carry `usage_source: unavailable`.
@@ -184,19 +186,23 @@ def find_claude_agent_transcript(agent_id: str, project_root: Path,
     return transcript
 
 
+def validate_stage_times(values: dict[str, Any]) -> None:
+    started_at, ended_at = (None if values[field] is None else validate_utc_timestamp(field, values[field])
+                            for field in ("started_at", "ended_at"))
+    if started_at and ended_at and ended_at < started_at:
+        error("ended_at must not be earlier than started_at")
+
+
 def validate_metadata(metadata: dict[str, Any]) -> None:
     for field in ("run_id", "story_id", "stage", "model"):
         validate_text(field, metadata[field])
     metadata["role"] = normalize_role(metadata["role"])
     validate_enum("session_mode", metadata["session_mode"], ALLOWED_SESSION_MODES)
     validate_enum("completion_status", metadata["completion_status"], ALLOWED_COMPLETION_STATUSES)
-    started_at = validate_utc_timestamp("started_at", metadata["started_at"])
-    ended_at = validate_utc_timestamp("ended_at", metadata["ended_at"])
-    if ended_at < started_at:
-        error("ended_at must not be earlier than started_at")
+    validate_stage_times(metadata)
     validate_text("notes", metadata["notes"], allow_empty=True, max_length=280)
-    if not is_nonnegative_int(metadata.get("duration_ms")):
-        error("metadata duration_ms must be a non-negative integer")
+    if metadata.get("duration_ms") is not None and not is_nonnegative_int(metadata["duration_ms"]):
+        error("metadata duration_ms must be null or a non-negative integer")
     if "session_final_tokens" in metadata and (
         not is_nonnegative_int(metadata["session_final_tokens"])
     ):
@@ -560,7 +566,7 @@ def build_record(metadata: dict[str, Any], usage_source: str, measured: dict[str
     record["session_final_tokens"] = metadata.get("session_final_tokens")
     for field in OPTIONAL_FIELDS[1:]:
         record[field] = measured[field] if measured is not None else None
-    record["unavailable_fields"] = [field for field in OPTIONAL_FIELDS if record[field] is None]
+    record["unavailable_fields"] = [field for field in TIME_FIELDS + OPTIONAL_FIELDS if record[field] is None]
     record["notes"] = metadata["notes"]
     validate_record(record)
     return record
@@ -583,18 +589,15 @@ def validate_record(record: dict[str, Any]) -> None:
     validate_enum("session_mode", record["session_mode"], ALLOWED_SESSION_MODES)
     validate_enum("completion_status", record["completion_status"], ALLOWED_COMPLETION_STATUSES)
     validate_enum("usage_source", record["usage_source"], ALLOWED_USAGE_SOURCES)
-    started_at = validate_utc_timestamp("started_at", record["started_at"])
-    ended_at = validate_utc_timestamp("ended_at", record["ended_at"])
-    if ended_at < started_at:
-        error("ended_at must not be earlier than started_at")
+    validate_stage_times(record)
     validate_text("notes", record["notes"], allow_empty=True, max_length=280)
-    if not is_nonnegative_int(record["duration_ms"]):
-        error("duration_ms must be a non-negative integer")
+    if record["duration_ms"] is not None and not is_nonnegative_int(record["duration_ms"]):
+        error("duration_ms must be null or a non-negative integer")
     if not isinstance(record["unavailable_fields"], list):
         error("unavailable_fields must be an array")
-    expected_unavailable = [field for field in OPTIONAL_FIELDS if record[field] is None]
+    expected_unavailable = [field for field in TIME_FIELDS + OPTIONAL_FIELDS if record[field] is None]
     if record["unavailable_fields"] != expected_unavailable:
-        error("unavailable_fields must list every and only null optional field")
+        error("unavailable_fields must list every and only null time or optional field")
     for field in OPTIONAL_FIELDS:
         value = record[field]
         if value is not None and not is_nonnegative_int(value):
@@ -683,7 +686,7 @@ def measured_total(records: list[dict[str, Any]], field: str) -> dict[str, Any]:
 
 def summarize_group(records: list[dict[str, Any]]) -> dict[str, Any]:
     totals = {field: measured_total(records, field) for field in OPTIONAL_FIELDS[1:]}
-    totals["duration_ms"] = {"value": sum(record["duration_ms"] for record in records), "availability": "complete", "available_records": len(records), "records": len(records)}
+    totals["duration_ms"] = measured_total(records, "duration_ms")
     totals["missing_field_count"] = sum(len(record["unavailable_fields"]) for record in records)
     return totals
 

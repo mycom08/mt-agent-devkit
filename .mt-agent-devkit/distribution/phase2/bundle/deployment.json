@@ -17,15 +17,15 @@
     {
       "id": "rules/Agent_Common_Bootstrap.md",
       "path": "assets/rules_Agent_Common_Bootstrap.md",
-      "sha256": "9fa8238df1e706734b1525b259bff5a5cec26c4e49fe3bf8424e0fdebf46e803",
-      "bytes": 19468,
+      "sha256": "5cb180d5ab088a88e992d54886ae410d31ba6a4cd1bfa5dac6b2bc4295af4a75",
+      "bytes": 19442,
       "kind": "template"
     },
     {
       "id": "rules/Agent_Common_Core.md",
       "path": "assets/rules_Agent_Common_Core.md",
-      "sha256": "051b4e3e4050a15987f7140c72a3959ff1e9cf8896c09979262d150ee76c76e5",
-      "bytes": 13684,
+      "sha256": "2927557874da8c1365da80be5c30dd1cd4a8dbb138faffc373fa235374a8e73e",
+      "bytes": 13658,
       "kind": "template"
     },
     {
@@ -738,8 +738,8 @@
     {
       "id": "skills/retro",
       "path": "assets/skills_retro",
-      "sha256": "32cb52576ac2858528a899bcee199082180acb949093cb8a22cb3c63a3db97ec",
-      "bytes": 3995,
+      "sha256": "3eba55c9628162e250a9a4b279a7765f8ff21615373b4679af7664fa7a9c3145",
+      "bytes": 3981,
       "kind": "template"
     },
     {
@@ -766,8 +766,8 @@
     {
       "id": "skills/retro-contribution",
       "path": "assets/skills_retro-contribution",
-      "sha256": "30b820df4ac8deaff541dc783ff0300aea9f7cac74e12bbececf80e68bfa4805",
-      "bytes": 3506,
+      "sha256": "26abbee99e9d2564aab37be1367b27bb5cc8b7c672ed729d19929c3c0ebdb313",
+      "bytes": 3494,
       "kind": "template"
     },
     {
@@ -1690,8 +1690,8 @@
     {
       "id": "workflow_shared/Refine_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Refine_Sprint_Workflow.md",
-      "sha256": "fcfc4d7b22f4b59ded215787d951a44205413a89501b62e7f479a21c0c2a844a",
-      "bytes": 17857,
+      "sha256": "c23840e6968b38f8b73e8727471f83cb861a66ecf34025088fed2c666fe5fef1",
+      "bytes": 18254,
       "kind": "template"
     },
     {
@@ -1711,8 +1711,8 @@
     {
       "id": "workflow_shared/Resume_Story_Workflow.md",
       "path": "assets/workflow_shared_Resume_Story_Workflow.md",
-      "sha256": "c4a06c6907d2989f567f77d679f6778fcfbb1f3b585b59ee1ef50c023871df5e",
-      "bytes": 3128,
+      "sha256": "3c8a225ffb2075ed2d9b59e9498697171586d60bb7bea4b16796ea2ac6bd82b9",
+      "bytes": 3333,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "100fbbc4f88f52e87aa0e2da2fb54f25a0aa49461d1d48e27e7d2102a69cd464",
-      "bytes": 57718,
+      "sha256": "900019f54ac772837ad975239fdc8152872e83e13a64616dbdb55df9a839fce6",
+      "bytes": 58090,
       "kind": "template"
     },
     {
@@ -1753,8 +1753,8 @@
     {
       "id": "workflow_shared/Sprint_Workflow.md",
       "path": "assets/workflow_shared_Sprint_Workflow.md",
-      "sha256": "c91c0e044f99acd9420ecb48cdb15dc36526ebde413bf4e8de5491e71ea9d8d4",
-      "bytes": 20713,
+      "sha256": "dcf01ecf4fc90ccb7b7615008d9ae64d6c3d2906d1fb83199bd0c40034d9e58b",
+      "bytes": 20724,
       "kind": "template"
     },
     {
@@ -1774,8 +1774,8 @@
     {
       "id": "workflow_shared/Start_Story_Workflow.md",
       "path": "assets/workflow_shared_Start_Story_Workflow.md",
-      "sha256": "6e9ce75dc155862b011d8d3db37380c15cc794e53e977c9cc507cd6331c6502a",
-      "bytes": 4582,
+      "sha256": "930cfeb54c017dae15b77cdd60ab04591949f240b89776a9c900a57bbb5f9e73",
+      "bytes": 4654,
       "kind": "template"
     },
     {
@@ -1795,8 +1795,8 @@
     {
       "id": "orchestrator_shared",
       "path": "assets/orchestrator_shared",
-      "sha256": "a5eff40035bd2f3efb83c2ae0c304770a8e4ebc57808f87ad3be48df396943c0",
-      "bytes": 16089,
+      "sha256": "801fa89b666bf6aef52c0d17e2ae836047b08550d47170210ae697ac02443a5b",
+      "bytes": 16157,
       "kind": "template"
     },
     {
@@ -1849,10 +1849,17 @@
       "kind": "script"
     },
     {
+      "id": "scripts/stage_transition.py",
+      "path": "assets/scripts_stage_transition.py",
+      "sha256": "334b666d5274d07637bcaa7fb6c4176cd39ed3dd0be84ea7a6f9a012c5e4f4c7",
+      "bytes": 27645,
+      "kind": "script"
+    },
+    {
       "id": "scripts/telemetry.py",
       "path": "assets/scripts_telemetry.py",
-      "sha256": "a8f3f5a5bba1606357fb61456557e95a8e36dcee208a68b2b5091dd6beddb809",
-      "bytes": 44955,
+      "sha256": "431d873f9383cd870754e8cadb514e6a7ce643eec4daef0f40ab8a60fe5e853f",
+      "bytes": 45054,
       "kind": "script"
     },
     {
@@ -1963,8 +1970,8 @@
     {
       "id": "claude/Provider_Adapter.md",
       "path": "assets/claude_Provider_Adapter.md",
-      "sha256": "09058ac18108c84d8c13075ad570616747a1f81da037821fa776989065d56af1",
-      "bytes": 7048,
+      "sha256": "3537622d43363b57e451d8c008e7d506191d3733cc785eb7e0fac81718f74f8f",
+      "bytes": 5924,
       "kind": "adapter"
     },
     {
@@ -2166,8 +2173,8 @@
     {
       "id": "antigravity/Provider_Adapter.md",
       "path": "assets/antigravity_Provider_Adapter.md",
-      "sha256": "b780385ffee1db3746055150c6fc68772ea91ad9c47ecbf0a095c4162bef67f5",
-      "bytes": 4213,
+      "sha256": "58df3ef81f57789df13f5fc4a8a51da3b2a2dca7415cb9e299a9793fabfc4763",
+      "bytes": 4216,
       "kind": "adapter"
     },
     {
@@ -2313,8 +2320,8 @@
     {
       "id": "codex/Provider_Adapter.md",
       "path": "assets/codex_Provider_Adapter.md",
-      "sha256": "c3224e674693c1269766d9b1fffb4fcb0e5abb968a60f859409a6c0caea47c68",
-      "bytes": 5119,
+      "sha256": "e83b0db15a826265d33d62d7af52f243538d7c5886a1827509b8a5f0b82f9d47",
+      "bytes": 5123,
       "kind": "adapter"
     },
     {
@@ -8619,6 +8626,32 @@
         "scripts/retro_completion.py"
       ],
       "destination": ".mt-agent-devkit/scripts/retro_completion.py",
+      "owner": "shared",
+      "ownership": "managed",
+      "profiles": [
+        "repo",
+        "project_root"
+      ],
+      "modes": [
+        "github",
+        "strict"
+      ],
+      "providers": [
+        "claude",
+        "antigravity",
+        "codex"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "content",
+      "required": true
+    },
+    {
+      "id": "scripts/stage_transition.py",
+      "sources": [
+        "scripts/stage_transition.py"
+      ],
+      "destination": ".mt-agent-devkit/scripts/stage_transition.py",
       "owner": "shared",
       "ownership": "managed",
       "profiles": [
@@ -15616,6 +15649,166 @@
       "required": false
     },
     {
+      "id": "retire/claude/repo/github/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".claude/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/claude/repo/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".claude/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "strict"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/claude/project_root/github/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".claude/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "project_root"
+      ],
+      "modes": [
+        "github"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/claude/project_root/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".claude/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "project_root"
+      ],
+      "modes": [
+        "strict"
+      ],
+      "providers": [
+        "claude"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/antigravity/repo/github/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".antigravity/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "github"
+      ],
+      "providers": [
+        "antigravity"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/antigravity/repo/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".antigravity/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "repo"
+      ],
+      "modes": [
+        "strict"
+      ],
+      "providers": [
+        "antigravity"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/antigravity/project_root/github/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".antigravity/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "project_root"
+      ],
+      "modes": [
+        "github"
+      ],
+      "providers": [
+        "antigravity"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
+      "id": "retire/antigravity/project_root/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+      "sources": [],
+      "destination": ".antigravity/agents/scripts/stage_transition.py",
+      "owner": "selected_provider",
+      "ownership": "managed",
+      "profiles": [
+        "project_root"
+      ],
+      "modes": [
+        "strict"
+      ],
+      "providers": [
+        "antigravity"
+      ],
+      "renderer": "copy",
+      "legacy_paths": [],
+      "phase": "retirement",
+      "required": false
+    },
+    {
       "id": "retire/claude/repo/github/scripts/telemetry.py/scripts/telemetry.py",
       "sources": [],
       "destination": ".claude/agents/scripts/telemetry.py",
@@ -21703,6 +21896,70 @@
         "path": ".antigravity/agents/scripts/retro_completion.py",
         "after_verified_ids": [
           "scripts/retro_completion.py",
+          "root_project_root/AGENTS.md"
+        ]
+      },
+      {
+        "logical_id": "retire/claude/repo/github/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".claude/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_repo/CLAUDE.md"
+        ]
+      },
+      {
+        "logical_id": "retire/claude/repo/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".claude/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_repo/CLAUDE.md"
+        ]
+      },
+      {
+        "logical_id": "retire/claude/project_root/github/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".claude/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_project_root/CLAUDE.md"
+        ]
+      },
+      {
+        "logical_id": "retire/claude/project_root/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".claude/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_project_root/CLAUDE.md"
+        ]
+      },
+      {
+        "logical_id": "retire/antigravity/repo/github/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".antigravity/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_repo/AGENTS.md"
+        ]
+      },
+      {
+        "logical_id": "retire/antigravity/repo/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".antigravity/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_repo/AGENTS.md"
+        ]
+      },
+      {
+        "logical_id": "retire/antigravity/project_root/github/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".antigravity/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
+          "root_project_root/AGENTS.md"
+        ]
+      },
+      {
+        "logical_id": "retire/antigravity/project_root/strict/scripts/stage_transition.py/scripts/stage_transition.py",
+        "path": ".antigravity/agents/scripts/stage_transition.py",
+        "after_verified_ids": [
+          "scripts/stage_transition.py",
           "root_project_root/AGENTS.md"
         ]
       },

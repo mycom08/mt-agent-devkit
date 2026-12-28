@@ -44,6 +44,12 @@ The orchestrator maintains `{RUNTIME_ROOT}/tmp/refine_pipeline_state.md` to supp
 
 ---
 
+## Stage Records
+
+Record every refinement stage with `stage_transition.py` (`Shared_Pipeline_Stages.md` → Stage transition command): `--kind refine` for one story, `--kind sprint --story sprint-N` for an activity covering several. Pass `--state-file <refine state file>` and `--session-key <dev_session | tl_session | qa_session | ba_session | po_session>`; `Stage` stays yours to update.
+
+---
+
 ## Stage 1 — Implementer Story Review
 
 1. Orchestrator fetches all stories in the target sprint (using the story fetch method above), reads each story's `**Assigned:**` field, and groups stories by assignee role
