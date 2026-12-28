@@ -31,4 +31,4 @@ Read `.mt-agent-devkit/workflows/Plan_Sprint_Workflow.md` for the pipeline rules
    2. Stories without GitHub Issues: create them per `po-write-story` with `--body-file`; labels `status:open` + `sprint-N` (+ `feature:<feature_name>`, `phase-N`). Never for a feature without a `plan/` roadmap: only Analyze Requirements Stage 8 creates analysed stories.
    3. Stories that already have issues: add `sprint-N` if missing and replace `status:backlog` with `status:open`; **never set `status:ready`**.
    4. Delete `{RUNTIME_ROOT}/tmp/PO_questions.md` if it exists.
-   5. Update your Working Record (`po-core`).
+   5. Working Record: per `po-core`.

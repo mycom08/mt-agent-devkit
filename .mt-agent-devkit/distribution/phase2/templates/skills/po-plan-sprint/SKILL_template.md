@@ -33,4 +33,4 @@ Read `.mt-agent-devkit/workflows/Plan_Sprint_Workflow.md` for the pipeline rules
    2. Stories without a record: create them per `po-write-story`; never for a GitHub-mode feature without a `plan/` roadmap.
    3. Existing stories: add `sprint-N` and set `status:open` (replacing `status:backlog`); **never set `status:ready`**.
    4. Delete `{RUNTIME_ROOT}/tmp/PO_questions.md` if it exists.
-   5. Update your Working Record (`po-core`).
+   5. Working Record: per `po-core`.

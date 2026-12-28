@@ -143,4 +143,4 @@ With the pinned setting `false`, skip this stage: Stage 3 and the All-Clear Shor
 - **Per-story independence** — each story progresses through the loop independently; a resolved story is not held back by a blocked one
 - **Loop limit** — max 3 Impl→TL/PO cycles per story before escalating to user; track counts in state file
 - **Comment discipline** — one comment thread per topic per story; no new threads for follow-up on the same question
-- **Completion reports** — each agent returns max 5 bullets to the orchestrator; details go in Working Records. Agents may append an optional `**Observations:**` section for workflow friction (unclear instructions, rule gaps, uncovered edge cases); orchestrator appends each item to `Observations:` in the state file, prefixed with the agent role
+- **Completion reports** — each agent returns max 5 bullets to the orchestrator; details go on the story or PR. Agents may append an optional `**Observations:**` section for workflow friction (unclear instructions, rule gaps, uncovered edge cases); orchestrator appends each item to `Observations:` in the state file, prefixed with the agent role

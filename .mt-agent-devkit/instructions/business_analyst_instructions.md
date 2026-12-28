@@ -52,7 +52,7 @@ Evaluate `Agent_Common_Bootstrap.md §7` at completion. Only a triggered role lo
 
 ## Working Record
 
-Update `{RUNTIME_ROOT}/working-record/Business_Analyst_Working_Record.md` at start and end of each session per `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md §1`. Log Completed (requirement analyses, scope decisions, use cases validated, cost-benefit assessments), In Progress, and Impediments.
+Write `{RUNTIME_ROOT}/working-record/Business_Analyst_Working_Record.md` only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry, per `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md §1`. A write logs Completed (requirement analyses, scope decisions, use cases validated, cost-benefit assessments), In Progress, and Impediments.
 
 ---
 

@@ -1,8 +1,8 @@
 # Harness Benchmark Guide
 
-> **Devkit-internal only — deliberately not mirrored to `templates/`.** This measures our own harness's spawn cost; it is not a feature target projects receive. Same intentional divergence as the Token-Trace Log (`orchestrator_instructions.md`).
+> **Devkit-internal only — deliberately not mirrored to `templates/`.** This measures our own harness's spawn cost; it is not a feature target projects receive.
 >
-> **Read by the orchestrator.** A spawned Developer must not read this file — knowing it is being benchmarked changes what it reads. Give the agent only the arm's issue and the trace block.
+> **Read by the orchestrator.** A spawned Developer must not read this file — knowing it is being benchmarked changes what it reads. Give the agent only the arm's issue.
 
 **Trigger:** user says **"run harness benchmark"** (aliases: "benchmark the harness", "A/B the harness").
 
@@ -47,11 +47,8 @@ Four kinds of state survive a branch checkout. All four have been observed to le
 | State | Why it leaks | Control |
 |---|---|---|
 | Working Record | `.gitignore:40` — untracked, survives checkout | Snapshot before arm 1; restore before arm 2 |
-| `token-trace_sprint/` | `.gitignore:50` — untracked, survives checkout | **Empty it for the run**, restore after. Equalising is not enough — see below |
 | The GitHub issue | No checkout touches it | **One issue per arm.** See below |
 | Memory | Tracked, so it *does* flip | None needed — verify it flipped |
-
-**Empty the trace directory, do not merely equalise it.** Retained traces are artifacts of whichever harness produced them, and agents read them as format examples. This is hygiene, not a fix for the leak below — the leak survived an empty trace directory.
 
 **The issue is the worst of these.** Arm 1 posts comments, sets `status:review`, links a PR. Arm 2 then runs `gh issue view --json body,title,labels,comments` and sees the work already done. This is not hypothetical: on 2026-08-20 arm 1 pulled "issue body + labels" while the second arm pulled "issue body + **2 comments** + labels", and part of that run's cost difference is this and not the harness.
 
@@ -78,11 +75,11 @@ Measured on 2026-08-21: both baseline-arm agents, in separate runs, reported tha
 ## 5. Runbook
 
 1. Create the paired issues (§4) and confirm both arms' bases (§2).
-2. Snapshot the two untracked directories into the scratchpad:
-   `cp -r .claude/agents/working/working-record .claude/agents/working/token-trace_sprint <scratchpad>/bench-snapshot/`
+2. Snapshot the untracked directory into the scratchpad:
+   `cp -r .claude/agents/working/working-record <scratchpad>/bench-snapshot/`
 3. With an explicit checked-out benchmark base branch at `<baseline>`, run `branch_preflight.py inspect --mode strict --base <benchmark-base> --story-branch bench-b/<slug>`, then `create` using its verified full SHA — spawn Developer on the arm B issue only after successful verification.
-4. **Paste the trace block verbatim** from `orchestrator_instructions.md § Token-Trace Log`. Without it the agent produces no trace and the run is wasted.
-5. On completion, append the real `subagent_tokens` to the trace file, labelled `session-cumulative` or `per-call` — or `(unlabelled)` if the report does not say. Never write a derived figure as a measurement.
+4. Add no reporting directive to the spawn prompt, and never ask an agent to estimate its token use.
+5. On completion, collect the arm's usage with the telemetry collector (provider adapter, Telemetry section). Never write a derived or estimated figure as a measurement.
 6. Restore the snapshot from step 2.
 7. With an explicit checked-out benchmark base branch at `<treatment>`, run `branch_preflight.py inspect --mode strict --base <benchmark-base> --story-branch bench-a/<slug>`, then `create` using its verified full SHA — repeat steps 3–5 for arm A only after successful verification.
 8. Compare, then clean up (§7).
@@ -93,7 +90,7 @@ Compare **pre-work read sets first, cost second.** The read set is the thing the
 
 Known traps, all previously hit:
 
-- **`subagent_tokens` is unresolved.** Rounds have reported 70,652 / 77,975 / 77,274 where round 3 made zero tool calls and still came in lower than round 2 — neither per-call nor strictly cumulative. Do not derive from it beyond the labelled subtraction in `orchestrator_instructions.md`.
+- **`subagent_tokens` is unresolved.** Rounds have reported 70,652 / 77,975 / 77,274 where round 3 made zero tool calls and still came in lower than round 2 — neither per-call nor strictly cumulative. Do not derive from it.
 - **Step granularity is not comparable across arms.** 15 steps vs 36 steps for the same story means the two agents chunked their own reporting differently. Compare files read, not step counts, and treat self-reported totals as ordinal at best.
 - **The JSONL transcript has written 0 bytes on every run so far** — a reproducible harness limitation. Read sets are self-reported and corroborated only by behavioural tells (which grep patterns appeared, which sections got quoted). Say so in the findings.
 - **Task shape flips the sign.** A tiered harness is cheaper on narrow tasks and dearer on full story spawns — measured at −63% and +15% on the same file. One story shape does not generalise; state which shape you ran.
@@ -106,7 +103,7 @@ Write findings to `.claude/agents/working/enhancement/<Topic>_Findings.md` along
 - Close both arm PRs unmerged. Reopen the winner as real work through the normal story path if the change is worth keeping.
 - Close both issues; the `test:benchmark` label keeps them out of backlog counts.
 - Delete both `bench-*` branches.
-- Leave the trace files — they are the record. Note the run in the Orchestrator Working Record.
+- Note the run in the Orchestrator Working Record.
 - **Do this in the same session that ran the round, before starting anything else.** The #148/#149 round (§8) sat open for 3 days; its untracked trace/working-record artifacts got overwritten before comparison, and the round became unrecoverable data loss rather than a finding. A pending round blocks starting a new one — §4's contamination controls assume a clean slate.
 
 ## 8. Prior runs

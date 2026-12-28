@@ -436,7 +436,7 @@ See [{Diagram Title}](diagrams/{diagram_file}.mmd) — {one-line caption}.
 - **Loop limit** — max 2 discussion cycles in Stage 2b before recording open items and continuing; Stage 2d's post-completion feedback loop has **no** cycle limit
 - **No forced yes/no at completion** — Stage 2d presents results and invites feedback; the workflow only wraps up (and deletes its state file) once the user confirms nothing further, it never requires a literal "yes"
 - **Stop on blocker** — if any agent reports a blocking issue, orchestrator stops and reports to the user before continuing
-- **Completion reports** — each agent returns max 5 bullets to the orchestrator; details go in Working Records
+- **Completion reports** — each agent returns max 5 bullets to the orchestrator; details go in the output files
 - **Independence** — output documents must not reference devkit internals; they must be readable and actionable by any development team
 
 ---

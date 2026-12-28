@@ -17,15 +17,15 @@
     {
       "id": "rules/Agent_Common_Bootstrap.md",
       "path": "assets/rules_Agent_Common_Bootstrap.md",
-      "sha256": "2df656f3230790447d2ae480c045d4a8313579a7eb0200a0f58f303305fb6c11",
-      "bytes": 19303,
+      "sha256": "9fa8238df1e706734b1525b259bff5a5cec26c4e49fe3bf8424e0fdebf46e803",
+      "bytes": 19468,
       "kind": "template"
     },
     {
       "id": "rules/Agent_Common_Core.md",
       "path": "assets/rules_Agent_Common_Core.md",
-      "sha256": "8a095a3867b0c058730b320735f805adf99c4fb1dbd6b573e3d46fa32c4462f9",
-      "bytes": 13533,
+      "sha256": "051b4e3e4050a15987f7140c72a3959ff1e9cf8896c09979262d150ee76c76e5",
+      "bytes": 13684,
       "kind": "template"
     },
     {
@@ -80,8 +80,8 @@
     {
       "id": "rules/Agent_Common_Working_Record.md",
       "path": "assets/rules_Agent_Common_Working_Record.md",
-      "sha256": "093e41dc062ddc8fe27bbec3f5d30b28dbde2dadb8e1c24f0025303d0e9527e8",
-      "bytes": 2919,
+      "sha256": "b5ee69fb02b76f6212926e12808b1cdf470d95d739c7758e020f885ecc4e74a2",
+      "bytes": 3115,
       "kind": "template"
     },
     {
@@ -164,43 +164,43 @@
     {
       "id": "instructions/business_analyst_instructions.md",
       "path": "assets/instructions_business_analyst_instructions.md",
-      "sha256": "17b456a80eb3de4aa429012938b370cf6486424cfd09ad0a70cdd711af572852",
-      "bytes": 3859,
+      "sha256": "300f0b00ec0795eb0514f9d8329f6b90e3279d5c424bdd4edbe298803df55ca3",
+      "bytes": 3970,
       "kind": "template"
     },
     {
       "id": "instructions/developer_instructions.md",
       "path": "assets/instructions_developer_instructions.md",
-      "sha256": "480171319c2e4dd0c0a87619b1e8c437a2c20714a2f4405aa65874026352bacb",
-      "bytes": 4940,
+      "sha256": "c0b4f1e19ce85c19511b3b33361dffd533de842579a18c9fbae5b5b744e150c2",
+      "bytes": 5129,
       "kind": "template"
     },
     {
       "id": "instructions/product_owner_instructions.md",
       "path": "assets/instructions_product_owner_instructions.md",
-      "sha256": "490a5b17aafb20e9b57493d2d5eadc9166e4de63165f26cba6c0b835791a667f",
-      "bytes": 2570,
+      "sha256": "7ef607daeb73391966b974fb0e9373a08ad72446580e40eba013385811634360",
+      "bytes": 2536,
       "kind": "template"
     },
     {
       "id": "instructions/qa_instructions.md",
       "path": "assets/instructions_qa_instructions.md",
-      "sha256": "29ef392bf3a00ab970b513de496325326b7752a94acfb76001619cc54d5fa4bb",
-      "bytes": 4611,
+      "sha256": "65bf10265f72b7025d519d203d94b67c00b28ba608f4cfbe527c3bbbaafb1dcd",
+      "bytes": 4809,
       "kind": "template"
     },
     {
       "id": "instructions/technical_lead_instructions.md",
       "path": "assets/instructions_technical_lead_instructions.md",
-      "sha256": "2eff7e36aded199612a2381dd125333d00b7b18bf37142ce0cea29237ec9eee9",
-      "bytes": 4786,
+      "sha256": "6ee1be97f8383ec124c16a61b83786c0e398645236dfe54358bd7edf2e92813d",
+      "bytes": 4975,
       "kind": "template"
     },
     {
       "id": "instructions/ui_ux_designer_instructions.md",
       "path": "assets/instructions_ui_ux_designer_instructions.md",
-      "sha256": "847a942b88f41c4761d122737fcbe0cdb6bb1e5796106614db684afe5dd67606",
-      "bytes": 3919,
+      "sha256": "80742628b62235e50a37b9cb9d6ffacda554ffc0ca43ce084afa0ad8e0259293",
+      "bytes": 4030,
       "kind": "template"
     },
     {
@@ -234,8 +234,8 @@
     {
       "id": "skills/comment",
       "path": "assets/skills_comment",
-      "sha256": "02be9ee326228d2ebaac14094e8b3665aa1bbdf8aa77d0bf7bc641bcd4c030c9",
-      "bytes": 4972,
+      "sha256": "32fdcff7654c93c986d4b0f14ddb1c21d0a38354893710efad79fb4ab290e274",
+      "bytes": 4948,
       "kind": "template"
     },
     {
@@ -262,8 +262,8 @@
     {
       "id": "skills/po-core",
       "path": "assets/skills_po-core",
-      "sha256": "0abd98398d7a04c72a7f5c05728070a4b0c782c9cbfc69f4ca6ce4eb4bc0bdf7",
-      "bytes": 1495,
+      "sha256": "f4e8b8fd8f1ad86316c510eedf255fa69f84cc3d8fc0981a10e1ac6bd0608da9",
+      "bytes": 1451,
       "kind": "template"
     },
     {
@@ -290,8 +290,8 @@
     {
       "id": "skills/po-comment",
       "path": "assets/skills_po-comment",
-      "sha256": "05938b8a235648ae2501a55b29392fc9d7b091281afbda9c39bd4b5e9109e6a0",
-      "bytes": 1750,
+      "sha256": "5d478e23ebeb49908f0cf3da94d4203d71d9146003def6d0a3f6ac9d4773f682",
+      "bytes": 1763,
       "kind": "template"
     },
     {
@@ -402,8 +402,8 @@
     {
       "id": "skills/po-plan-sprint",
       "path": "assets/skills_po-plan-sprint",
-      "sha256": "3da98426e1774e04555c1856f292d1d60f7562f6113dbbf631e9bf473e3b7a42",
-      "bytes": 3196,
+      "sha256": "5dd9ea74d13a411b5d9efc302b32160e09dae4c0adceb9fc606f38e364373972",
+      "bytes": 3187,
       "kind": "template"
     },
     {
@@ -458,8 +458,8 @@
     {
       "id": "skills/po-promote-ready",
       "path": "assets/skills_po-promote-ready",
-      "sha256": "326fb9daf5822d2c16207a2694a4ea6dba189bfc458ad6a04e2ebc2cd186d8cb",
-      "bytes": 3470,
+      "sha256": "a35d632aaa07bdc99edf45787f6ed10d39de4c45ebf03bbc8c90e78a6f0753c3",
+      "bytes": 3476,
       "kind": "template"
     },
     {
@@ -542,8 +542,8 @@
     {
       "id": "skills/pre-work",
       "path": "assets/skills_pre-work",
-      "sha256": "a9de7a18bf3029f6c89c61ff1893154fca7d5342823edec87368bdaa5236ad8e",
-      "bytes": 3853,
+      "sha256": "2a7b2a1f761ff118a244b3827816da4e91e3c23605426270703f31f3f1aded8b",
+      "bytes": 3857,
       "kind": "template"
     },
     {
@@ -626,8 +626,8 @@
     {
       "id": "skills/working-record",
       "path": "assets/skills_working-record",
-      "sha256": "047d3e76aa8037eb0741891ae118b146094b135d65b0b59bd37f8a086296dfda",
-      "bytes": 3463,
+      "sha256": "7c15a9d0d717095769701baef62a7e450fcca9bdbd07440c2ecd86b5241f7b97",
+      "bytes": 3726,
       "kind": "template"
     },
     {
@@ -1018,8 +1018,8 @@
     {
       "id": "skills/dev-core",
       "path": "assets/skills_dev-core",
-      "sha256": "0c993453e0cdc7d8324346a387c2264e9c3c1596c2ab029fbd9b3b2bba468417",
-      "bytes": 1476,
+      "sha256": "9dea08bcc1c9da88a9e304fde6cf0829a68d1446e08433247639d571de61c24b",
+      "bytes": 1492,
       "kind": "template"
     },
     {
@@ -1046,8 +1046,8 @@
     {
       "id": "skills/dev-implement",
       "path": "assets/skills_dev-implement",
-      "sha256": "dab6bbae29d7de2df55743317442ab57356c99f38517bdbad530ce30940869b9",
-      "bytes": 3244,
+      "sha256": "61987bb1f70577715fbd2e8e2e2cd4eed52e211c693217fecbde10870a004f54",
+      "bytes": 3290,
       "kind": "template"
     },
     {
@@ -1130,8 +1130,8 @@
     {
       "id": "skills/dev-refine",
       "path": "assets/skills_dev-refine",
-      "sha256": "a6f286d82e19d16f11bb5867141944c83bfa5a69537cd377d065b9a71d3624d9",
-      "bytes": 2638,
+      "sha256": "bff5e760be8adaf3a36ef408c9a78e829398ce3c9a01bc3fc736e0461a6d0a0d",
+      "bytes": 2663,
       "kind": "template"
     },
     {
@@ -1186,8 +1186,8 @@
     {
       "id": "skills/tl-core",
       "path": "assets/skills_tl-core",
-      "sha256": "0672fc8a13a4a94ed67997b8ce4498d3158004b2c8e724ad4f99e8fc9f827359",
-      "bytes": 1547,
+      "sha256": "8ed4de0374b8e136a2ac320af9f08dc9c861155f52fd74fae28d500744ef8520",
+      "bytes": 1587,
       "kind": "template"
     },
     {
@@ -1354,8 +1354,8 @@
     {
       "id": "skills/qa-core",
       "path": "assets/skills_qa-core",
-      "sha256": "017873726fd6fb186419bbbcfd4bd8d093f40742cd5dd44d0d0500849de5e0b2",
-      "bytes": 1513,
+      "sha256": "d7e360a9bbd0f6bcb2cccd5ee3380035557f614700382a5e3fba04d20aef20f0",
+      "bytes": 1553,
       "kind": "template"
     },
     {
@@ -1648,8 +1648,8 @@
     {
       "id": "workflow_shared/Plan_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Plan_Sprint_Workflow.md",
-      "sha256": "2e85c27fac933341c9009877c3bb8ea23ced6632208f9e13789e9a77a7859b08",
-      "bytes": 15742,
+      "sha256": "b6acee7d0e94914e74e8fea15108d078fe5457608e389340d9888d56d9010951",
+      "bytes": 15796,
       "kind": "template"
     },
     {
@@ -1690,7 +1690,7 @@
     {
       "id": "workflow_shared/Refine_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Refine_Sprint_Workflow.md",
-      "sha256": "8bbc4bee2df8ee2e69e91e87302c1b18705c5b5d22b5c99e0d7a4f6c9768b300",
+      "sha256": "fcfc4d7b22f4b59ded215787d951a44205413a89501b62e7f479a21c0c2a844a",
       "bytes": 17857,
       "kind": "template"
     },
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "14eb6bc6ccfc19293b489eaa14e9935b331fd6cb373c5d1eab13b88c49c26ff0",
-      "bytes": 57693,
+      "sha256": "100fbbc4f88f52e87aa0e2da2fb54f25a0aa49461d1d48e27e7d2102a69cd464",
+      "bytes": 57718,
       "kind": "template"
     },
     {
@@ -1795,8 +1795,8 @@
     {
       "id": "orchestrator_shared",
       "path": "assets/orchestrator_shared",
-      "sha256": "550dc755795129dbf12b76cfb991b61af9b95ff55106da5b8b4bb44e316abf30",
-      "bytes": 16026,
+      "sha256": "8cd73546c492478215e0033913b2515b84b35081773a62cbf79353b319ee7726",
+      "bytes": 16117,
       "kind": "template"
     },
     {
@@ -1858,8 +1858,8 @@
     {
       "id": "priming_repo",
       "path": "assets/priming_repo",
-      "sha256": "b9204a3703d6742282ca2b972ccb9b21fde9cea133fe5401047a3708efc29cd1",
-      "bytes": 7936,
+      "sha256": "3dcefd291d6e5d40218b93bf6e0b24dcbdd3a6cc58b65b15aa4289918734e284",
+      "bytes": 8006,
       "kind": "template"
     },
     {

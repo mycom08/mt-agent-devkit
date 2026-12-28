@@ -62,6 +62,6 @@ Evaluate `Agent_Common_Bootstrap.md §7` at completion. Only a triggered role lo
 
 ## Working Record
 
-Update `{RUNTIME_ROOT}/working-record/UI_UX_Designer_Working_Record.md` at start and end of each session per `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md §1`. Log Completed (prototypes delivered, story IDs, PR/commit refs), In Progress, and Impediments.
+Write `{RUNTIME_ROOT}/working-record/UI_UX_Designer_Working_Record.md` only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry, per `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md §1`. A write logs Completed (prototypes delivered, story IDs, PR/commit refs), In Progress, and Impediments.
 
 Before state access, require the selected adapter path and concrete PROVIDER_ROOT/RUNTIME_ROOT/COMMAND_ROOT from the orchestrator packet. Never discover another provider's state.

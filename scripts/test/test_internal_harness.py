@@ -565,7 +565,7 @@ class CommonSkillsTests(unittest.TestCase):
 
     def test_generated_sections_hold_no_leftover_text_and_balanced_fences(self):
         """Text outside the blocks of a generated section is a second owner (fix round 1)."""
-        allowed = {"Interruption, blocking, multi-session continuation or explicit status snapshot activates this capability."}
+        allowed = {"Interruption, blocking, multi-session continuation or clearing a recorded blocker, watch-out or in-progress entry activates this capability."}
         for target in sorted({b.target for b in self.blocks.BLOCKS}):
             text = (ROOT / target).read_text(encoding="utf-8")
             self.assertEqual(0, len(re.findall(r"^```", text, re.M)) % 2, target)
@@ -1958,19 +1958,19 @@ class OrchestratorPoModeTests(unittest.TestCase):
                     self.assertIn(required, text)
 
     def test_inline_skills_load_at_point_of_use_with_explicit_checks(self):
-        """ST-000303: point-of-use loading, numbered per-action checks and one Working Record timing, in both layers."""
+        """ST-000303: point-of-use loading, numbered per-action checks and one Working Record write rule, in both layers."""
         for relative in self.ORCH:
             text = self.read(relative)
             for required in ("not a bulk-load list", "**Skills, at the point of use.** Load each skill immediately before the action it governs",
                              "`po-comment` (with `comment`) before each post", "`po-write-story` only when an AC",
-                             "`po-promote-ready` before each promotion", "at the start and end of each inline activity"):
+                             "`po-promote-ready` before each promotion", "only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry"):
                 self.assertIn(required, text, relative)
             self.assertNotIn("Before acting, load each listed skill", text, relative)
         for name, required in (("po-promote-ready", ("1. **Open points.**", "2. **AC against the decided approach.**", "TL refinement answers",
                                                      "design-first approval", "3. **Dependencies.**", "`**Depends on:**`", "5. **Promote.**")),
-                               ("po-comment", ("## Before Each Post", "2. Run the word count before posting", "start and end (`po-core`)")),
+                               ("po-comment", ("## Before Each Post", "2. Run the word count before posting", "write conditions (`po-core`)")),
                                ("po-write-story", ("**AC states the testable requirement only, no rationale.**",)),
-                               ("po-core", ("start and end of each PO activity (a spawned PO session or one inline activity)", "Stage 4 closure skips"))):
+                               ("po-core", ("written only under the `working-record` conditions", "Stage 4 closure skips"))):
             for relative in (f".mt-agent-devkit/skills/{name}/SKILL.md", f"{self.PHASE2}skills/{name}/SKILL_template.md"):
                 text = self.read(relative)
                 for phrase in required:

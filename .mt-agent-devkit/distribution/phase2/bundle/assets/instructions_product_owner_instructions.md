@@ -24,7 +24,7 @@ Before legacy checklist below, consume validated manifest selected Common source
 
 ## Pre-Work Checklist
 
-Read `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md` in full. Every section is mandatory. It is the bootstrap tier and is never section-read. Stage 4 story closure skips Project Priming and reading/writing your Working Record; the full Agent_Common_Bootstrap read remains mandatory. Your records:
+Read the one Common file that Selected Common Routing selects, in full. Every section is mandatory; it is never section-read. Stage 4 story closure skips Project Priming and reading/writing your Working Record; that full Common read remains mandatory. Your records:
 
 | Record | Path |
 |---|---|

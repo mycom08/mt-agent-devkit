@@ -15,7 +15,7 @@ Status `Backlog → Open → Ready → In Progress → Review → Testing → Do
 
 ## Load Map
 
-No task skill in the assignment: report it, never guess. Load right before the action, also when resumed:
+No task skill in the assignment: report it, never guess. Load before the action; again only if changed or not in context (unknown counts as not):
 
 - design: `tl-design`; PR review: `tl-review`; question: `tl-answer`; implementer: `tl-implement`; unfinished-story session end: `tl-anchor`
 - comment: `comment`; blocker (tag BA or PO): `raise-question`; document: `project-docs`

@@ -13,7 +13,7 @@ Implement, open PRs, ask for guidance, self-check every AC. Never tick AC (PO do
 
 ## Load Map
 
-This map is the read contract. No task skill named: report it, never guess. Load right before its action, also when resumed:
+This map is the read contract. No task skill named: report it, never guess. Load before its action; again only if changed or out of context:
 
 - comment or body edit: `comment`
 - question, blocker, conflict: `raise-question`

@@ -22,5 +22,5 @@ Guard the current MVP boundaries: accept only stories that deliver committed sco
 Record rules: `agent-memory`, `working-record`. PO-only facts:
 
 - Memory: `{RUNTIME_ROOT}/memory/Product_Owner_Memory.md`, `## Stored Facts` only.
-- Working Record: `{RUNTIME_ROOT}/working-record/Product_Owner_Working_Record.md`, updated at the start and end of each PO activity (a spawned PO session or one inline activity). Under `po_execution: orchestrator` the orchestrator owns this record and memory for that activity.
+- Working Record: `{RUNTIME_ROOT}/working-record/Product_Owner_Working_Record.md`, written only under the `working-record` conditions. Under `po_execution: orchestrator` the orchestrator owns this record and memory for that activity.
 - Stage 4 closure skips reading and writing the Working Record.

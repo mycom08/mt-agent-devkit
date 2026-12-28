@@ -40,7 +40,7 @@ If new questions arise after `status:ready`, set it back to `status:open` and no
    - **Yes** → run the readiness steps above; when they pass, move it from `status:open` to `status:ready`.
    - **No**, or questions still open → leave `status:open`; record the story ID and reason in your report.
 3. Report to the orchestrator: stories moved to `status:ready` (IDs and titles) and stories still `status:open` (IDs and reasons).
-4. Update your Working Record (`po-core`).
+4. Write your Working Record if due (`po-core`).
 
 ## Next-Story Promotion (Sprint Workflow)
 
