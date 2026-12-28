@@ -72,15 +72,16 @@ class Project:
         self.test.assertEqual(code, 0, output)
         return output
 
-    def stage(self, stage, role, kind, label, end_label, story=STORY, agent=None):
+    def stage(self, stage, role, kind, label, end_label, story=STORY, agent=None, run='run1'):
         self.labels[story] = label
         inline = role == 'Orchestrator'
-        self.ok('start', '--stage', stage, '--role', role, '--kind', kind, story=story)
+        self.ok('start', '--stage', stage, '--role', role, '--kind', kind, '--run', run, story=story)
         if not inline:
-            self.ok('session', '--stage', stage, '--role', role, '--session-id', agent or 'agent-' + stage, story=story)
+            self.ok('session', '--stage', stage, '--role', role, '--session-id', agent or 'agent-' + stage,
+                    '--run', run, story=story)
         self.labels[story] = end_label
         self.ok('end', '--stage', stage, '--role', role, '--status', 'completed', '--model', 'm',
-                '--retro', 'clean', story=story)
+                '--retro', 'clean', '--run', run, story=story)
 
     def implement(self, story=STORY):
         self.stage('stage-1-implementation', 'Developer', 'implement', 'ready', 'review', story)
@@ -291,6 +292,24 @@ class StageTransitionTests(unittest.TestCase):
         self.project.labels[STORY] = 'done'
         self.assert_blocked(3, "is 'done' at start", 'start', '--stage', 'closure-again', '--role', 'Orchestrator',
                             '--kind', 'closure')
+
+    def test_unrecorded_hotfix_closure_in_a_new_run_is_closed_late(self):
+        self.hotfix_left_unclosed('run2')
+
+    def test_unrecorded_hotfix_closure_in_the_same_run_blocks_until_closed(self):
+        self.hotfix_left_unclosed('run1')
+
+    def hotfix_left_unclosed(self, run):
+        self.project.until_testing()
+        self.close()
+        self.project.stage('hotfix-1', 'Developer', 'hotfix', 'done', 'review', run=run)
+        self.project.labels[STORY] = 'done'
+        next_start = ('start', '--stage', 'stage-1-implementation', '--role', 'Developer', '--kind', 'implement',
+                      '--run', run)
+        self.assert_blocked(2, 'no closure row', *next_start, story=NEXT)
+        self.project.stage('hotfix-closure', 'Orchestrator', 'closure', 'done', 'done', run=run)
+        self.project.stage('hotfix-total', 'Orchestrator', 'total', 'done', 'done', run=run)
+        self.project.ok(*next_start, story=NEXT)
 
     def close_at_done(self):
         self.project.stage('stage-4-closure', 'Orchestrator', 'closure', 'done', 'done')

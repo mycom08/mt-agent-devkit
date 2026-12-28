@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -254,7 +255,7 @@ class Pipeline:
         for record in sorted((self.root / "tmp/retro-completion" / run / story).glob("*.json")):
             if record.stem not in names:
                 orphan.append("retro record without an expected entry: " + record.stem)
-        sessions = {entry["session_id"] for entry in self.ledger(run)}
+        sessions = {entry["session_id"] for entry in self.ledger(run) + self.ledger(story=story)}
         state = self.state_text(story) if self.state_path().is_file() else None
         for key, value in re.findall(r"^- (\w+_session):[ \t]*(\S+)", state or "", re.M):
             if value not in sessions and value not in (PENDING, "inline"):
@@ -276,8 +277,15 @@ class Pipeline:
         except (ValueError, OSError) as error:
             errors.append("retro: " + str(error))
 
+    def closing_entries(self, story, run=None):
+        """Closing stages of the current cycle; each hotfix start opens a new one."""
+        hotfix = max((entry.get("order", 0) for entry in self.ledger(story=story) if entry["kind"] == "hotfix"),
+                     default=0)
+        return [entry for entry in self.ledger(run, story)
+                if entry["kind"] in CLOSING_KINDS and entry.get("order", 0) >= hotfix]
+
     def closing_rows(self, run, story):
-        closing = [entry for entry in self.ledger(run, story) if entry["kind"] in CLOSING_KINDS]
+        closing = self.closing_entries(story, run)
         recorded = {entry["kind"] for entry in closing if self.has_row(entry)}
         missing = ["no telemetry row: {} of {}".format(entry["stage"], story)
                    for entry in closing if not self.has_row(entry)]
@@ -290,9 +298,9 @@ class Pipeline:
                   if STORY_ID.fullmatch(entry["story"]) and entry["story"] != story and entry["kind"] != "refine"]
         if not others:
             return []
-        latest = max(others, key=lambda entry: entry["started_at"])
+        latest = max(others, key=lambda entry: (entry["started_at"], entry.get("order", 0)))
         run, previous = latest["run"], latest["story"]
-        reached_closure = any(entry["kind"] == "closure" for entry in self.ledger(run, previous))
+        reached_closure = any(entry["kind"] == "closure" for entry in self.closing_entries(previous, run))
         if reached_closure or self.status(previous) == "done":
             return self.closing_rows(run, previous)
         return []
@@ -343,7 +351,7 @@ def start(pipeline):
 
     allowed, _, stage_number = KINDS[kind]
     late = bool(entry and entry.get("late"))
-    if kind == "closure" and (late or not any(item["kind"] == "closure" for item in pipeline.ledger(story=story))):
+    if kind == "closure" and (late or not any(item["kind"] == "closure" for item in pipeline.closing_entries(story))):
         allowed += ("done",)
         late = late or pipeline.status(story) == "done"
     pipeline.require_status(story, allowed, "at start")
@@ -368,7 +376,7 @@ def start(pipeline):
         entry = {"run": run, "story": story, "stage": stage, "role": role, "telemetry_role": telemetry_role,
                  "kind": kind, "session_mode": mode, "session_key": key, "session_id": session_id,
                  "boundary": start_boundary(pipeline, mode, args.session_id), "started_at": stamp(utc_now()),
-                 "ended": False, "late": late}
+                 "ended": False, "late": late, "order": time.time_ns()}
     elif entry["session_id"] is None and entry["session_mode"] != "orchestrator_inline":
         entry["session_id"] = args.session_id or PENDING
     write_json(path, entry)

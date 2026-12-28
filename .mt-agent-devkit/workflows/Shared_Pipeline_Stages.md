@@ -189,7 +189,7 @@ python .mt-agent-devkit/scripts/stage_transition.py end <common> --stage <stage>
 
 **Gates.** Closure `start` stops when an earlier stage has no row or retro record. The first `start` of a story stops when the previous story reached closure without its closure and `story_total` rows. `story_total` `end` checks its whole story, which covers the last story of a run. Run `check <common> --gate resume` when resuming (it reports a stale `Stage` and `PENDING` sessions), `--gate next-story` before Stage 0 overwrites the state, and `--gate final` (without `--story` for the whole run) before the state file is deleted. A story started before this command only gets warnings.
 
-**Late closure.** A story that is `done` with no closure stage blocks the next one. Run `start --kind closure` for it with the run ID of its other stages, then `end`, then its `story_total` stage. The late closure stores its times as unavailable; never relabel the story or write records by hand.
+**Late closure.** A story that is `done` with no closure stage since its latest hotfix (else since its start) blocks the next one. Run `start --kind closure` for it with the run ID of its other stages, then `end`, then its `story_total` stage. The late closure stores its times as unavailable; never relabel the story or write records by hand.
 
 **State file.** The command writes `Stage`, `Updated` and the session line; the orchestrator writes the other fields.
 
