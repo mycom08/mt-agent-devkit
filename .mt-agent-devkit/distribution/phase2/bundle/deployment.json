@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "900019f54ac772837ad975239fdc8152872e83e13a64616dbdb55df9a839fce6",
-      "bytes": 58090,
+      "sha256": "fcef0dbcb7d25a3528030c512b7052c219f5b88730957de9baed7b4a8450ad76",
+      "bytes": 58349,
       "kind": "template"
     },
     {
@@ -1795,8 +1795,8 @@
     {
       "id": "orchestrator_shared",
       "path": "assets/orchestrator_shared",
-      "sha256": "801fa89b666bf6aef52c0d17e2ae836047b08550d47170210ae697ac02443a5b",
-      "bytes": 16157,
+      "sha256": "7b433d50ab476b86c1d59fc4dfb8232fadedd81d26f2fc5a01075512d08d9a83",
+      "bytes": 16207,
       "kind": "template"
     },
     {

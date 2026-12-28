@@ -177,7 +177,7 @@ python .mt-agent-devkit/scripts/stage_transition.py end <common> --stage <stage>
 
 Times come from the transcript, else from the command's own clock; a time with no evidence is null and listed in `unavailable_fields`. Never supply times by hand. Usage extraction is provider-specific (see the selected adapter); without supported data the row is explicitly unavailable. Never estimate usage or label final-context tokens as cumulative consumption. Aggregate with `python .mt-agent-devkit/scripts/telemetry.py aggregate --input {RUNTIME_ROOT}/tmp/token-metrics/<run-id>.jsonl`; malformed input, duplicate stage identities and mixed schemas stop the run.
 
-Inline PO activities under `PO Execution: orchestrator` write one `role: PO`, `session_mode: orchestrator_inline` row each with `usage_source: unavailable`, and every story ends with one `Orchestrator` `story_total` stage in both modes, run after Stage 4 and, when Stage 5 runs, after step 5.1; both follow the orchestrator instructions (inline PO activity procedure and Measuring the saving (R1)). Compare the modes only with `telemetry.py compare`; a story without a harness-reported orchestrator total is unmeasured, never estimated.
+Inline PO activities under `PO Execution: orchestrator` write one `role: PO`, `session_mode: orchestrator_inline` row each with `usage_source: unavailable`, and every story ends with one `Orchestrator` `story_total` stage in both modes, run after Stage 4; both follow the orchestrator instructions (inline PO activity procedure and Measuring the saving (R1)). Compare the modes only with `telemetry.py compare`; a story without a harness-reported orchestrator total is unmeasured, never estimated.
 
 ### Bounded same-session resume
 
@@ -483,8 +483,9 @@ Append a bullet to `Observations:` for each item that did **not** happen:
 
 Append a bullet to `Observations:` for each item that did **not** happen:
 
-- `[skipped-step]` Under `PO Execution: orchestrator`, a `stage4-closure` entry in `PO Skills`?
+- `[skipped-step]` If behavioral: `po_session` saved in state file immediately after spawn? Under `PO Execution: orchestrator`, `po_session: inline` with a `stage4-closure` entry in `PO Skills` satisfies this.
 - `[skipped-step]` `stage_transition.py` `start`, `session` and `end` run for every Stage 4 and `story_total` stage, each ending with exit 0?
+- `[skipped-step]` `Orchestrator` story-total telemetry row written after Stage 4 (both modes; `unavailable` when the harness reports no orchestrator count)?
 
 After completing this check → **proceed to Stage 5**.
 
@@ -498,7 +499,7 @@ Stage 5 validates completion evidence, not placeholder completeness; it never in
 
 ### 5.1 — Evaluate orchestrator observations
 
-Evaluate the authoritative trigger policy in `Agent_Common_Bootstrap.md §7` against actual observations, not the mere presence of a bookkeeping list. Record the actual Orchestrator identity; write its contribution only when triggered. Independent review/QA fix counts share the policy's repeated-round threshold. Late triggers update the same role identity and preserve earlier lessons.
+Evaluate the authoritative trigger policy in `Agent_Common_Bootstrap.md §7` against actual observations, not the mere presence of a bookkeeping list. Record the actual Orchestrator identity (the `story_total` stage); write its contribution only when triggered. Independent review/QA fix counts share the policy's repeated-round threshold. Late triggers update the same role identity and preserve earlier lessons.
 
 ### 5.2 — Validate expected contributions
 
