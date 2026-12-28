@@ -56,8 +56,8 @@ zero checks uses the shared documented exception/evidence gate.
 
 Bind runtime paths through the shared contract. Codex agent identities are not
 Claude transcript IDs. This adapter has no verified per-stage cumulative usage
-extractor: invoke the shared collector's `harness` command, with a real reported
-final-context counter only when available, otherwise unavailable/null fields.
+extractor: record stages with `stage_transition.py --provider codex`, which writes
+unavailable/null fields unless a real reported final-context counter is passed.
 Never scrape unrelated local sessions or estimate token savings.
 
 ## Provider-owned state paths

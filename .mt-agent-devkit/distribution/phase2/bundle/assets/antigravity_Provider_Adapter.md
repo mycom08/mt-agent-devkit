@@ -38,8 +38,8 @@ inherited value, is reported as not applied and is never claimed in telemetry,
 which records the model actually used.
 
 No native cumulative usage extraction or wakeup behavior is verified here. Use
-the shared telemetry collector's `harness` mode with only real reported counters,
-otherwise unavailable/null. State bindings and legacy memory retention follow
+`stage_transition.py --provider antigravity`, passing only real reported counters;
+others stay unavailable/null. State bindings and legacy memory retention follow
 the shared provider contract. Do not launch external runtimes to fabricate a pass.
 
 ## Provider-owned state paths

@@ -103,7 +103,7 @@ safety rules; permission allow-lists never carry across providers. Do not bypass
 the sandbox, weaken checks, or invoke paid external runtimes to simulate support.
 
 Collect one sanitized schema-v1 telemetry row per completed stage through
-`.mt-agent-devkit/scripts/telemetry.py`. The collector delegates to the unchanged
+`.mt-agent-devkit/scripts/stage_transition.py`, which uses `telemetry.py`. The collector delegates to the unchanged
 distributed schema implementation. Adapter-specific extraction is allowed only
 for real supported data. Missing usage is explicit unavailable/null; final
 context counters are not cumulative usage or a cost proxy. Whole-session
