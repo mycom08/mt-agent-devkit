@@ -8,7 +8,6 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Now
 
-- Harness simplification follow-ups: deferred prompt audit findings and one-command pipeline bookkeeping — [docs/feature/harness-simplification/](feature/harness-simplification/)
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
 
 ## Next
@@ -22,6 +21,7 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Done
 
+- Harness simplification follow-ups (sprint 19): the four deferred prompt audit findings fixed and one command for pipeline bookkeeping and telemetry; not run live: a full pipeline with the new command, or Antigravity and Codex; before/after comparison in [#426](https://github.com/mycom08/mt-agent-devkit/issues/426) — [#424](https://github.com/mycom08/mt-agent-devkit/issues/424), [#425](https://github.com/mycom08/mt-agent-devkit/issues/425)
 - Harness structure review: an inventory of pipeline stages, gates and rules with their reasons, and five experiment plans; no experiment was approved, and follow-ups are filed — [#415](https://github.com/mycom08/mt-agent-devkit/issues/415), [#424](https://github.com/mycom08/mt-agent-devkit/issues/424), [#425](https://github.com/mycom08/mt-agent-devkit/issues/425)
 - Prompt audit fixes (sprint 18): one owner per role action, orchestrator-only merges, test documents that keep the approval, safer cleanup and stale facts, and no version history in loaded files; all 17 findings were decided in [#414](https://github.com/mycom08/mt-agent-devkit/issues/414) — [#93](https://github.com/mycom08/mt-agent-devkit/issues/93), [#273](https://github.com/mycom08/mt-agent-devkit/issues/273), [#416](https://github.com/mycom08/mt-agent-devkit/issues/416), [#175](https://github.com/mycom08/mt-agent-devkit/issues/175)
 - Planning quality, agent cost and visibility (sprint 17): implementation plan template and skill, a refinement plan gate behind the `implementation_plan` setting, Haiku routing for approved small plans, agent tool limits, post-sync audit, project status reports and a quieter hook notice; not run live: the refinement plan stage and Haiku routing — [sprint-17 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-17)
