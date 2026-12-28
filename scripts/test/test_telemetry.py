@@ -202,6 +202,24 @@ class TelemetryTests(unittest.TestCase):
             with patch.object(telemetry.sys, "argv", argv):
                 self.assertEqual(telemetry.main(), 1)
 
+    def test_run_duration_does_not_count_the_story_total(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="telemetry-total-") as directory:
+            root = Path(directory)
+
+            def timed(name, role, stage, minutes, mode="orchestrator_inline"):
+                return self.harness_row(root, name, role=role, stage=stage, session_mode=mode,
+                                        started_at="2026-01-02T10:00:00Z", ended_at=f"2026-01-02T10:{minutes:02d}:00Z",
+                                        duration_ms=minutes * 60000)
+
+            total = timed("total", "Orchestrator", "story_total", 10)
+            stages = [timed("dev", "Developer", "stage-1", 1, "fresh"),
+                      timed("closure", "Orchestrator", "stage-4-closure", 1)]
+            run = telemetry.summarize([total, *stages])["runs"][0]
+            self.assertEqual(run["totals"]["duration_ms"]["value"], 120000)
+            self.assertIn("story_total", [group["stage"] for group in run["by_role_stage_model"]])
+            alone = telemetry.summarize([total])["runs"][0]["totals"]["duration_ms"]
+            self.assertEqual((alone["value"], alone["availability"]), (None, "unavailable"))
+
     def mode_rows(self, root: Path, run: str, *, orchestrator_tokens, worker_tokens, inline_po=False, story="ST-000001") -> list:
         rows = [self.harness_row(root, f"{run}-o", run_id=run, story_id=story, role="Orchestrator", stage="story_total",
                                  session_mode="orchestrator_inline",
