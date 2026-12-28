@@ -311,6 +311,74 @@ class StageTransitionTests(unittest.TestCase):
         self.project.stage('hotfix-total', 'Orchestrator', 'total', 'done', 'done', run=run)
         self.project.ok(*next_start, story=NEXT)
 
+    def test_open_stage_of_an_earlier_run_blocks_closure_until_ended(self):
+        self.open_stage('stage-1-implementation', 'Developer', 'implement', 'in-progress')
+        self.story_in_run2()
+        start = self.closure_start() + ('--run', 'run2')
+        self.assert_blocked(2, 'run run1, stage stage-1-implementation', *start)
+        self.assert_blocked(2, 'run run1', 'check', '--gate', 'final', '--run', 'run2')
+        self.end_in_run1('stage-1-implementation', 'Developer')
+        self.close_in('run2')
+
+    def test_complete_stage_of_an_earlier_run_does_not_block(self):
+        self.project.implement()
+        self.project.stage('review', 'Technical_Lead', 'review', 'review', 'testing', run='run2')
+        self.close_in('run2')
+
+    def test_open_closure_of_an_earlier_run_blocks_story_total(self):
+        self.project.until_testing()
+        self.open_stage('stage-4-closure', 'Orchestrator', 'closure', 'testing')
+        self.project.stage('stage-4-closure', 'Orchestrator', 'closure', 'testing', 'done', run='run2')
+        self.project.ok('start', '--stage', 'story_total', '--role', 'Orchestrator', '--kind', 'total', '--run', 'run2')
+        end = ('end', '--stage', 'story_total', '--role', 'Orchestrator', '--status', 'completed', '--model', 'm',
+               '--retro', 'clean', '--run', 'run2')
+        self.assert_blocked(2, 'run run1, stage stage-4-closure', *end)
+        self.assert_blocked(2, 'run run1', 'check', '--gate', 'next-story', story=NEXT)
+        self.end_in_run1('stage-4-closure', 'Orchestrator')
+        self.project.ok('check', '--gate', 'final', '--run', 'run2')
+        self.project.ok('check', '--gate', 'next-story', story=NEXT)
+
+    def test_story_total_counts_the_closure_of_an_earlier_run(self):
+        self.project.until_testing()
+        self.project.stage('stage-4-closure', 'Orchestrator', 'closure', 'testing', 'done')
+        self.project.stage('story_total', 'Orchestrator', 'total', 'done', 'done', run='run2')
+        self.project.ok('check', '--gate', 'final', '--run', 'run2')
+        self.project.ok('check', '--gate', 'next-story', story=NEXT)
+
+    def test_open_hotfix_of_an_earlier_run_blocks_its_late_closure(self):
+        self.project.until_testing()
+        self.close()
+        self.open_stage('hotfix-1', 'Developer', 'hotfix', 'done')
+        self.project.labels[STORY] = 'done'
+        start = ('start', '--stage', 'hotfix-closure', '--role', 'Orchestrator', '--kind', 'closure', '--run', 'run2')
+        self.assert_blocked(2, 'run run1, stage hotfix-1', *start)
+        self.end_in_run1('hotfix-1', 'Developer')
+        self.project.ok(*start)
+
+    def test_open_stage_before_a_hotfix_belongs_to_the_old_cycle(self):
+        self.open_stage('consult', 'Technical_Lead', 'consult', 'in-progress')
+        self.project.stage('hotfix-1', 'Developer', 'hotfix', 'done', 'review', run='run2')
+        self.project.stage('hotfix-closure', 'Orchestrator', 'closure', 'testing', 'done', run='run2')
+        self.project.stage('hotfix-total', 'Orchestrator', 'total', 'done', 'done', run='run2')
+
+    def open_stage(self, stage, role, kind, label):
+        self.project.labels[STORY] = label
+        self.project.ok('start', '--stage', stage, '--role', role, '--kind', kind)
+        if role != 'Orchestrator':
+            self.project.ok('session', '--stage', stage, '--role', role, '--session-id', 'agent-open')
+
+    def end_in_run1(self, stage, role):
+        self.project.ok('end', '--stage', stage, '--role', role, '--status', 'interrupted', '--model', 'm',
+                        '--retro', 'clean')
+
+    def story_in_run2(self):
+        self.project.stage('stage-1-implementation', 'Developer', 'implement', 'in-progress', 'review', run='run2')
+        self.project.stage('review', 'Technical_Lead', 'review', 'review', 'testing', run='run2')
+
+    def close_in(self, run):
+        self.project.stage('stage-4-closure', 'Orchestrator', 'closure', 'testing', 'done', run=run)
+        self.project.stage('story_total', 'Orchestrator', 'total', 'done', 'done', run=run)
+
     def close_at_done(self):
         self.project.stage('stage-4-closure', 'Orchestrator', 'closure', 'done', 'done')
         self.project.stage('story_total', 'Orchestrator', 'total', 'done', 'done')

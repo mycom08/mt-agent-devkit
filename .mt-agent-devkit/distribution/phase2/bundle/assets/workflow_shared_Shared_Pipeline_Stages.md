@@ -171,6 +171,8 @@ python .mt-agent-devkit/scripts/stage_transition.py end <common> --stage <stage>
 
 **Late closure.** A story that is `done` with no closure stage since its latest hotfix (else since its start) blocks the next one. Run `start --kind closure` for it with the run ID of its other stages, then `end`, then its `story_total` stage. The late closure stores its times as unavailable; never relabel the story or write records by hand.
 
+**Earlier runs.** A stage of the story left open in an earlier run since its latest hotfix blocks closure. Finish it with `end` and that run's ID, with `--status interrupted` if its worker did not finish.
+
 **State file.** The command writes `Stage`, `Updated` and the session line; the orchestrator writes the other fields.
 
 ## Telemetry collection — mandatory after every completed stage

@@ -241,6 +241,7 @@ class Pipeline:
                 errors.append("stage missing from the expected list: " + entry["stage"])
             if not self.has_row(entry):
                 errors.append("no telemetry row: {} ({})".format(entry["stage"], entry["telemetry_role"]))
+        errors += self.earlier_run_problems(run, story, skip_closing)
         by_key = {(entry["stage"], entry["role"]): entry for entry in started}
         matched = set()
         for item in listed:
@@ -277,17 +278,39 @@ class Pipeline:
         except (ValueError, OSError) as error:
             errors.append("retro: " + str(error))
 
-    def closing_entries(self, story, run=None):
-        """Closing stages of the current cycle; each hotfix start opens a new one."""
-        hotfix = max((entry.get("order", 0) for entry in self.ledger(story=story) if entry["kind"] == "hotfix"),
-                     default=0)
-        return [entry for entry in self.ledger(run, story)
-                if entry["kind"] in CLOSING_KINDS and entry.get("order", 0) >= hotfix]
+    def earlier_run_problems(self, run, story, skip_closing):
+        """A stage of this cycle from another run still needs its row, expected entry and retro record."""
+        errors = []
+        for entry in self.current_cycle(story):
+            if entry["run"] == run or (skip_closing and entry["kind"] in CLOSING_KINDS):
+                continue
+            found = []
+            if self.identity(entry) not in self.expected(entry["run"], story):
+                found.append("stage missing from the expected list")
+            if not self.has_row(entry):
+                found.append("no telemetry row")
+            try:
+                retro.check(self.root, self.provider, [self.identity(entry)])
+            except (ValueError, OSError) as error:
+                found.append("retro: " + str(error))
+            if found:
+                hint = "" if entry["ended"] else " (finish it with `end --run {}`)".format(entry["run"])
+                errors.append("run {}, stage {}{}: {}".format(entry["run"], entry["stage"], hint, ", ".join(found)))
+        return errors
 
-    def closing_rows(self, run, story):
-        closing = self.closing_entries(story, run)
+    def current_cycle(self, story):
+        """The story's stages in every run since its latest hotfix start, else since its start."""
+        entries = self.ledger(story=story)
+        hotfix = max((entry.get("order", 0) for entry in entries if entry["kind"] == "hotfix"), default=0)
+        return [entry for entry in entries if entry.get("order", 0) >= hotfix]
+
+    def closing_entries(self, story):
+        return [entry for entry in self.current_cycle(story) if entry["kind"] in CLOSING_KINDS]
+
+    def closing_rows(self, story):
+        closing = self.closing_entries(story)
         recorded = {entry["kind"] for entry in closing if self.has_row(entry)}
-        missing = ["no telemetry row: {} of {}".format(entry["stage"], story)
+        missing = ["no telemetry row: {} of {} (run {})".format(entry["stage"], story, entry["run"])
                    for entry in closing if not self.has_row(entry)]
         return missing + ["no {} row for {}".format("closure" if kind == "closure" else "story_total", story)
                           for kind in CLOSING_KINDS if kind not in recorded]
@@ -299,10 +322,10 @@ class Pipeline:
         if not others:
             return []
         latest = max(others, key=lambda entry: (entry["started_at"], entry.get("order", 0)))
-        run, previous = latest["run"], latest["story"]
-        reached_closure = any(entry["kind"] == "closure" for entry in self.closing_entries(previous, run))
+        previous = latest["story"]
+        reached_closure = any(entry["kind"] == "closure" for entry in self.closing_entries(previous))
         if reached_closure or self.status(previous) == "done":
-            return self.closing_rows(run, previous)
+            return self.closing_rows(previous)
         return []
 
 
@@ -518,7 +541,7 @@ def end(pipeline):
         pipeline.require_status(args.story, KINDS[entry["kind"]][1], "after the stage")
     if entry["kind"] == "total":
         errors, warnings = pipeline.problems(args.run, args.story)
-        require_clear(errors + pipeline.closing_rows(args.run, args.story), warnings)
+        require_clear(errors + pipeline.closing_rows(args.story), warnings)
     return entry
 
 
@@ -562,7 +585,7 @@ def check(pipeline):
         reached = any(entry["kind"] == "closure" for entry in entries)
         if gate == "final" and any(entry["kind"] != "refine" for entry in entries):
             if reached or pipeline.status(story) == "done":
-                errors += pipeline.closing_rows(args.run, story)
+                errors += pipeline.closing_rows(story)
     require_clear(errors, warnings)
     return {"gate": gate, "status": "clear", "stories": stories}
 
