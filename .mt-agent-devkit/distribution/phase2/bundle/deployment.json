@@ -157,15 +157,15 @@
     {
       "id": "rules/UI_UX_Designer_Rules.md",
       "path": "assets/rules_UI_UX_Designer_Rules.md",
-      "sha256": "0653146d87828a4da378d1bfabe8e9a5010d1f9adff8bf7d5fff32490df80707",
-      "bytes": 8818,
+      "sha256": "84277794187e4a68e4e0deae96a4b8db4510d5e835041067799563f7b4fa38fc",
+      "bytes": 8866,
       "kind": "template"
     },
     {
       "id": "instructions/business_analyst_instructions.md",
       "path": "assets/instructions_business_analyst_instructions.md",
-      "sha256": "300f0b00ec0795eb0514f9d8329f6b90e3279d5c424bdd4edbe298803df55ca3",
-      "bytes": 3970,
+      "sha256": "f8040a5fdbe9b03e03f0ea37564e4902225e6c7d992cb97f8d2ef3e4506adf6c",
+      "bytes": 4028,
       "kind": "template"
     },
     {
@@ -178,8 +178,8 @@
     {
       "id": "instructions/product_owner_instructions.md",
       "path": "assets/instructions_product_owner_instructions.md",
-      "sha256": "7ef607daeb73391966b974fb0e9373a08ad72446580e40eba013385811634360",
-      "bytes": 2536,
+      "sha256": "b5ec894d60b1e102b38fbbd6d593a4a1ed77431c4ec2646a9d9f009e75f16fef",
+      "bytes": 2594,
       "kind": "template"
     },
     {
@@ -199,8 +199,8 @@
     {
       "id": "instructions/ui_ux_designer_instructions.md",
       "path": "assets/instructions_ui_ux_designer_instructions.md",
-      "sha256": "80742628b62235e50a37b9cb9d6ffacda554ffc0ca43ce084afa0ad8e0259293",
-      "bytes": 4030,
+      "sha256": "9c617bbd9e365f92c58e7cee047c61eedc3f36e398185d0f5226e485ee296cc2",
+      "bytes": 4088,
       "kind": "template"
     },
     {
@@ -1074,8 +1074,8 @@
     {
       "id": "skills/dev-deliver",
       "path": "assets/skills_dev-deliver",
-      "sha256": "428a74c40c35a88923bbdfed1810b518595d303b705c97c3e9e5821c7197edfb",
-      "bytes": 1462,
+      "sha256": "378202df17929fba4f70f93abfa2abaaa4552d6a20880486c540d97e4b06983d",
+      "bytes": 1487,
       "kind": "template"
     },
     {
@@ -2607,8 +2607,8 @@
     {
       "id": "Read_Manifest.md",
       "path": "assets/Read_Manifest.md",
-      "sha256": "7e9a39774132dbad0577f893763a9985b6f3a56b723f7b4d443acd6fd9594d3f",
-      "bytes": 14343,
+      "sha256": "0b1d1217785df634e8943ce5f39dd0a2e9715268bef4b6125e8dd58f4f754a16",
+      "bytes": 14495,
       "kind": "contract"
     },
     {
