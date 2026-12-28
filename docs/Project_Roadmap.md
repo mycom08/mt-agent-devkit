@@ -2,14 +2,13 @@
 
 **Readers:** Product Owner, Business Analyst, orchestrator. Implementers do not read this file; it is not part of Project Priming.
 **Owner:** Product Owner
-**Last updated:** 2026-12-26
+**Last updated:** 2026-12-28
 
 One line per topic, linking to the topic's own roadmap or umbrella issue. Never list stories here; a topic's story list lives in its own roadmap. No dates. A topic moves bucket when its state changes, and a new topic is added when work on it starts.
 
 ## Now
 
 - UX foundation: project UX standard, feature design docs and pipeline enforcement for UI stories — [#233](https://github.com/mycom08/mt-agent-devkit/issues/233)
-- Harness structure review: find which pipeline stages, gates and rules current models still need, and plan experiments to test it — [#415](https://github.com/mycom08/mt-agent-devkit/issues/415)
 
 ## Next
 
@@ -22,6 +21,7 @@ One line per topic, linking to the topic's own roadmap or umbrella issue. Never 
 
 ## Done
 
+- Harness structure review: an inventory of pipeline stages, gates and rules with their reasons, and five experiment plans; no experiment was approved, and follow-ups are filed — [#415](https://github.com/mycom08/mt-agent-devkit/issues/415), [#424](https://github.com/mycom08/mt-agent-devkit/issues/424), [#425](https://github.com/mycom08/mt-agent-devkit/issues/425)
 - Prompt audit fixes (sprint 18): one owner per role action, orchestrator-only merges, test documents that keep the approval, safer cleanup and stale facts, and no version history in loaded files; all 17 findings were decided in [#414](https://github.com/mycom08/mt-agent-devkit/issues/414) — [#93](https://github.com/mycom08/mt-agent-devkit/issues/93), [#273](https://github.com/mycom08/mt-agent-devkit/issues/273), [#416](https://github.com/mycom08/mt-agent-devkit/issues/416), [#175](https://github.com/mycom08/mt-agent-devkit/issues/175)
 - Planning quality, agent cost and visibility (sprint 17): implementation plan template and skill, a refinement plan gate behind the `implementation_plan` setting, Haiku routing for approved small plans, agent tool limits, post-sync audit, project status reports and a quieter hook notice; not run live: the refinement plan stage and Haiku routing — [sprint-17 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-17)
 - Sprint-state and process fixes (sprint 16): shared sprint-state checks, a planned-story status, project-set sprint capacity, GitHub post and commit enforcement hooks and missing agent records; smoke tested on the testbed with Claude in GitHub mode, with the hooks not verified in native Antigravity or on Windows — [sprint-16 issues](https://github.com/mycom08/mt-agent-devkit/issues?q=label%3Asprint-16), [#385](https://github.com/mycom08/mt-agent-devkit/issues/385)
