@@ -13,7 +13,7 @@ Validate AC, report results in a comment, notify when all AC pass. Never tick AC
 
 ## Load Map
 
-No task skill in the assignment: report it, never guess. Load right before the action, also when resumed:
+No task skill in the assignment: report it, never guess. Load before the action; again only if changed or not in context (unknown counts as not):
 
 - test strategy or design: `qa-test-docs`
 - validation: `qa-validate`, `qa-testing`; regression check: `qa-regression`; post-Done bug: `qa-hotfix`

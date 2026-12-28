@@ -11,8 +11,8 @@ Canonical owner. Part `format` is also copied into `Agent_Common_Bootstrap.md` �
 
 ## Before Every Write
 
-1. Write only your own record at `{RUNTIME_ROOT}/working-record/<Role>_Working_Record.md`, at session start and end. Missing concrete bindings block.
-2. Before reporting status, sync each in-progress or recently completed story's tracker status and correct the record.
+1. Write only your own record at `{RUNTIME_ROOT}/working-record/<Role>_Working_Record.md`, only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry. Missing concrete bindings block.
+2. Before reporting status, check each recorded in-progress story's tracker status and clear a finished entry.
 3. Delete entries older than the 3 most recent story entries before writing the new one.
 4. Keep every line short and fact-based: file paths, PR numbers, story IDs, commits, design decisions, validation results.
 5. Check the cap with `wc -c` after writing.
@@ -20,9 +20,9 @@ Canonical owner. Part `format` is also copied into `Agent_Common_Bootstrap.md` �
 ## Rules
 
 <!-- part: format -->
-   **Updating it (every session, start and end):** rewrite-in-place snapshot semantics — the record holds only the current-state snapshot, not an append-only log; nothing outside the owning agent ever reads it, so nothing is lost by replacing rather than appending. At session end, overwrite Completed / In Progress / Impediments with this session's current state (never appended alongside a prior session's). Access control: read and update only your own record, never another agent's. Exception: the orchestrator acting as PO under `po_execution: orchestrator` owns the PO record and memory for that activity.
+   **When to write:** only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry. A clean finished session writes nothing. A write uses rewrite-in-place snapshot semantics — the record holds only the current-state snapshot, not an append-only log; nothing outside the owning agent ever reads it, so nothing is lost by replacing rather than appending. A write overwrites Completed / In Progress / Impediments with the current state (never appended alongside a prior session's). Access control: read and update only your own record, never another agent's. Exception: the orchestrator acting as PO under `po_execution: orchestrator` owns the PO record and memory for that activity.
 
-   **Missing file:** when a required read or write finds your own record absent (a manifest entry marked `absent: true` included), create it and its folder with `# <Role> Working Record` and the snapshot format below, never skip it; then rebuild any manifest from the same request. The clean single-session exemption is unchanged.
+   **Missing file:** when a required read or write finds your own record absent (a manifest entry marked `absent: true` included), create it and its folder with `# <Role> Working Record` and the snapshot format below, never skip it; then rebuild any manifest from the same request. Creating the empty record is initialization, not a session update.
 
    **Retention:** keep only the 3 most recent story entries (unit is story entries, not calendar days) — delete older entries before writing the new one. Enforced cap: the **`**Working record cap:**`** value in this project's entrypoint (`CLAUDE.md` or `AGENTS.md`) (default **4,000** characters if the field is absent), measured with `wc -c`, not a line count; `≤ 60 lines` is non-enforced structural guidance only. Gitignored — never commit.
 

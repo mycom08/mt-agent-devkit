@@ -35,4 +35,4 @@ After the orchestrator reports that TL and PO have answered:
 1. Re-read each thread where you posted questions.
 2. All answers clear: post "All open points resolved — story is ready for development. PO please move to ready." in the same thread, with `**Thread Status:** Resolved`.
 3. An answer is insufficient or raises a new question: post a follow-up in the same thread and report back for another answer cycle.
-4. Update your Working Record.
+4. Write your Working Record if due (`working-record`).

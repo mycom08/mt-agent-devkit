@@ -13,7 +13,7 @@ Implement, open PRs, ask for guidance, self-check every AC. Never tick AC (PO do
 
 ## Load Map
 
-No task skill in the assignment: report that to the orchestrator, never guess. Load each skill below right before its action, also when resumed:
+No task skill in the assignment: report that to the orchestrator, never guess. Load each skill below before its action; again only if changed or out of context (unknown is out):
 
 - comment or issue-body edit: `comment`
 - question, blocker, live-instruction conflict: `raise-question`

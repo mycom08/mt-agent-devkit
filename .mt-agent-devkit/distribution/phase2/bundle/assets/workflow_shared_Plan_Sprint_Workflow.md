@@ -116,7 +116,7 @@ Before spawning any agent, the orchestrator resolves the sprint context.
    - **Strict mode:** for each new story, increment `story_counter.txt`, write `{RUNTIME_ROOT}/docs/stories/ST-XXXXXX.md` with `**Status:** open`, `**Sprint:** sprint-N`, `**Feature:**`, `**Phase:**`, and immutable `**Project Base Branch:** <selected branch>` fields set; the execution `**Base Branch:** sprint-N-dev` is recorded only after strict pre-flight verifies it; report file paths to PO
    - **Roadmap-sourced stories:** when a story is drafted from a roadmap doc, echo the roadmap's phase number as a separate `**Roadmap Phase:** Phase N — <theme>` line in the body. The roadmap phase is a global, cross-repo thematic sequence; the `sprint-N` label is this repo's own local execution counter (starting at 1) — the two are independent numbering systems and must not be conflated
 5. PO deletes `{RUNTIME_ROOT}/tmp/PO_questions.md` if it exists
-6. PO updates Working Record
+6. PO writes its Working Record only if a `working-record` write condition applies
 7. **Workflow review (orchestrator):** check whether `{RUNTIME_ROOT}/tmp/plan_observations.md` exists
    - If **exists**: present each observation as a proposed improvement to the user; apply approved changes to this workflow file; delete the file
    - If **does not exist**: no action needed
@@ -134,7 +134,7 @@ Before spawning any agent, the orchestrator resolves the sprint context.
 - **Parallel agents** — when multiple agents must answer questions, spawn/resume them in a single message simultaneously
 - **Dependency order** — respect a roadmap's dependency graph; a GitHub-mode feature without a `plan/` roadmap orders by `phase-N`, `**Depends on:**`, then priority; otherwise priority label (`Must-Have` → `Should-Have` → `Nice-to-Have`)
 - **Loop limit** — max 3 question-answer cycles before escalating to user
-- **Completion reports** — each agent returns max 5 bullets; details go in Working Records. Agents may append an optional `**Observations:**` section for workflow friction (unclear instructions, rule gaps, uncovered edge cases); orchestrator appends each item to `plan_observations.md`, prefixed with the agent role
+- **Completion reports** — each agent returns max 5 bullets; details go on the story or PR. Agents may append an optional `**Observations:**` section for workflow friction (unclear instructions, rule gaps, uncovered edge cases); orchestrator appends each item to `plan_observations.md`, prefixed with the agent role
 - **Stop conditions** — the user declines to continue after sprint-label violations; current sprint not done; next sprint already planned; GitHub mode: a feature with no backlog stories and no `plan/` roadmap; questions unresolved after 3 cycles; scope decision requires user judgment
 - **Roadmap reconciliation backstop** — Stage 1 step 7 (features with a `plan/` roadmap only) checks every story the roadmap defines against tracked issues/stories via the `**Roadmap Source:**` marker, before Stage 2 selects candidates. This is a lightweight drift-catcher, not the primary drain mechanism — that happens at roadmap authoring time, see the `po-roadmap-drain` skill. On drift, PO drains the missing stories on the spot rather than blocking the plan.
 - **Observations** — whenever the orchestrator makes a judgment call not covered by this workflow, append a one-line bullet to `{RUNTIME_ROOT}/tmp/plan_observations.md` (create the file if it does not exist). These are reviewed at the end of Stage 4.

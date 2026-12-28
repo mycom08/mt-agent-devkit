@@ -32,11 +32,11 @@ Question, decision or finding.
 1. **Decision-first.** The first line states the decision or outcome. Rationale follows, at most 2–3 sentences per point.
 2. **One topic per comment.** Answer the questions asked and nothing else. A finding that surfaces while answering posts as its own comment with its own Thread Status; a bundled thread cannot be resolved while any of its topics stays open. Replying to several questions genuinely asked together is fine.
 3. **Length cap: about 150–200 words**, checked with `wc -w` at the Commenter gate. **Draft to the shape, not to the counter:** one short paragraph per topic (decision, one-line why, pointer). If the check fails by more than a little, you bundled a second topic or pasted a transcript: remove it whole, do not compress everything. Role exemptions are named in the role's own rules.
-4. **Evidence by pointer, not transcript.** Applies to issue and PR comments alike. Cite what was checked (file or doc name plus a one-line result); full logs go in your working record. **Never paste command output, check transcripts or verification logs.**
+4. **Evidence by pointer, not transcript.** Applies to issue and PR comments alike. Cite what was checked (file or doc name plus a one-line result); full logs stay out of comments. **Never paste command output, check transcripts or verification logs.**
    > **Single carve-out:** the literal `gh pr checks <PR-number>` output that the Reviewer gate (`Story_Standard.md §12`) requires in a **PR approval comment**. Nothing else may be pasted, in any comment, by any role. Strict mode has no PRs, so nothing is exempt there.
 5. **Body edits are announced, not reproduced.** When a comment's decision is written into the story body in the same pass, state which section changed, what kind of change and why, never the resulting body text, which would go stale at the next edit. Example: "AC6 reworded — added an X carve-out, per the reviewer's point that <reason>. Body updated." The body edit itself follows `Story_Standard.md §3` (Body Amendments).
 6. **Corrections state the delta only.** What changed, what didn't, one-line why.
-7. **No comments about comments.** If a prior comment lacked substance, put the substance in your working record and post one pointer line.
+7. **No comments about comments.** If a prior comment lacked substance, post one pointer line to where the substance is.
 8. **One close-out per thread.** Post the resolved or ready hand-off line once; never restate it.
 9. **Default format:** compact bullets, claim → source checked → verdict. Not a license for thinner review.
 

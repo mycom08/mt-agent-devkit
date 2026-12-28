@@ -13,7 +13,7 @@ The `comment` skill owns the template, Thread Status, writing rules, prefix bans
   - **GitHub mode:** a comment on the GitHub Issue.
   - **Strict mode:** an entry in the story file's `## Comments` section (`{RUNTIME_ROOT}/docs/stories/ST-XXXXXX.md`, format in `Strict_Mode_Story_Guide.md`).
 - **Body edits.** The same-pass body update rule belongs to `comment` (Thread and body). PO-only: write the edit through `po-write-story`; a story-body decision is the decision itself, at most 5 lines, with a pointer to the resolving comment: current truth, no supersession notes (`Story_Standard.md §3`, Body Amendments).
-- **Working Record.** A comment is part of the PO activity it serves; the record is updated at that activity's start and end (`po-core`), not per comment.
+- **Working Record.** A comment is part of the PO activity it serves; the record is written only under that activity's write conditions (`po-core`), never per comment.
 
 ## Before Each Post
 

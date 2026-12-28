@@ -41,10 +41,10 @@ Every PO touchpoint routes on the pinned `PO Execution` value. `subagent` keeps 
 **Forced spawns.** Plan Sprint and Stage 3 with QA as the implementer spawn a Product Owner in both modes. Never run them inline: planning is not delegated, and with QA as the implementer the spawned PO is the only independent evidence producer, so inline validation would certify the orchestrator's own merge gate.
 
 **Inline PO activity procedure.** For every inline row above:
-1. **Skills, at the point of use.** Load each skill immediately before the action it governs, never all at the start of the activity: `po-core` when the activity starts; `po-answer-questions` before writing an answer; `po-comment` (with `comment`) before each post; `po-write-story` only when an AC or other body text is about to change; `po-promote-ready` before each promotion; `po-verify-close` before closure. Also load any skill a loaded skill's `**Requires:**` line names that is not already loaded. When other work has passed since a skill was read, read it again before its action. Read the canonical file `.mt-agent-devkit/skills/<name>/SKILL.md` in full; a provider without verified native skill discovery always reads that path (a skill directory does not prove discovery).
+1. **Skills, at the point of use.** Load each skill immediately before the action it governs, never all at the start of the activity: `po-core` when the activity starts; `po-answer-questions` before writing an answer; `po-comment` (with `comment`) before each post; `po-write-story` only when an AC or other body text is about to change; `po-promote-ready` before each promotion; `po-verify-close` before closure. Also load any skill a loaded skill's `**Requires:**` line names that is not already loaded. Read a skill again only if it changed or is no longer in context; after compaction or in a new session it counts as not in context. Read the canonical file `.mt-agent-devkit/skills/<name>/SKILL.md` in full; a provider without verified native skill discovery always reads that path (a skill directory does not prove discovery).
 2. **Pipeline state.** When the workflow keeps a state file, set `po_session: inline` and append one entry to `**PO Skills:**` naming the activity and the skills loaded (e.g. `stage4-closure: po-core, po-verify-close, po-comment, comment`).
 3. **PO memory.** At the run's first PO activity, read `{RUNTIME_ROOT}/memory/Product_Owner_Memory.md` in full and record `**PO Memory:** read` in the state file. Write durable facts in the PO format, `## Stored Facts`, per `Agent_Common_Read_On_Demand.md §1` (fetch that section before the first write).
-4. **PO Working Record.** Update `{RUNTIME_ROOT}/working-record/Product_Owner_Working_Record.md` at the start and end of each inline activity, in the `Agent_Common_Bootstrap.md §1` format: one inline activity counts as one PO session (`po-core` rules). Stage 4 closure skips it, as a spawned closure PO does.
+4. **PO Working Record.** Write `{RUNTIME_ROOT}/working-record/Product_Owner_Working_Record.md` only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry, in the `Agent_Common_Bootstrap.md §1` format (`po-core` rules). Stage 4 closure skips it, as a spawned closure PO does.
 5. **Separate state.** The orchestrator's own Working Record and state stay unchanged: PO facts never go into orchestrator state, and orchestrator state never goes into PO records.
 6. **Retro identity.** The completion identity's role is `Orchestrator`, the actual actor, per `Agent_Common_Bootstrap.md §7`. Never record an unspawned `Product_Owner` identity.
 7. **Telemetry.** Write exactly one Schema v1 row per inline activity through `python .mt-agent-devkit/scripts/telemetry.py harness`: metadata `role: PO`, `session_mode: orchestrator_inline`, the orchestrator's model, and no `session_final_tokens`, so the row records `usage_source: unavailable`. `story_id` is the story served (the sprint label for a multi-story activity); `stage` names the activity and, for a repeated cycle, its number (e.g. `refine-stage2-c2`). Never extract, capture boundaries or estimate inline usage.
@@ -90,83 +90,9 @@ When any spawned agent completes and returns to the orchestrator, it **must** li
 4. Any blockers or open items
 5. Next action required (if any)
 
-Detailed activity logs go in the agent's Working Record — not in the orchestrator message. The orchestrator relays a brief status update to the user after each stage.
+Detail goes on the story or PR, not in the orchestrator message. The orchestrator relays a brief status update to the user after each stage.
 
 **Agent observations (optional):** After the 5 bullets, an agent may append an `**Observations:**` section listing any workflow friction it encountered — unclear instructions, gaps in the rules, edge cases not covered. One line per item. The orchestrator appends each observation to the `Observations:` field in the pipeline state file, prefixed with the agent role (e.g., `[Developer] <observation>`). Agents should only report genuine friction, not commentary on their own work.
-
----
-
-## Token-Trace Log (devkit-internal only — deliberately not mirrored to `templates/`)
-
-**This section is the sole home of the trace convention.** No agent rules file carries it: the directive
-travels in the spawn prompt, not via a rule an agent has to fetch. That is deliberate — a trace must
-account for the agent's own pre-work reads, which happen before any rule could be read, so any agent-side
-placement is either circular (on-demand) or charges every spawn for a convention most spawns never use
-(bootstrap; measured, and it did not improve the traces). Never write a spawn prompt that asks for a trace
-without including the block below — an agent that is not given the format will not produce one.
-
-**Why devkit-only.** Observability for our own team's spawn cost, not a designed target-project feature —
-`Agent_Common_template.md` does not carry it and neither does any template. Intentional
-`Project_Priming_Read_On_Demand.md §15`-style divergence.
-
-> **Two similarly-named directories — do not confuse them.** `token-trace_sprint/` holds the per-story
-> trace **output** written by agents and is gitignored; it accumulates over a sprint and is cleared at
-> sprint end. `tokentrace/` (no hyphen) holds the **tooling** — `token_cost.sh` and its README — and is
-> committed. The `_sprint` suffix exists to keep the two apart at a glance.
-
-### What you paste into the spawn/resume prompt
-
-Include this verbatim when you want a trace from a spawned or resumed pipeline agent (Developer,
-Technical Lead, QA, Product Owner, Business Analyst, UI/UX Designer):
-
-> Before reporting back, write a step trace to
-> `{RUNTIME_ROOT}/token-trace_sprint/<StoryID>_<RoleTag>_steps_done.md` (`RoleTag`: `dev`, `TL`,
-> `qa`, `po`, `ba`, `uiux` — never share a file across roles or stories; gitignored, never commit).
-> Format:
-> ```markdown
-> # <StoryID> — <Role> Step Trace
->
-> **Session:** spawn | resume
-> **Round:** <1 for first entry; increment per loop-back>
-> **Steps:** <count of step lines below>
->
-> - Step 1: <what you did> — ~<N> tokens approx (<why, e.g. "read Agent_Common_Bootstrap.md + own rules + memory">)
-> - Step 2: <what you did> — ~<N> tokens approx
-> ...
-> **Estimated total:** ~<sum of the step values above — add them up; do not estimate the total separately>
-> **Actual total (orchestrator-reported):** <left blank — the orchestrator fills this in>
-> ```
-> Base each estimate on a visible proxy (files read, tool calls made, comment length written) — never a
-> guess pulled from nowhere, and never present a step estimate as exact; you have no introspective access
-> to your real per-step usage. Your estimates will run well under the orchestrator-reported actual, which
-> also includes per-turn fixed overhead (system prompt, tool schemas, injected reminders), your own output
-> and reasoning tokens, and any retried or failed calls — none of which are visible to you. That gap is
-> expected; don't spend tokens re-deriving or apologising for it.
-
-**Why the `Session:` field matters.** Spawn-vs-resume is the largest single cost lever you have — a resumed
-round skips all pre-work reads and re-establishes no context, and has measured several times cheaper per
-step than a cold spawn. The "Session reuse" rule in `Sprint_Workflow.md` depends on it; this field is what makes it
-verifiable rather than assumed.
-
-### What you do after the agent completes
-
-Append the real `subagent_tokens` figure to the same file — the one real number in it; every line above is
-the agent's own approximation.
-
-**Record the reported figure verbatim, and label what it covers.** On a **resumed** session the reported
-`subagent_tokens` has been observed to be a session-lifetime cumulative, not the cost of that call alone.
-Never silently write a subtracted figure as if it were reported. Write both, labelled:
-
-```md
-**Actual total (orchestrator-reported):** <figure exactly as reported> (session-cumulative | per-call)
-**This round (derived):** <cumulative minus the prior round's recorded figure — omit on round 1>
-```
-
-If the completion report does not make clear which of the two it is, write `(unlabelled)` rather than
-guessing. A derived number presented as a measurement is worse than an honest gap. Treat
-`subagent_tokens` as unresolved in general: rounds have reported 70,652 / 77,975 / 77,274 where round 3
-made zero tool calls and still came in lower than round 2, so it is neither per-call nor strictly
-cumulative. Do not derive from it beyond the labelled subtraction above.
 
 ---
 
@@ -176,13 +102,13 @@ Trigger: user says **"run harness benchmark"** (aliases: "benchmark the harness"
 
 Read `.claude/agents/working/enhancement/Harness_Benchmark_Guide.md` and follow it. It covers baseline choice, story selection, the four kinds of state that survive a branch checkout and contaminate the second arm, the runbook, and the traps in reading the result.
 
-Devkit-internal, like the trace convention above. **Never give this file to a spawned agent** — an agent that knows it is being benchmarked changes what it reads. The agent gets its arm's issue and the trace block, nothing else.
+Devkit-internal. **Never give this file to a spawned agent** — an agent that knows it is being benchmarked changes what it reads. The agent gets its arm's issue, nothing else.
 
 ---
 
 ## Orchestrator Working Record
 
-**Location:** `{RUNTIME_ROOT}/working-record/Orchestrator_Working_Record.md` — gitignored, same folder and rewrite-in-place snapshot format as agent working records (see `Agent_Common_Bootstrap.md` for the full spec: **Completed / In Progress / Impediments** overwritten in place each write, not appended alongside the prior entry).
+**Location:** `{RUNTIME_ROOT}/working-record/Orchestrator_Working_Record.md` — gitignored, same folder and rewrite-in-place snapshot format as agent working records, with its own write timing below (see `Agent_Common_Bootstrap.md` for the format spec: **Completed / In Progress / Impediments** overwritten in place each write, not appended alongside the prior entry).
 
 **Retention:** keep only the **3 most recent entries** — the retention unit is a distinct piece of work, not a calendar day. Most entries are keyed `**Story:** ST-XXXXXX`; an entry with no single owning story (an `apply retros` batch, an `update project` run, a multi-story sprint stage) is keyed by that workflow name and date instead, e.g. `**Story:** apply retros — 2026-07-30`. Delete older entries before writing a new one. Enforced cap is **≤ 10,000 characters** (`wc -c`), not a line count. Apply the same inclusion test as `Agent_Common_Bootstrap.md`: *would the next session take a different action if this line were missing?*
 

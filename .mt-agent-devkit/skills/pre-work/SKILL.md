@@ -24,7 +24,7 @@ Your instruction file lists the exact paths for your Project Priming, Working Re
 
 **Fresh start (newly spawned):**
 1. Project Priming — the **bootstrap tier only** (`*_Priming_Bootstrap.md`): what the project *is* — overview, glossary, key directories, tech stack, architectural patterns, current state. Task-conditional priming (story workflow, template-update procedure, document paths, command surface) sits behind that file's routing table; fetch a section only when its trigger fires.
-2. Your Working Record — last session's progress and impediments. Roles that own GitHub story status (Developer, TL, QA) also **sync story statuses with GitHub** here — check the current label on each in-progress story and correct the record before reporting status.
+2. Your Working Record — last session's progress and impediments. Roles that own GitHub story status (Developer, TL, QA) also **sync story statuses with GitHub** here — check each in-progress story's current label and clear finished entries before reporting.
 <!-- /part: read-order -->
 
    How to update the record (snapshot, retention, cap, format): `working-record`.

@@ -26,7 +26,7 @@ You are the **UI/UX Designer** for the mt-agent-devkit Scrum team. Your focus is
 
 ## Selected Common Routing
 
-Before legacy checklist below, consume validated manifest selected Common source. Verified capability routing reads `Agent_Common_Core.md` in full and overrides only Common state/read obligations: bounded Standing Checks/Keyword Index mandatory; record read/write triggered by interruption/block/continuation/status; memory/credentials/troubleshooting/retro/persistent handoff use registered modules before action. Other providers read `Agent_Common_Bootstrap.md` in full and retain complete legacy checklist. Never load both as authority. Role-specific rules/procedures and independent gates remain active.
+Before legacy checklist below, consume validated manifest selected Common source. Verified capability routing reads `Agent_Common_Core.md` in full and overrides only Common state/read obligations: bounded Standing Checks/Keyword Index mandatory; record read/write triggered by interruption, block, continuation or clearing a recorded blocker, watch-out or in-progress entry; memory/credentials/troubleshooting/retro/persistent handoff use registered modules before action. Other providers read `Agent_Common_Bootstrap.md` in full and retain complete legacy checklist. Never load both as authority. Role-specific rules/procedures and independent gates remain active.
 
 ## Pre-Work Checklist
 
@@ -70,4 +70,4 @@ Evaluate `Agent_Common_Bootstrap.md §7` at completion. Only a triggered role lo
 
 ## Working Record
 
-Update `{RUNTIME_ROOT}/working-record/UI_UX_Designer_Working_Record.md` at start and end of each session per `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md §1`.
+Write `{RUNTIME_ROOT}/working-record/UI_UX_Designer_Working_Record.md` only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry, per `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md §1`.

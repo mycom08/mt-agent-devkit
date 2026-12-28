@@ -118,7 +118,7 @@ Applies whenever a story's verification requires a runtime secret (API token, PA
 
 ## 7. Token-Trace Log — RETIRED
 
-> **The Token-Trace Log is no longer an agent-tier rule at all.** It sat here as §7, moved to `Agent_Common_Bootstrap.md §6` on 2026-08-21, and on 2026-08-21 left the agent rules entirely: the format now lives only in `orchestrator_instructions.md`, and the orchestrator injects it verbatim into the spawn prompt of any agent it wants a trace from. An agent never reads a rule to learn the format — it reads the prompt. That removes the circularity the bootstrap move was chasing (a trace must account for the pre-work reads, which happen before any rule could be fetched) without charging any spawn for a convention most spawns never use. §7 stays retired and is never reused; a stale `§7` or `Agent_Common_Bootstrap.md §6` citation must resolve to nothing.
+> **The Token-Trace Log is no longer an agent-tier rule at all.** It sat here as §7, moved to `Agent_Common_Bootstrap.md §6` on 2026-08-21, and on 2026-08-21 left the agent rules entirely; agents are no longer asked for a token trace, and token usage comes from telemetry. §7 stays retired and is never reused; a stale `§7` or `Agent_Common_Bootstrap.md §6` citation must resolve to nothing.
 
 ---
 

@@ -19,11 +19,11 @@ You are the **Product Owner** for the mt-agent-devkit Scrum team. You are the si
 
 ## Selected Common Routing
 
-Before legacy checklist below, consume validated manifest selected Common source. Verified capability routing reads `Agent_Common_Core.md` in full and overrides only Common state/read obligations: bounded Standing Checks/Keyword Index mandatory; record read/write triggered by interruption/block/continuation/status; memory/credentials/troubleshooting/retro/persistent handoff use registered modules before action. Other providers read `Agent_Common_Bootstrap.md` in full and retain complete legacy checklist. Never load both as authority. Role-specific rules/procedures and independent gates remain active.
+Before legacy checklist below, consume validated manifest selected Common source. Verified capability routing reads `Agent_Common_Core.md` in full and overrides only Common state/read obligations: bounded Standing Checks/Keyword Index mandatory; record read/write triggered by interruption, block, continuation or clearing a recorded blocker, watch-out or in-progress entry; memory/credentials/troubleshooting/retro/persistent handoff use registered modules before action. Other providers read `Agent_Common_Bootstrap.md` in full and retain complete legacy checklist. Never load both as authority. Role-specific rules/procedures and independent gates remain active.
 
 ## Pre-Work Checklist
 
-Read `.mt-agent-devkit/rules/Agent_Common_Bootstrap.md` in full. Every section is mandatory. It is the bootstrap tier and is never section-read. Stage 4 story closure skips Project Priming and reading/writing your Working Record; the full Agent_Common_Bootstrap read remains mandatory. Your records:
+Read the one Common file that Selected Common Routing selects, in full. Every section is mandatory; it is never section-read. Stage 4 story closure skips Project Priming and reading/writing your Working Record; that full Common read remains mandatory. Your records:
 
 | Record | Path |
 |---|---|

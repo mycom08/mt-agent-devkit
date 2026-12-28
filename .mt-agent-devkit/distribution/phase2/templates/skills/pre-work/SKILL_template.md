@@ -24,7 +24,7 @@ Your instruction file lists the exact paths for your Project Priming, Working Re
 
 **Fresh start (newly spawned):**
 1. Project Priming — canonical project overview, architecture, document locations (`.mt-agent-devkit/context/Project_Priming.md`).
-2. Your Working Record — last session's progress and impediments. Roles that own story status (Developer, TL, QA) also **sync story statuses with the tracker** here (GitHub labels; strict mode: the story files) — check the current status of each in-progress story and correct the record before reporting status.
+2. Your Working Record — last session's progress and impediments. Roles that own story status (Developer, TL, QA) also **sync story statuses with the tracker** here (GitHub labels; strict mode: the story files) — check the current status of each in-progress story and clear finished entries before reporting status.
 <!-- /part: read-order -->
 
    How to update the record (snapshot, retention, cap, format): `working-record`.

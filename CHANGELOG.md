@@ -31,6 +31,7 @@ own tag (e.g. `[Retro #52]`, `[Enhancement #55]`) in place of a story ID.
 - [ST-000414] Recorded the verdict, decision and follow-up issue for all 17 prompt audit findings (devkit docs only; nothing shipped changes).
 - [ST-000175] Rules and priming files now carry only their current version, and pipeline and story rules no longer carry past-incident notes.
 - [ST-000415] Listed the structural parts of the harness with a proposal for each, and planned the experiments that would test simplifying them (devkit docs only; nothing shipped changes).
+- [ST-000424] Agents re-load a skill only when it changed or left context, role agents write a Working Record only for unfinished work or to clear a recorded entry, the Product Owner reads one Common rules file at story closure, and agents are no longer asked to estimate their own token use; after upgrading, run `sync devkit` and start a new session.
 
 ### Bug Fixes
 

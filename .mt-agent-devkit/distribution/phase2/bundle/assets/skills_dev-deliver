@@ -18,7 +18,7 @@ description: Developer delivery after the PR opens - PR-opened comment, status t
 ## 2. Fix Rounds (TL feedback)
 
 1. Address each review item on the dev branch.
-2. Load and re-run `pre-pr-gate` before every fix push, even in a resumed session.
+2. Re-run `pre-pr-gate` before every fix push; load it again only if it changed or is no longer in context.
 3. Push, then re-request review with a short fix summary on the PR.
 
 ## 3. After TL Approval

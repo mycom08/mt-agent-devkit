@@ -58,9 +58,9 @@ If the assignment names no task skill, report that to the orchestrator rather th
 
 | Situation | What is loaded |
 |---|---|
-| Same session resumed, skills unchanged | Spawn-time skills are not re-read. Point-of-use skills **are** re-read right before their action (for example `pre-pr-gate` before a fix push) |
+| Same session resumed, skills unchanged and still in context | Nothing is re-read. A point-of-use skill is loaded before the action it governs, and again only if it changed or is no longer in context |
 | Session expired, or a fresh spawn | The full spawn set again, then point-of-use skills as normal |
-| A skill file changed since it was read (sync or merge mid-sprint), or provenance is unknown | Re-read it; unknown counts as changed |
+| A skill file changed since it was read (sync or merge mid-sprint), is no longer in context (compacted context, new session), or provenance is unknown | Re-read it; unknown counts as changed and not in context |
 
 ---
 
@@ -81,4 +81,4 @@ Evaluate retro detection (`retro`) at completion. Only a triggered role loads `r
 
 ## Working Record
 
-Update `{{AGENT_DIR_PREFIX}}/agents/working-record/Technical_Lead_Working_Record.md` at the start and end of each session; load `working-record` before every write.
+Write `{{AGENT_DIR_PREFIX}}/agents/working-record/Technical_Lead_Working_Record.md` only when work is interrupted, blocked or continues in another session, or to clear a recorded blocker, watch-out or in-progress entry; load `working-record` before every write.
