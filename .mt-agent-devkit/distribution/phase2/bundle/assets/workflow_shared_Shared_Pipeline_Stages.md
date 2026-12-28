@@ -157,7 +157,7 @@ python .mt-agent-devkit/scripts/stage_transition.py end <common> --stage <stage>
 | `implement` | Stage 1 | ready, in-progress | review |
 | `review` | Stage 2, re-reviews | review, testing | review, testing |
 | `qa` | Stage 3, re-checks | testing | testing |
-| `closure` | Stage 4 | testing | done |
+| `closure` | Stage 4 | testing (done for a late closure) | done |
 | `total` | Stage `story_total` | done | done |
 | `fix` | fix round | in-progress, review, testing | review, testing |
 | `hotfix` | post-Done fix | done, hotfix | review |
@@ -168,6 +168,8 @@ python .mt-agent-devkit/scripts/stage_transition.py end <common> --stage <stage>
 **Exit codes.** `0` done. `2` blocked: fix the reported cause, never write the missing record by hand. `3` wrong status: `start` wrote nothing, `end` recorded the stage; correct the status before continuing, since the command never changes it. `4` a worker may already exist: find it and record its handle with `session`, or, after confirming there is none, run `session` with `--no-worker` and repeat `start`. Repeating `start` or `end` completes only what is missing.
 
 **Gates.** Closure `start` stops when an earlier stage has no row or retro record. The first `start` of a story stops when the previous story reached closure without its closure and `story_total` rows. `story_total` `end` checks its whole story, which covers the last story of a run. Run `check <common> --gate resume` when resuming (it reports a stale `Stage` and `PENDING` sessions), `--gate next-story` before Stage 0 overwrites the state, and `--gate final` (without `--story` for the whole run) before the state file is deleted. A story started before this command only gets warnings.
+
+**Late closure.** A story that is `done` with no closure stage blocks the next one. Run `start --kind closure` for it with the run ID of its other stages, then `end`, then its `story_total` stage. The late closure stores its times as unavailable; never relabel the story or write records by hand.
 
 **State file.** The command writes `Stage`, `Updated` and the session line; the orchestrator writes the other fields.
 
@@ -234,7 +236,7 @@ These observable triggers route to the shared waiting contracts; Canonical read 
    - **Strict mode:** Agent reads `{RUNTIME_ROOT}/docs/stories/ST-XXXXXX.md` directly
 4. **New `status:ready` entry that has not passed interrupted Stage 1 recovery, before the first story status or product write** → run `branch_preflight.py create` for the branch named in Story Base Preflight, passing its full verified Base SHA and, in GitHub mode, its full Remote Base SHA as `--expected-remote-sha`. `create` repeats inspection; a BLOCKED result stops for direction without stash, reset, rebase, or auto-repair. Record the story branch only after successful full-SHA verification. **Resumed `status:in-progress` entry:** use the recorded stage, story branch, and session; do not call `create` again. If the recorded branch or state cannot be verified, stop for state recovery before any write.
 5. **Strict mode:** its one story branch is `story/<external-id>-<slug>` (or `story/ST-XXXXXX-<slug>`) from the verified `sprint-N-dev` base. Do not create or switch to a second story branch.
-6. **After successful branch creation on a new entry** → write `impl_session: <session_handle>` to state, then update story status to `in-progress`:
+6. **After successful branch creation on a new entry** → have `stage_transition.py session` write `impl_session` (the implementer handle) to state, then update story status to `in-progress`:
    - **GitHub mode:** update story label to `status:in-progress`
    - **Strict mode:** edit `**Status:** in-progress` in the story MD file
 7. **CI/CD check:**
@@ -340,7 +342,7 @@ After the implementer reports completion, append a bullet to `Observations:` for
 
 ### Behavioral path (`Type: behavioral`)
 
-1. **Spawn** the reviewer agent based on the routing table in Stage 0; save its `session_handle` as `reviewer_session`
+1. **Spawn** the reviewer agent based on the routing table in Stage 0; record its handle with `stage_transition.py session` (`reviewer_session`)
    - Default: **Technical Lead** reviews (**policy: design-review**)
    - Exception: if `Implementer` is `Technical Lead` → **Developer** does peer review (**policy: standard**)
    - If Stage 1 reported `Outcome: verification-only` → right-size effort: read the implementer's cited evidence directly and perform **one** targeted spot-check instead of a full environment re-verification; escalate to full re-verification only if there's a specific reason to distrust the evidence. Default to **policy: standard** instead of opus for verification-only reviews.
@@ -388,7 +390,7 @@ Append a bullet to `Observations:` for each item that did **not** happen:
 
 ### Behavioral path (`Type: behavioral`)
 
-5. **Spawn** QA agent (**policy: standard**); save its `session_handle` as `qa_session`
+5. **Spawn** QA agent (**policy: standard**); record its handle with `stage_transition.py session` (`qa_session`)
 6. QA reads its validated manifest: `qa_instructions.md`, the Common skills and `qa-core`, `QA_Memory.md`, then `qa-validate` and `qa-testing`
 7. QA validates story acceptance criteria, runs test scenarios, checks regression risk
    - If Stage 1 reported `Outcome: verification-only` → read the implementer's cited evidence and perform **one** targeted spot-check instead of a full environment re-verification; escalate to full re-verification only if there's a specific reason to distrust the evidence. Skip the test-scenario document per the verification-only exception in `qa-testing`.
@@ -473,7 +475,7 @@ Append a bullet to `Observations:` for each item that did **not** happen:
 
 **`PO Execution: orchestrator`:** do not spawn. The orchestrator closes the story inline as PO per the orchestrator instructions' inline PO activity procedure: load `po-core`, `po-verify-close` and `po-comment`, each at its point of use; set `po_session: inline` and append `stage4-closure: po-core, po-verify-close, po-comment, comment` to `PO Skills`; read `Product_Owner_Memory.md` if this is the run's first PO activity; then perform step 3 below in full, including the judgement checks the merge pre-check does not cover (Definition of Done and open comments, backward compatibility, elevated verification). Skip the PO Working Record, record the completion identity with role `Orchestrator`, and write one `orchestrator_inline` telemetry row (stage `stage4-closure`). A scope change found here follows the Scope-Change Escalation. **`PO Execution: subagent`:** steps 1–5 below, unchanged.
 
-1. **Spawn** Product Owner agent (**policy: closure**, manifest task `closure`); save its `session_handle` as `po_session` (resume via `po_session` if still active from a previous story in this sprint); name the `po-verify-close` skill in the assignment
+1. **Spawn** Product Owner agent (**policy: closure**, manifest task `closure`); record its handle with `stage_transition.py session` (`po_session`) (resume via `po_session` if still active from a previous story in this sprint); name the `po-verify-close` skill in the assignment
 2. PO reads for closure only — **skip Project_Priming and reading/writing the Working Record**: the one Common file that Selected Common Routing in the PO instructions selects (full file, every section mandatory), `{RUNTIME_ROOT}/memory/Product_Owner_Memory.md`, and the `po-core`, `po-verify-close` and `po-comment` skills
 3. PO verifies acceptance and closes the story per `po-verify-close` (`.mt-agent-devkit/skills/po-verify-close/SKILL.md`): acceptance questions, evidence check including the elevated-verification and implementer = validator closure signals, AC ticking (`--body-file` in github mode; the story MD in strict mode), `status:done` and close (strict mode: `**Status:** done` plus a closure comment entry in the story MD `## Comments`)
 4. PO evaluates/completes its own metadata under `Agent_Common_Bootstrap.md §7`; only required triggers load/write its contribution before handoff.

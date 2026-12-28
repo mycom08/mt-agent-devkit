@@ -259,6 +259,9 @@ class Pipeline:
         for key, value in re.findall(r"^- (\w+_session):[ \t]*(\S+)", state or "", re.M):
             if value not in sessions and value not in (PENDING, "inline"):
                 orphan.append("session ID without a recorded start: " + key)
+        if predates:
+            listed = [item for item in listed if (item["stage"], item["role"]) in by_key
+                      or retro.record_path(self.root, item).is_file()]
         self.check_retro(story, listed, by_key, skip_closing, errors)
         return errors, warnings
 
@@ -274,9 +277,12 @@ class Pipeline:
             errors.append("retro: " + str(error))
 
     def closing_rows(self, run, story):
-        done = {entry["kind"] for entry in self.ledger(run, story) if self.has_row(entry)}
-        return ["no {} row for {}".format("closure" if kind == "closure" else "story_total", story)
-                for kind in CLOSING_KINDS if kind not in done]
+        closing = [entry for entry in self.ledger(run, story) if entry["kind"] in CLOSING_KINDS]
+        recorded = {entry["kind"] for entry in closing if self.has_row(entry)}
+        missing = ["no telemetry row: {} of {}".format(entry["stage"], story)
+                   for entry in closing if not self.has_row(entry)]
+        return missing + ["no {} row for {}".format("closure" if kind == "closure" else "story_total", story)
+                          for kind in CLOSING_KINDS if kind not in recorded]
 
     def previous_story_problems(self, story):
         """The next story starts only after the previous one has its closing rows."""
@@ -336,11 +342,16 @@ def start(pipeline):
         raise Blocked("stage {} already ended; use a new stage name".format(stage))
 
     allowed, _, stage_number = KINDS[kind]
+    late = bool(entry and entry.get("late"))
+    if kind == "closure" and (late or not any(item["kind"] == "closure" for item in pipeline.ledger(story=story))):
+        allowed += ("done",)
+        late = late or pipeline.status(story) == "done"
     pipeline.require_status(story, allowed, "at start")
     for other in pipeline.ledger(run, story):
         if other["session_id"] == PENDING and other["role"] == role and other["stage"] != stage:
             raise PendingWorker("stage {} still has a PENDING session; record it with `session` first".format(other["stage"]))
-    if story not in {item["story"] for item in pipeline.ledger(story=story)} and kind not in ("refine", "sprint"):
+    underway = any(item["kind"] not in ("refine", "sprint") for item in pipeline.ledger(story=story))
+    if kind not in ("refine", "sprint") and not underway:
         require_clear(pipeline.previous_story_problems(story))
     if kind == "closure":
         require_clear(*pipeline.problems(run, story, skip_closing=True))
@@ -357,7 +368,7 @@ def start(pipeline):
         entry = {"run": run, "story": story, "stage": stage, "role": role, "telemetry_role": telemetry_role,
                  "kind": kind, "session_mode": mode, "session_key": key, "session_id": session_id,
                  "boundary": start_boundary(pipeline, mode, args.session_id), "started_at": stamp(utc_now()),
-                 "ended": False}
+                 "ended": False, "late": late}
     elif entry["session_id"] is None and entry["session_mode"] != "orchestrator_inline":
         entry["session_id"] = args.session_id or PENDING
     write_json(path, entry)
@@ -409,6 +420,8 @@ def record_session(pipeline):
 
 def stage_times(pipeline, entry, status):
     """Times come from the transcript, else this command's own clock, else they are unavailable."""
+    if entry.get("late"):
+        return None, None
     times = transcript_times(pipeline, entry)
     if times:
         return times

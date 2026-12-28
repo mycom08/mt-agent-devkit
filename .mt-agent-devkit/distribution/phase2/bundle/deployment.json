@@ -1690,8 +1690,8 @@
     {
       "id": "workflow_shared/Refine_Sprint_Workflow.md",
       "path": "assets/workflow_shared_Refine_Sprint_Workflow.md",
-      "sha256": "c23840e6968b38f8b73e8727471f83cb861a66ecf34025088fed2c666fe5fef1",
-      "bytes": 18254,
+      "sha256": "b691d690ef47b9334e2818f50ea2cd46da4c973399f5c1ec87c22b2f4bc4284d",
+      "bytes": 18344,
       "kind": "template"
     },
     {
@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "fcef0dbcb7d25a3528030c512b7052c219f5b88730957de9baed7b4a8450ad76",
-      "bytes": 58349,
+      "sha256": "0b9dba1093dbdeada5844ada5b8b169d6b8ab00a01fe04502b29ace9c4876a07",
+      "bytes": 58793,
       "kind": "template"
     },
     {
@@ -1851,8 +1851,8 @@
     {
       "id": "scripts/stage_transition.py",
       "path": "assets/scripts_stage_transition.py",
-      "sha256": "334b666d5274d07637bcaa7fb6c4176cd39ed3dd0be84ea7a6f9a012c5e4f4c7",
-      "bytes": 27645,
+      "sha256": "0a699c41c289ba2e46cf3517c863457c776ad62ccf3c443a2859bae1fa743997",
+      "bytes": 28438,
       "kind": "script"
     },
     {

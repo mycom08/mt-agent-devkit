@@ -44,7 +44,7 @@ The orchestrator maintains `{{AGENT_DIR_PREFIX}}/agents/tmp/refine_pipeline_stat
 **Observations:**
 ```
 
-**Write rules:** Create at Stage 1 entry. Update `Stage` + `Updated` after each stage transition. Update `Sessions` on spawn only — never overwrite a session ID when resuming via SendMessage. Set `PO Execution` at Stage 1 entry per the orchestrator instructions and keep it unchanged on resume. Set `Implementation Plan` the same way, from `project_settings.py implementation_plan` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it. Set `Agent Models` the same way, from `project_settings.py agent_models` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it, never silently meaning `none`. In `orchestrator` mode, write `po_session: inline` and append `PO Skills` at each inline PO activity, and set `PO Memory: read` at the first one. Increment per-story loop count at the start of Stage 3. Append a one-line bullet to `Observations:` whenever the orchestrator makes a judgment call not covered by this workflow. Delete after workflow review is complete (see Stage 4).
+**Write rules:** Create at Stage 1 entry. Update `Stage` + `Updated` after each stage transition. `stage_transition.py` writes `Sessions` (Stage Records): record a handle only on spawn, never on a resume. Set `PO Execution` at Stage 1 entry per the orchestrator instructions and keep it unchanged on resume. Set `Implementation Plan` the same way, from `project_settings.py implementation_plan` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it. Set `Agent Models` the same way, from `project_settings.py agent_models` per the orchestrator instructions: set at Stage 1 entry, carry forward unchanged on every update and resume, never re-read mid-run; a state file that predates the field resolves it once and then pins it, never silently meaning `none`. In `orchestrator` mode, write `po_session: inline` and append `PO Skills` at each inline PO activity, and set `PO Memory: read` at the first one. Increment per-story loop count at the start of Stage 3. Append a one-line bullet to `Observations:` whenever the orchestrator makes a judgment call not covered by this workflow. Delete after workflow review is complete (see Stage 4).
 
 ---
 
@@ -58,7 +58,7 @@ Record every refinement stage with `stage_transition.py` (`Shared_Pipeline_Stage
 
 1. Orchestrator fetches all stories in the target sprint (using the story fetch method above), reads each story's `**Assigned:**` field, and groups stories by assignee role
 2. **Orchestrator pre-fetches full story content** and passes it directly in each agent prompt — agents do not need to re-fetch stories
-3. **Spawn** one agent per role that has assigned stories (**model: sonnet** for Developer/QA/Business Analyst; **model: opus** for Technical Lead); save session IDs to state file as `dev_session`, `tl_session`, `qa_session`, `ba_session`. If all stories belong to one role, spawn a single agent — no parallel spawn needed. If multiple roles are present, spawn them in parallel simultaneously.
+3. **Spawn** one agent per role that has assigned stories (**model: sonnet** for Developer/QA/Business Analyst; **model: opus** for Technical Lead); record each handle with `stage_transition.py session` under `dev_session`, `tl_session`, `qa_session`, `ba_session`. If all stories belong to one role, spawn a single agent — no parallel spawn needed. If multiple roles are present, spawn them in parallel simultaneously.
 4. Each agent reads its own instruction files (instructions + memory + rules)
 5. Each agent reviews the story bodies passed in the prompt and performs two mandatory checks per story:
    - **API surface check:** For every endpoint, field, or behavior referenced in the ACs, confirm it exists in the project's API spec (check `docs/api/` or equivalent) or is explicitly scoped for delivery within the same sprint. If not found, flag as an open question to TL.
@@ -87,9 +87,9 @@ After all implementer agents report back, check: **did every agent report all th
 ## Stage 2 — TL and PO Answer Questions
 
 1. Orchestrator collates all implementer reports to determine which agents have tagged questions
-2. **Spawn or resume** TL (**model: opus**) first (reuse `tl_session` if active); save/update `tl_session` in state file
+2. **Spawn or resume** TL (**model: opus**) first (reuse `tl_session` if active); record a new handle with `stage_transition.py session` (`tl_session`)
 3. TL answers all technical questions across all stories in a single pass and signals completion
-4. **`PO Execution: subagent`:** spawn or resume PO (**model: sonnet**) (reuse `po_session` if active); save/update `po_session` in state file — pass TL's answers summary so PO has full technical context before making scope decisions, and name the `po-answer-questions` skill in the assignment
+4. **`PO Execution: subagent`:** spawn or resume PO (**model: sonnet**) (reuse `po_session` if active); record a new handle with `stage_transition.py session` (`po_session`) — pass TL's answers summary so PO has full technical context before making scope decisions, and name the `po-answer-questions` skill in the assignment
    **`PO Execution: orchestrator`:** after TL completes, the orchestrator answers inline as PO (touchpoint table and inline PO activity procedure in the orchestrator instructions) with TL's answers in hand: load `po-core`, `po-answer-questions` and `po-comment` (+ `po-write-story` when an AC changes), each at its point of use, record them in `PO Skills`, set `po_session: inline`, and write one `orchestrator_inline` telemetry row per Stage 2 cycle. Refinement precedes Stage 1, so AC edits here follow the skills as usual
 5. PO answers all scope/AC questions across all stories in a single pass. If answering a question changes or clarifies an AC:
    - **GitHub mode:** PO updates the issue body (`--body-file` per `Agent_Common_Bootstrap.md` §6)
@@ -104,7 +104,7 @@ After all implementer agents report back, check: **did every agent report all th
 
 ## Stage 3 — Implementer Confirmation
 
-1. **Resume each implementer agent** via saved session ID from state file (spawn new if expired); update `Sessions` in state file only if a new agent was spawned
+1. **Resume each implementer agent** via saved session ID from state file (spawn new if expired); record a handle with `stage_transition.py session` only if a new agent was spawned
 2. Only agents whose stories had questions need to be resumed
 3. For each story that had questions, the assigned agent reads all TL and PO replies. Before editing any story body, check whether TL or PO already made the edit — do not duplicate an update that was already applied.
    - **If all answers are clear** → agent records final clearance:

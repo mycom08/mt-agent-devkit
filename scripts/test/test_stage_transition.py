@@ -264,6 +264,38 @@ class StageTransitionTests(unittest.TestCase):
         self.project.new_state(NEXT)
         self.project.ok(*start, story=NEXT)
 
+    def test_refinement_of_the_next_story_keeps_its_gate(self):
+        self.project.until_testing()
+        self.project.labels[STORY] = 'done'
+        self.project.stage('refine-stage4', 'Product_Owner', 'refine', 'ready', 'ready', NEXT)
+        self.assert_blocked(2, 'no closure row', 'start', '--stage', 'stage-1-implementation', '--role', 'Developer',
+                            '--kind', 'implement', story=NEXT)
+
+    def test_every_started_closing_stage_needs_its_row(self):
+        self.project.until_testing()
+        self.close()
+        self.project.stage('hotfix-1', 'Developer', 'hotfix', 'done', 'review')
+        self.project.stage('stage-4-closure-2', 'Orchestrator', 'closure', 'testing', 'done')
+        self.project.drop_rows('stage-4-closure-2')
+        self.assert_blocked(2, 'no telemetry row: stage-4-closure-2', 'check', '--gate', 'next-story', story=NEXT)
+
+    def test_done_story_without_closure_is_closed_late(self):
+        self.project.until_testing()
+        self.project.labels[STORY] = 'done'
+        next_start = ('start', '--stage', 'stage-1-implementation', '--role', 'Developer', '--kind', 'implement')
+        self.assert_blocked(2, 'no closure row', *next_start, story=NEXT)
+        self.close_at_done()
+        row = next(row for row in self.project.rows() if row['stage'] == 'stage-4-closure')
+        self.assertEqual((row['started_at'], row['ended_at'], row['duration_ms']), (None, None, None))
+        self.project.ok(*next_start, story=NEXT)
+        self.project.labels[STORY] = 'done'
+        self.assert_blocked(3, "is 'done' at start", 'start', '--stage', 'closure-again', '--role', 'Orchestrator',
+                            '--kind', 'closure')
+
+    def close_at_done(self):
+        self.project.stage('stage-4-closure', 'Orchestrator', 'closure', 'done', 'done')
+        self.project.stage('story_total', 'Orchestrator', 'total', 'done', 'done')
+
     def test_blocked_story_does_not_stop_the_next_one(self):
         self.project.implement()
         self.project.labels[STORY] = 'blocked'
@@ -300,8 +332,12 @@ class StageTransitionTests(unittest.TestCase):
         record = self.project.record('stage-1-implementation', 'Developer')
         record.parent.mkdir(parents=True)
         record.write_text(json.dumps(dict(identity, state='clean', triggers=[], contributions=[], evidence=[])))
+        closure = dict(identity, stage='stage-4-closure', role='Orchestrator')
+        path.write_text(json.dumps([identity, closure]))
         self.project.labels[STORY] = 'testing'
         self.assertIn('never started by this command', self.project.ok(*self.closure_start()))
+        record.write_text(json.dumps(dict(identity, state='unknown', triggers=[], contributions=[], evidence=[])))
+        self.assert_blocked(2, 'unknown trigger evaluation', *self.closure_start())
 
 
 class ScriptLayoutTests(unittest.TestCase):
