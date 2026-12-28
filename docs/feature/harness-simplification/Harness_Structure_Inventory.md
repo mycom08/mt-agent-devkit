@@ -180,7 +180,7 @@ Worker cost was 48% cache writes, 30% cache reads and 22% output. `Token_Cost_Mo
 |---|---|
 | Resuming workers whose cache had expired | About 11% |
 | Bookkeeping: state, telemetry, retro and PO records | About 11% |
-| Manifests, including reading the context files they name | About 10% |
+| Manifests, not counting the context files they name (about 11 to 12% with them) | About 10% |
 | Reading skills, first reads included | About 4 to 7% |
 | Reading a skill again | Under 0.3% |
 

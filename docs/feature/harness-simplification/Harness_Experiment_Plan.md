@@ -196,7 +196,7 @@ This belongs to **#213** and needs no new story. It covers **reviewers only**.
 
 **Question:** after the cache has expired, is a fresh reviewer with a short packet as good as the resumed one, and cheaper?
 
-**What the data says.** #213 proposes a 50-minute limit, based on a cache lifetime of about one hour. Worker caches last 5 minutes, and only 6 of 54 full rewrites came after a gap of more than 50 minutes. The 54 are the 53 costly resumes in the inventory plus one review that a usage limit stopped for 96 minutes. By role, the extra cost is:
+**What the data says.** #213 originally proposed a 50-minute limit, based on a cache lifetime of about one hour. Worker caches last 5 minutes, and only 6 of 54 full rewrites came after a gap of more than 50 minutes. The 54 are the 53 costly resumes in the inventory plus one review that a usage limit stopped for 96 minutes. By role, the extra cost is:
 
 | Role | Share of the extra cost | Covered by E |
 |---|---|---|
