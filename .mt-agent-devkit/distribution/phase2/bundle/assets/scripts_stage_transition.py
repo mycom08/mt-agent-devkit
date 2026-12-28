@@ -149,9 +149,26 @@ class Pipeline:
             return []
         return [row for row in telemetry.read_records(path) if row["story_id"] == story]
 
+    def row_of(self, entry):
+        return next((row for row in self.rows(entry["run"], entry["story"])
+                     if row["stage"] == entry["stage"] and row["role"] == entry["telemetry_role"]), None)
+
     def has_row(self, entry):
-        return any(row["stage"] == entry["stage"] and row["role"] == entry["telemetry_role"]
-                   for row in self.rows(entry["run"], entry["story"]))
+        return self.row_of(entry) is not None
+
+    def story_span(self, story):
+        """Start and end of the whole story from its stage rows; None where no row proves a time.
+
+        The start stays with the first implementation, so a hotfix keeps it.
+        """
+        implementations = [entry for entry in self.ledger(story=story) if entry["kind"] == "implement"]
+        first = min(implementations, key=lambda entry: entry.get("order", 0), default=None)
+        opening = self.row_of(first) if first else None
+        closure = self.latest_closure(story)
+        closing = self.row_of(closure) if closure else None
+        if closing and closing["completion_status"] != "completed":
+            closing = None
+        return row_time(opening, "started_at"), row_time(closing, "ended_at")
 
     # Story status
 
@@ -307,6 +324,15 @@ class Pipeline:
     def closing_entries(self, story):
         return [entry for entry in self.current_cycle(story) if entry["kind"] in CLOSING_KINDS]
 
+    def latest_closure(self, story):
+        closures = [entry for entry in self.closing_entries(story) if entry["kind"] == "closure"]
+        return max(closures, key=lambda entry: entry.get("order", 0), default=None)
+
+    def require_closure_row(self, story):
+        closure = self.latest_closure(story)
+        if closure is None or not self.has_row(closure):
+            raise Blocked("no closure row for " + story)
+
     def closing_rows(self, story):
         closing = self.closing_entries(story)
         recorded = {entry["kind"] for entry in closing if self.has_row(entry)}
@@ -449,8 +475,17 @@ def record_session(pipeline):
     return entry
 
 
+def row_time(row, field):
+    return parse_stamp(row[field]) if row and row[field] else None
+
+
 def stage_times(pipeline, entry, status):
-    """Times come from the transcript, else this command's own clock, else they are unavailable."""
+    """Times come from the transcript, else this command's own clock, else they are unavailable.
+
+    The story total spans the story instead of the moment of its own calls.
+    """
+    if entry["kind"] == "total":
+        return pipeline.story_span(entry["story"])
     if entry.get("late"):
         return None, None
     times = transcript_times(pipeline, entry)
@@ -531,6 +566,8 @@ def end(pipeline):
         raise Blocked("end needs --status")
     if entry["session_id"] == PENDING:
         raise PendingWorker("record the session with `session` before ending the stage")
+    if entry["kind"] == "total":
+        pipeline.require_closure_row(entry["story"])
     write_row(pipeline, entry)
     if entry["kind"] != "sprint":
         write_retro(pipeline, entry)

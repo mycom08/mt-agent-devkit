@@ -66,6 +66,9 @@ INLINE_SESSION_MODE = "orchestrator_inline"
 # The orchestrator's own per-story total (R1). It has no transcript discovery, so the
 # only verified source is a harness-reported `session_final_tokens` (`harness_report`).
 ORCHESTRATOR_ROLE = "Orchestrator"
+# A later total of the same run adds a suffix. Closure and fast-path rows of the
+# Orchestrator are real stages, not totals.
+STORY_TOTAL_STAGE = "story_total"
 ALLOWED_SESSION_MODES = {"fresh", "same_session_resume", "expired_session_resume", INLINE_SESSION_MODE}
 ALLOWED_COMPLETION_STATUSES = {"completed", "blocked", "failed", "interrupted"}
 ALLOWED_USAGE_SOURCES = {"raw_transcript", "harness_report", "unavailable"}
@@ -672,7 +675,7 @@ def sum_nullable(records: Iterable[dict[str, Any]], field: str) -> int | None:
 
 def measured_total(records: list[dict[str, Any]], field: str) -> dict[str, Any]:
     available = [record[field] for record in records if record[field] is not None]
-    if len(available) == len(records):
+    if records and len(available) == len(records):
         availability = "complete"
         value: int | None = sum(available)
     elif available:
@@ -689,6 +692,10 @@ def summarize_group(records: list[dict[str, Any]]) -> dict[str, Any]:
     totals["duration_ms"] = measured_total(records, "duration_ms")
     totals["missing_field_count"] = sum(len(record["unavailable_fields"]) for record in records)
     return totals
+
+
+def is_story_total(record: dict[str, Any]) -> bool:
+    return record["role"] == ORCHESTRATOR_ROLE and record["stage"].startswith(STORY_TOTAL_STAGE)
 
 
 def summarize_run(run_id: str, records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -710,10 +717,13 @@ def summarize_run(run_id: str, records: list[dict[str, Any]]) -> dict[str, Any]:
         {field: record[field] for field in ("story_id", "role", "stage", "model", "session_final_tokens")}
         for record in records
     ]
+    totals = summarize_group(records)
+    # The story total spans its own stages, so adding it would count that time twice.
+    totals["duration_ms"] = measured_total([record for record in records if not is_story_total(record)], "duration_ms")
     return {
         "run_id": run_id,
         "records": len(records),
-        "totals": summarize_group(records),
+        "totals": totals,
         "session_final_context": final_context,
         "by_role_stage_model": by_role_stage_model,
     }

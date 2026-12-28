@@ -397,6 +397,50 @@ class StageTransitionTests(unittest.TestCase):
                             '--status', 'completed', '--model', 'm', '--retro', 'clean')
         self.assert_blocked(2, 'no closure row', 'check', '--gate', 'final', story=None)
 
+    def total_row(self, stage='story_total'):
+        row = next(row for row in self.project.rows() if row['stage'] == stage)
+        return row['started_at'], row['ended_at'], row['duration_ms']
+
+    def timed_story(self):
+        self.project.transcript('agent-a', '2026-01-02T10:00:00Z', '2026-01-02T10:05:00Z')
+        self.project.stage('stage-1-implementation', 'Developer', 'implement', 'ready', 'review', agent='agent-a')
+        self.project.stage('review', 'Technical_Lead', 'review', 'review', 'testing')
+
+    def test_story_total_spans_the_story_and_a_hotfix_keeps_its_start(self):
+        self.timed_story()
+        self.close()
+        closure = next(row for row in self.project.rows() if row['stage'] == 'stage-4-closure')
+        start, end, duration = self.total_row()
+        self.assertEqual((start, end), ('2026-01-02T10:00:00Z', closure['ended_at']))
+        self.assertGreater(duration, 0)
+        self.project.transcript('agent-h', '2026-01-03T10:00:00Z')
+        self.project.stage('hotfix-1', 'Developer', 'hotfix', 'done', 'review', agent='agent-h')
+        self.project.stage('hotfix-closure', 'Orchestrator', 'closure', 'testing', 'done')
+        self.project.stage('story_total-2', 'Orchestrator', 'total', 'done', 'done')
+        self.assertEqual(self.total_row('story_total-2')[0], '2026-01-02T10:00:00Z')
+
+    def test_story_total_without_an_end_keeps_the_start(self):
+        self.timed_story()
+        self.project.labels[STORY] = 'done'
+        self.close_at_done()
+        self.assertEqual(self.total_row(), ('2026-01-02T10:00:00Z', None, None))
+
+    def test_story_total_without_a_start_keeps_the_end(self):
+        self.project.stage('review', 'Technical_Lead', 'review', 'review', 'testing')
+        self.close()
+        start, end, duration = self.total_row()
+        self.assertEqual((start, duration), (None, None))
+        self.assertIsNotNone(end)
+
+    def test_story_total_without_a_closure_row_writes_nothing(self):
+        self.project.until_testing()
+        self.project.labels[STORY] = 'done'
+        self.project.ok('start', '--stage', 'story_total', '--role', 'Orchestrator', '--kind', 'total')
+        self.assert_blocked(2, 'no closure row', 'end', '--stage', 'story_total', '--role', 'Orchestrator',
+                            '--status', 'completed', '--model', 'm', '--retro', 'clean')
+        self.assertEqual(len(self.project.rows()), 2)
+        self.assertFalse(self.project.record('story_total', 'Orchestrator').exists())
+
     def test_inline_product_owner_and_sprint_level_rows(self):
         self.project.until_testing()
         self.project.ok('start', '--stage', 'consultation-c1', '--role', 'PO', '--kind', 'consult',

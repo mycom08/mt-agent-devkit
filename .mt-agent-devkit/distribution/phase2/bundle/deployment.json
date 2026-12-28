@@ -1732,8 +1732,8 @@
     {
       "id": "workflow_shared/Shared_Pipeline_Stages.md",
       "path": "assets/workflow_shared_Shared_Pipeline_Stages.md",
-      "sha256": "d613648bb459fdb4c5e1ffe6f321874ef509cbe42a2d2b89b26f7939e87b706c",
-      "bytes": 59046,
+      "sha256": "cf11ddea720ecae7ec7ca72349e76a353a226660c24be260b7e0120417eddf11",
+      "bytes": 59743,
       "kind": "template"
     },
     {
@@ -1851,15 +1851,15 @@
     {
       "id": "scripts/stage_transition.py",
       "path": "assets/scripts_stage_transition.py",
-      "sha256": "13d890857eef54d4f16ae52af0a7238495cf8b81ce1ecf6bd978c1ad2e271b6d",
-      "bytes": 30103,
+      "sha256": "874295834ba735094a2784cd1fbe9491e34370cbfea636ef05f2f202dc0f62f3",
+      "bytes": 31718,
       "kind": "script"
     },
     {
       "id": "scripts/telemetry.py",
       "path": "assets/scripts_telemetry.py",
-      "sha256": "431d873f9383cd870754e8cadb514e6a7ce643eec4daef0f40ab8a60fe5e853f",
-      "bytes": 45054,
+      "sha256": "44894af1c6d42ada1b4adff0aa92e74c2a94ee1e1ff0badf909dfaeb12be7d4b",
+      "bytes": 45602,
       "kind": "script"
     },
     {
