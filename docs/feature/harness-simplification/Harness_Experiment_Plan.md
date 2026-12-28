@@ -3,7 +3,7 @@
 **Readers:** the user (approval), Technical Lead, QA, devkit maintainers
 **Tracked by:** [ST-000415](https://github.com/mycom08/mt-agent-devkit/issues/415)
 **Date:** 2026-12-26
-**Status:** Proposed. **No experiment may start until the user approves its cost.** No follow-up story has been created.
+**Status:** Decided on 2026-12-28: **no experiment was approved** (section 13). The recommendations below are kept as proposed.
 **Evidence:** [Harness Structure Inventory](Harness_Structure_Inventory.md)
 
 ## 1. Recommendation
@@ -28,7 +28,7 @@ Expect about half of each ceiling, or less. The ceilings can overlap.
 | A | $0.27 | About 110 | About 125 |
 | B | $0.24 | About 170 | About 190 |
 | E | $0.12 | About 240 | About 280 |
-| C | At most $0.35 | More than 200 | More than 220 |
+| C | At most $0.17 | More than 400 | More than 450 |
 
 The stronger reasons are that target projects get the same harness, and that a simpler harness is easier to maintain. If target projects run few stories, A is still worth doing for simplicity, and the rest can wait.
 
@@ -196,7 +196,7 @@ This belongs to **#213** and needs no new story. It covers **reviewers only**.
 
 **Question:** after the cache has expired, is a fresh reviewer with a short packet as good as the resumed one, and cheaper?
 
-**What the data says.** #213 proposes a 50-minute limit, based on a cache lifetime of about one hour. Worker caches last 5 minutes, and only 6 of 54 full rewrites came after a gap of more than 50 minutes. By role, the extra cost is:
+**What the data says.** #213 proposes a 50-minute limit, based on a cache lifetime of about one hour. Worker caches last 5 minutes, and only 6 of 54 full rewrites came after a gap of more than 50 minutes. The 54 are the 53 costly resumes in the inventory plus one review that a usage limit stopped for 96 minutes. By role, the extra cost is:
 
 | Role | Share of the extra cost | Covered by E |
 |---|---|---|
@@ -268,7 +268,7 @@ What this means:
 
 ## 12. Proposed follow-up stories
 
-**These wait for the user's approval. None has been created.**
+**Only story 2 has been created, as ST-000424** (section 13).
 
 | # | Proposed story | Depends on | Overlap check |
 |---|---|---|---|
@@ -282,6 +282,10 @@ What this means:
 For **#213**, add the cache data and experiment E to the existing issue, without changing its limit yet. **#218** covers parallel tool calls and is not affected.
 
 ## 13. Decisions needed
+
+**User decision, 2026-12-28:** no experiment is approved. Story 2 is created as ST-000424, and #213 has the cache data and experiment E. Stories 1 and 3 are not created.
+
+The questions were:
 
 1. Approve experiment A with a cap of $38, approve a different set, or approve none.
 2. Agree to create stories 1 and 2 from section 12. Story 3 waits until B, C, D or E is approved.
