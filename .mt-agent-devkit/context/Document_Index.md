@@ -33,6 +33,8 @@ Quick lookup for all project documents and external references. This is the sing
 | Four Agent Harness Fixes — Execution and Test Plan | `docs/reviews/fix_guidline/Four_Fix_Execution_and_Test_Plan.md` |
 | Prompt Audit Findings (ST-000414) | `docs/feature/harness-simplification/Prompt_Audit_Findings.md` |
 | Prompt Audit Proposed Changes (draft patch) | `docs/feature/harness-simplification/Prompt_Audit_Proposed_Changes.patch` |
+| Harness Structure Inventory (ST-000415) | `docs/feature/harness-simplification/Harness_Structure_Inventory.md` |
+| Harness Experiment Plan (ST-000415) | `docs/feature/harness-simplification/Harness_Experiment_Plan.md` |
 
 ### Sprint Docs
 
